@@ -1,10 +1,14 @@
-# IMDTravel — Parte 1 (BASELINE)
+# IMDTravel — Tolerância a Falhas
+
+> **Status:** Parte 1 entregue (tag `BASELINE`). Parte 2 (tolerância a falhas, tag `FAULT-TOLERANT`)
+> em desenvolvimento — veja [Parte 2](#parte-2--tolerância-a-falhas-em-desenvolvimento).
 
 Projeto da disciplina de Tolerância a Falhas (DIMAp/UFRN, 2026.2). Implementamos o **IMDTravel**,
 que orquestra a compra de passagens chamando AirlinesHub, Exchange e Fidelity (imagens do professor).
 Na Parte 1 não há tolerância a falhas: se uma dependência falha, a compra devolve `500`.
 
-O enunciado original está em [README-ORIENTAÇÕES.md](README-ORIENTAÇÕES.md) e em `docs/`.
+O enunciado original está em [README-ORIENTAÇÕES.md](README-ORIENTAÇÕES.md) e em `docs/`
+([Parte 1](docs/parte1-especificacao.md), [Parte 2](docs/parte2-especificacao.md)).
 
 ## Equipe
 
@@ -60,3 +64,24 @@ Os valores vêm do `docker-compose.yml`:
 | Assentos por voo e dia | 20 |
 | Câmbio inicial | 5,50 (varia até ±0,3% a cada 10 s, entre 5,00 e 6,00) |
  
+
+## Parte 2 — tolerância a falhas (em desenvolvimento)
+
+Especificação: [docs/parte2-especificacao.md](docs/parte2-especificacao.md). As dependências agora
+usam a tag `parte2`, com injeção de falhas ([FALHAS.md](FALHAS.md)) desligada por padrão.
+
+1. **Ponto de partida:** medir o estrago de cada falha na `BASELINE` com `./cenario.sh`
+   ([TESTES-FALHAS.md](TESTES-FALHAS.md)).
+2. **Tolerância:** implementar no IMDTravel as estratégias que garantem P1–P7, sem replicação.
+3. **Entrega:** tag `FAULT-TOLERANT`, parâmetros justificados, valores de `degradations` e a
+   tabela de rastreabilidade abaixo.
+
+| Falha tolerada | Estratégia adotada (padrão do catálogo) | Onde está no código | Teste que demonstra |
+|---|---|---|---|
+| **P1** Prazo total | — | — | — |
+| **P2** Nenhum valor inválido | — | — | — |
+| **P3** No máximo um assento por compra | — | — | — |
+| **P4** Resposta honesta | — | — | — |
+| **P5** O Fidelity não é essencial | — | — | — |
+| **P6** Compra possível sob Tempo e Resposta | — | — | — |
+| **P7** Falha rápida e volta sozinha | — | — | — |

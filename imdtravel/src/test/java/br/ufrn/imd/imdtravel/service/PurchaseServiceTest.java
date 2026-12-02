@@ -8,10 +8,12 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.Duration;
@@ -36,8 +38,10 @@ import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellResult;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
+import br.ufrn.imd.imdtravel.domain.Degradation;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.InvalidRateException;
+import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 
@@ -178,5 +182,24 @@ private PurchaseService service;
 
         verify(airlines, never()).sell(anyString(), anyString());
         verifyNoInteractions(fidelity, saleService);
+    }
+    @Test
+    void vendaIncertaResponde200ComSaleUncertainENaoRepeteOSell() {
+        when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("350.50"));
+        when(exchange.getRate()).thenReturn(rate());
+        when(airlines.sell(FLIGHT, DAY))
+                .thenThrow(new SaleUncertainException(FLIGHT, DAY, new IOException("sem resposta")));
+
+        BuyTicketResponse resp = service.buy(FLIGHT, DAY, USER, CID);
+
+        assertThat(resp.transactionId()).isNull();
+        assertThat(resp.degraded()).isTrue();
+        assertThat(resp.degradations()).containsExactly(Degradation.SALE_UNCERTAIN);
+        assertThat(resp.bonus()).isZero();
+        verify(airlines, times(1)).sell(FLIGHT, DAY);
+        verify(saleService).recordUncertain(eq(CID), eq(FLIGHT), eq(DAY), eq(USER),
+                eq(new BigDecimal("350.50")), eq(new BigDecimal("1920.18")), any(Instant.class));
+        verify(saleService, never()).record(any(), any(), any(), any(), any(), any(), any(), any());
+        verifyNoInteractions(fidelity);
     }
 }

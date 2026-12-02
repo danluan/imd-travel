@@ -2,7 +2,11 @@ package br.ufrn.imd.imdtravel.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
@@ -12,8 +16,10 @@ import java.net.InetSocketAddress;
 import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,8 +36,10 @@ import br.ufrn.imd.imdtravel.client.FidelityClient;
 import br.ufrn.imd.imdtravel.client.TimeoutRequestFactory;
 import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
+import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
+import br.ufrn.imd.imdtravel.domain.Degradation;
 
-/** P1: nenhuma compra passa do prazo, mesmo com uma dependência que nunca responde. */
+/** P1, P3 e P4: prazo respeitado, um único /sell e venda incerta declarada. */
 class PurchaseDeadlineTest {
 
     private static final String FLIGHT_JSON =
@@ -44,6 +52,7 @@ class PurchaseDeadlineTest {
     private final FidelityClient fidelity = mock(FidelityClient.class);
     private final SaleService saleService = mock(SaleService.class);
     private volatile boolean flightPendurado;
+    private final AtomicInteger sellHits = new AtomicInteger();   // quantos /sell chegaram ao servidor
 
     @BeforeEach
     void setUp() throws IOException {
@@ -61,7 +70,10 @@ class PurchaseDeadlineTest {
                 responde(ex, FLIGHT_JSON);
             }
         });
-        server.createContext("/sell", ex -> pendura());   // Omissão: nunca responde
+        server.createContext("/sell", ex -> {
+            sellHits.incrementAndGet();
+            pendura();   // Omissão: aceita a conexão e nunca responde
+        });
         server.start();
 
         HttpClient http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
@@ -111,14 +123,24 @@ class PurchaseDeadlineTest {
         return (System.nanoTime() - inicio) / 1_000_000;
     }
 
+    // NOVO: substitui o antigo "sellQueNuncaRespondeRespeitaOTimeoutEOPrazo"
     @Test
-    void sellQueNuncaRespondeRespeitaOTimeoutEOPrazo() {
+    void sellQueNuncaRespondeDevolveVendaIncertaDentroDoPrazoSemRepetir() {
         PurchaseService service = service(Duration.ofSeconds(5), Duration.ofSeconds(1), Duration.ofMillis(2500));
 
-        long ms = medeMs(() -> service.buy("IMD100", "2026-12-01", "ana", "cid"));
+        long inicio = System.nanoTime();
+        BuyTicketResponse resp = service.buy("IMD100", "2026-12-01", "ana", "cid");
+        long ms = (System.nanoTime() - inicio) / 1_000_000;
 
-        assertThat(ms).isBetween(2000L, 4800L);          // esperou o timeout do /sell, e não mais
-        verifyNoInteractions(fidelity, saleService);
+        assertThat(ms).isBetween(2000L, 4800L);                          // P1
+        assertThat(sellHits.get()).isEqualTo(1);                         // P3: um único /sell
+        assertThat(resp.transactionId()).isNull();                       // P4
+        assertThat(resp.degraded()).isTrue();
+        assertThat(resp.degradations()).containsExactly(Degradation.SALE_UNCERTAIN);
+        verify(saleService).recordUncertain(eq("cid"), eq("IMD100"), eq("2026-12-01"), eq("ana"),
+                any(), any(), any(Instant.class));
+        verify(saleService, never()).record(any(), any(), any(), any(), any(), any(), any(), any());
+        verifyNoInteractions(fidelity);
     }
 
     @Test

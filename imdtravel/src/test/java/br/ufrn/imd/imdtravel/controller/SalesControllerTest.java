@@ -49,6 +49,6 @@ class SalesControllerTest {
                 .andExpect(jsonPath("$[0].valueBRL").value(1920.18))
                 .andExpect(jsonPath("$[0].ts").value("2026-11-20T16:29:59.468126826Z"))
                 .andExpect(jsonPath("$[0].id").doesNotExist())
-                .andExpect(jsonPath("$[0].length()").value(8));
+                .andExpect(jsonPath("$[0].length()").value(9));
     }
 }

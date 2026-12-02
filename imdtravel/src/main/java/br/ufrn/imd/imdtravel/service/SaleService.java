@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.ufrn.imd.imdtravel.controller.dto.SaleResponse;
 import br.ufrn.imd.imdtravel.domain.Sale;
+import br.ufrn.imd.imdtravel.domain.SaleStatus;
 import br.ufrn.imd.imdtravel.repository.SaleRepository;
 
 @Service
@@ -30,5 +31,11 @@ public class SaleService {
     @Transactional(readOnly = true)
     public List<SaleResponse> listAll() {
         return repository.findAllByOrderByIdAsc().stream().map(SaleResponse::from).toList();
+    }
+    @Transactional
+    public Sale recordUncertain(String correlationId, String flight, String day, String user,
+                                BigDecimal valueUSD, BigDecimal valueBRL, Instant ts) {
+        return repository.save(new Sale(correlationId, null, flight, day, user,
+                valueUSD, valueBRL, ts, SaleStatus.UNCERTAIN));
     }
 }

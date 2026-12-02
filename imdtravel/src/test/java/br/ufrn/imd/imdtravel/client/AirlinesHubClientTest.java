@@ -9,8 +9,13 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withException;
 
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.net.ConnectException;
+import java.net.http.HttpConnectTimeoutException;
+import java.net.http.HttpTimeoutException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,11 +25,14 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.ResourceAccessException;
 
 import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellResult;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
+import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
+
 
 class AirlinesHubClientTest {
 
@@ -111,4 +119,39 @@ class AirlinesHubClientTest {
                 .isInstanceOf(RestClientException.class)
                 .isNotInstanceOf(SoldOutException.class);
     }
+    @Test
+    void sellSemRespostaPorTimeoutDeLeituraViraVendaIncerta() {
+        server.expect(requestTo("http://airlineshub/sell"))
+                .andRespond(withException(new HttpTimeoutException("request timed out")));
+
+        assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
+                .isInstanceOf(SaleUncertainException.class);
+        }
+
+        @Test
+        void sellComConexaoFechadaSemRespostaViraVendaIncerta() {
+        server.expect(requestTo("http://airlineshub/sell"))
+                .andRespond(withException(new IOException("received no bytes")));
+
+        assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
+                .isInstanceOf(SaleUncertainException.class);
+        }
+
+        @Test
+        void sellComConexaoRecusadaNaoEIncerta() {
+        server.expect(requestTo("http://airlineshub/sell"))
+                .andRespond(withException(new ConnectException("refused")));
+
+        assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
+                .isInstanceOf(ResourceAccessException.class);
+        }
+
+        @Test
+        void sellComTimeoutDeConexaoNaoEIncerta() {
+        server.expect(requestTo("http://airlineshub/sell"))
+                .andRespond(withException(new HttpConnectTimeoutException("connect timed out")));
+
+        assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
+                .isInstanceOf(ResourceAccessException.class);
+        }
 }

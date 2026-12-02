@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketRequest;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
+import br.ufrn.imd.imdtravel.domain.Degradation;
 import br.ufrn.imd.imdtravel.obs.CorrelationContext;
 import br.ufrn.imd.imdtravel.service.PurchaseService;
 import jakarta.validation.Valid;
@@ -29,6 +30,9 @@ public class PurchaseController {
         BuyTicketResponse body = purchaseService.buy(
                 request.flight(), request.day(), request.user(), correlationId);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(body);
+        // P4: 201 só com venda confirmada; venda incerta responde 200.
+        HttpStatus status = body.degradations().contains(Degradation.SALE_UNCERTAIN)
+                ? HttpStatus.OK : HttpStatus.CREATED;
+        return ResponseEntity.status(status).body(body);
     }
 }

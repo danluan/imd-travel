@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +22,13 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.client.RestClientException;
 
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
+import br.ufrn.imd.imdtravel.domain.Degradation;
 import br.ufrn.imd.imdtravel.obs.CorrelationIdFilter;
 import br.ufrn.imd.imdtravel.obs.JsonLogger;
 import br.ufrn.imd.imdtravel.service.PurchaseService;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
+import br.ufrn.imd.imdtravel.domain.Degradation;
 
 @WebMvcTest(PurchaseController.class)
 @Import({CorrelationIdFilter.class, JsonLogger.class, ApiExceptionHandler.class})
@@ -167,4 +170,18 @@ class PurchaseControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(header().string("X-Correlation-Id", "cid-400"));
     }
+
+        @Test
+        void vendaIncertaDevolve200() throws Exception {
+        BuyTicketResponse incerta = new BuyTicketResponse(null, "IMD100", "2026-12-01", "ana",
+                new BigDecimal("350.50"), new BigDecimal("1920.18"), new BigDecimal("5.4784"),
+                "2026-11-23T20:00:00Z", 0, true, List.of(Degradation.SALE_UNCERTAIN));
+        when(purchaseService.buy(anyString(), anyString(), anyString(), anyString())).thenReturn(incerta);
+
+        mvc.perform(post("/buyTicket").contentType(MediaType.APPLICATION_JSON).content(BODY_OK))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.degraded").value(true))
+                .andExpect(jsonPath("$.degradations[0]").value("SALE_UNCERTAIN"))
+                .andExpect(jsonPath("$.transactionId").value(org.hamcrest.Matchers.nullValue()));
+        }
 }

@@ -5,6 +5,10 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
+import br.ufrn.imd.imdtravel.config.ImdTravelProperties.Bonus;
+import br.ufrn.imd.imdtravel.config.ImdTravelProperties.Breaker;
+import br.ufrn.imd.imdtravel.config.ImdTravelProperties.Rate;
+
 @ConfigurationProperties(prefix = "imdtravel")
 public record ImdTravelProperties(
         String airlineshubUrl, String exchangeUrl, String fidelityUrl, String salesDir,
@@ -12,7 +16,8 @@ public record ImdTravelProperties(
         @DefaultValue Timeouts timeouts,
         @DefaultValue Cache cache,
         @DefaultValue Breaker breaker,
-        @DefaultValue Bonus bonus) {
+        @DefaultValue Bonus bonus,
+        @DefaultValue Rate rate) {
 
     /** P1: prazo total da compra e reserva para gravar e responder. */
     public record Deadline(
@@ -24,7 +29,8 @@ public record ImdTravelProperties(
             @DefaultValue("1s") Duration flight,
             @DefaultValue("1s") Duration convert,
             @DefaultValue("2500ms") Duration sell,
-            @DefaultValue("2s") Duration bonus) {}
+            @DefaultValue("2s") Duration bonus,
+            @DefaultValue("500ms") Duration connect) {}
 
     /** P6: idade máxima do dado guardado que pode ser usado numa compra degradada. */
     public record Cache(
@@ -45,4 +51,9 @@ public record ImdTravelProperties(
             @DefaultValue("30s") Duration retryMaxDelay,
             @DefaultValue("2.0") double retryMultiplier,
             @DefaultValue("1s") Duration pollInterval) {}
+
+/** P2: faixa de taxa aceita (contrato do Exchange: 5,00 a 6,00). */
+    public record Rate(
+        @DefaultValue("5.0") java.math.BigDecimal min,
+        @DefaultValue("6.0") java.math.BigDecimal max) {}
 }

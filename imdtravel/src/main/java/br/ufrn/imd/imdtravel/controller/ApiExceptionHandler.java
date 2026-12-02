@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import br.ufrn.imd.imdtravel.controller.dto.ErrorResponse;
 import br.ufrn.imd.imdtravel.obs.JsonLogger;
+import br.ufrn.imd.imdtravel.service.exception.DeadlineExceededException;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
 
@@ -46,5 +47,9 @@ public class ApiExceptionHandler {
     ResponseEntity<ErrorResponse> internalError(Exception e) {
         logger.log("erro.interno", 0, Map.of("erro", JsonLogger.descrever(e)));
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorResponse("internal-error"));
+    }
+    @ExceptionHandler(DeadlineExceededException.class)
+    ResponseEntity<ErrorResponse> deadlineExceeded(DeadlineExceededException e) {
+        return ResponseEntity.status(HttpStatus.GATEWAY_TIMEOUT).body(new ErrorResponse("deadline-exceeded"));
     }
 }

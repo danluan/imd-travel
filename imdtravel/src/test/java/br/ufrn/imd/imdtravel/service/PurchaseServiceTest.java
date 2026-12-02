@@ -20,6 +20,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.client.RestClientException;
 
@@ -32,6 +33,7 @@ import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellResult;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
+import br.ufrn.imd.imdtravel.service.exception.InvalidRateException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
 
 @ExtendWith(MockitoExtension.class)
@@ -46,6 +48,7 @@ class PurchaseServiceTest {
     @Mock ExchangeClient exchange;
     @Mock FidelityClient fidelity;
     @Mock SaleService saleService;
+    @Spy RateValidator rateValidator = new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
 
     @InjectMocks PurchaseService service;
 
@@ -147,5 +150,17 @@ class PurchaseServiceTest {
         verify(airlines).sell(FLIGHT, DAY);
         verify(saleService, never()).record(anyString(), anyString(), anyString(), anyString(),
                 anyString(), any(), any(), any());
+    }
+
+    @Test
+    void taxaInvalidaNaoVendeNemGravaNada() {
+        when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("350.50"));
+        when(exchange.getRate()).thenReturn(new ExchangeRate(BigDecimal.ZERO, "2026-11-23T20:00:00Z"));
+
+        assertThatThrownBy(() -> service.buy(FLIGHT, DAY, USER, CID))
+                .isInstanceOf(InvalidRateException.class);
+
+        verify(airlines, never()).sell(anyString(), anyString());
+        verifyNoInteractions(fidelity, saleService);
     }
 }

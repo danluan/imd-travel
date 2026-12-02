@@ -31,28 +31,33 @@ public class PurchaseService {
     private final ExchangeClient exchange;
     private final FidelityClient fidelity;
     private final SaleService saleService;
+    private final RateValidator rateValidator;
 
-    public PurchaseService(AirlinesHubClient airlines, ExchangeClient exchange,
-                           FidelityClient fidelity, SaleService saleService) {
-        this.airlines = airlines;
-        this.exchange = exchange;
-        this.fidelity = fidelity;
-        this.saleService = saleService;
-    }
+public PurchaseService(AirlinesHubClient airlines, ExchangeClient exchange,
+                       FidelityClient fidelity, SaleService saleService,
+                       RateValidator rateValidator) {
+    this.airlines = airlines;
+    this.exchange = exchange;
+    this.fidelity = fidelity;
+    this.saleService = saleService;
+    this.rateValidator = rateValidator;
+}
+
 
     public BuyTicketResponse buy(String flight, String day, String user, String correlationId) {
         // 1. consulta o voo (404 -> FlightNotFoundException)
         FlightInfo info = airlines.getFlight(flight, day);
 
-        // 2. taxa de câmbio
+        // 2. taxa de câmbio (P2: validada antes de qualquer cálculo ou venda)
         ExchangeRate rate = exchange.getRate();
+        BigDecimal validRate = rateValidator.validate(rate);
 
         // 3. efetiva a venda (409 -> SoldOutException)
         SellResult sell = airlines.sell(flight, day);
 
         // 4. cálculos
         BigDecimal valueUSD = info.priceUSD();
-        BigDecimal valueBRL = valueUSD.multiply(rate.rate()).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal valueBRL = valueUSD.multiply(validRate).setScale(2, RoundingMode.HALF_UP);
         int bonus = valueUSD.setScale(0, RoundingMode.FLOOR).intValueExact();
 
         // 5. bônus de fidelidade (no caminho crítico, de propósito)
@@ -65,6 +70,6 @@ public class PurchaseService {
                 valueUSD, valueBRL, Instant.now());
 
         return new BuyTicketResponse(sell.transactionId(), flight, day, user,
-                valueUSD, valueBRL, rate.rate(), rate.asOf(), bonus);
+                valueUSD, valueBRL, validRate, rate.asOf(), bonus);
     }
 }

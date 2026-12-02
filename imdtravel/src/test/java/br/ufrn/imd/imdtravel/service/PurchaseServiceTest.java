@@ -14,9 +14,12 @@ import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.Duration;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.BeforeEach;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -31,10 +34,12 @@ import br.ufrn.imd.imdtravel.client.dto.BonusResult;
 import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellResult;
+import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.InvalidRateException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
+import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 
 @ExtendWith(MockitoExtension.class)
 class PurchaseServiceTest {
@@ -48,9 +53,20 @@ class PurchaseServiceTest {
     @Mock ExchangeClient exchange;
     @Mock FidelityClient fidelity;
     @Mock SaleService saleService;
-    @Spy RateValidator rateValidator = new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
 
-    @InjectMocks PurchaseService service;
+    private final RateValidator rateValidator =
+        new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
+private PurchaseService service;
+
+    @BeforeEach
+    void setUp() {
+        ImdTravelProperties props = new ImdTravelProperties(null, null, null, null,
+                new ImdTravelProperties.Deadline(Duration.ofSeconds(5), Duration.ofMillis(300)),
+                new ImdTravelProperties.Timeouts(Duration.ofSeconds(1), Duration.ofSeconds(1),
+                        Duration.ofMillis(2500), Duration.ofSeconds(2), Duration.ofMillis(500)),
+                null, null, null, null);
+        service = new PurchaseService(airlines, exchange, fidelity, saleService, rateValidator, props);
+    }
 
     private FlightInfo flightInfo(String price) {
         return new FlightInfo(FLIGHT, DAY, new BigDecimal(price), 20);

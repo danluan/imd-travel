@@ -1,0 +1,57 @@
+
+== Cenário: resposta
+   falha no endpoint de CONVERT, serviço exchange: FAULT_CONVERT_P=1 FAULT_CONVERT_TTL_SEC=0
+   5 compras de IMD200 em 2026-12-05 para o usuário cen1796187491, uma a cada 1 s
+
+== Preparando: recriando AirlinesHub, Exchange e Fidelity (falha ligada em exchange)
+   pronto: estoque reiniciado, falha ligada em exchange, IMDTravel reiniciado
+
+== Compras
+   nº   t(s)   status duração   resultado
+   1    +0     500    0.117450s internal-error
+   2    +1     201    0.567694s valueBRL=-2587.70  rate=-5.5116
+   3    +2     201    0.504143s valueBRL=258769620.00  rate=5.5116E+5
+   4    +3     201    0.543281s valueBRL=0.00  rate=0
+   5    +4     201    0.888173s valueBRL=258769620000.00  rate=5.5116E+8
+
+== Balanço
+   compras respondidas com 201                  4 de 5
+   compras respondidas com 500                  1
+   assentos consumidos no AirlinesHub           4  (estoque 20 → 16)
+   vendas registradas no IMDTravel (/sales)     4
+   bônus creditados no Fidelity                 4
+
+   ⚠ 4 venda(s) registrada(s) com taxa fora da faixa [5.00, 6.00] — aceitas com 201
+
+== Caminho da compra cen1796187491-1 pelos logs (X-Correlation-Id)
+   04:58:24.966  imdtravel  requisicao.recebida  ms=0  /buyTicket
+   04:58:25.030  airlineshub  requisicao.recebida  /flight?flight=IMD200&day=2026-12-05
+   04:58:25.047  airlineshub  resposta.enviada  ms=18  /flight?flight=IMD200&day=2026-12-05  status=200
+   04:58:25.053  imdtravel  chamada.concluida  ms=36  /flight  status=200
+   04:58:25.059  exchange  falha.disparada  tipo=resposta
+   04:58:25.059  exchange  requisicao.recebida  /convert
+   04:58:25.073  exchange  falha.corrupcao  variante=nao_numerico rateEnviado="abc"
+   04:58:25.074  exchange  falha.aplicada  ms=0  tipo=resposta
+   04:58:25.074  exchange  resposta.enviada  ms=15  /convert  status=200
+   04:58:25.075  imdtravel  chamada.concluida  ms=17  /convert  status=200
+   04:58:25.077  imdtravel  erro.interno  ms=0
+   04:58:25.082  imdtravel  resposta.enviada  ms=116  /buyTicket  status=500
+
+== Eventos da falha em exchange (todas as compras)
+   04:58:25.059  cen1796187491-1  falha.disparada  fimJanela=04:58:25.059
+   04:58:25.073  cen1796187491-1  falha.corrupcao  variante=nao_numerico
+   04:58:25.074  cen1796187491-1  falha.aplicada  ms=0  disparou=true  fimJanela=04:58:25.059
+   04:58:25.972  cen1796187491-2  falha.disparada  fimJanela=04:58:25.972
+   04:58:25.973  cen1796187491-2  falha.aplicada  ms=0  disparou=true  fimJanela=04:58:25.972
+   04:58:25.973  cen1796187491-2  falha.corrupcao  variante=negativo
+   04:58:26.974  cen1796187491-3  falha.disparada  fimJanela=04:58:26.973
+   04:58:26.975  cen1796187491-3  falha.aplicada  ms=0  disparou=true  fimJanela=04:58:26.973
+   04:58:26.975  cen1796187491-3  falha.corrupcao  variante=absurdo
+   04:58:27.974  cen1796187491-4  falha.disparada  fimJanela=04:58:27.974
+   04:58:27.975  cen1796187491-4  falha.aplicada  ms=0  disparou=true  fimJanela=04:58:27.974
+   04:58:27.975  cen1796187491-4  falha.corrupcao  variante=zero
+   04:58:28.976  cen1796187491-5  falha.aplicada  ms=0  disparou=true  fimJanela=04:58:28.976
+   04:58:28.976  cen1796187491-5  falha.corrupcao  variante=absurdo
+   04:58:28.976  cen1796187491-5  falha.disparada  fimJanela=04:58:28.976
+
+   falha desligada: exchange recriado com os valores padrão (e IMDTravel reiniciado)

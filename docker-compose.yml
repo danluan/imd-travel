@@ -72,6 +72,15 @@ services:
       AIRLINESHUB_URL: http://airlineshub:8080
       EXCHANGE_URL: http://exchange:8080
       FIDELITY_URL: http://fidelity:8080
+      # P5: crédito do bônus. Timeout de cada chamada ao Fidelity, espera entre reenvios
+      # (inicial × multiplicador, até o máximo), intervalo em que a fila é lida e espera entre
+      # as duas conferências no /points antes de reenviar um bônus incerto.
+      TIMEOUT_BONUS: ${TIMEOUT_BONUS:-2s}
+      BONUS_RETRY_INITIAL: ${BONUS_RETRY_INITIAL:-1s}
+      BONUS_RETRY_MAX: ${BONUS_RETRY_MAX:-30s}
+      BONUS_RETRY_MULTIPLIER: ${BONUS_RETRY_MULTIPLIER:-2.0}
+      BONUS_POLL_INTERVAL: ${BONUS_POLL_INTERVAL:-1s}
+      BONUS_VERIFY_DELAY: ${BONUS_VERIFY_DELAY:-2s}
     ports:
       - "${IMDTRAVEL_HOST_PORT:-8080}:8080"   # a única porta exposta ao hospedeiro
     volumes:

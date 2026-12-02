@@ -7,6 +7,7 @@ import org.springframework.web.client.RestClient;
 
 import br.ufrn.imd.imdtravel.client.dto.BonusRequest;
 import br.ufrn.imd.imdtravel.client.dto.BonusResult;
+import br.ufrn.imd.imdtravel.client.dto.PointsResult;
 
 @Component
 public class FidelityClient {
@@ -25,5 +26,13 @@ public class FidelityClient {
                 .body(new BonusRequest(user, bonus))
                 .retrieve()
                 .body(BonusResult.class);
+    }
+
+    /** GET /points?user= ; usado para conferir se um bônus incerto chegou a ser creditado (P5). */
+    public PointsResult getPoints(String user) {
+        return restClient.get()
+                .uri("/points?user={user}", user)
+                .retrieve()
+                .body(PointsResult.class);
     }
 }

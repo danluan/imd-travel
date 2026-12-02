@@ -1,8 +1,5 @@
 package br.ufrn.imd.imdtravel.client;
 
-import java.net.http.HttpConnectTimeoutException;
-import java.net.ConnectException;
-import java.net.http.HttpConnectTimeoutException;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
@@ -59,19 +56,10 @@ public class AirlinesHubClient {
                     })
                     .body(SellResult.class);
         } catch (ResourceAccessException e) {
-            if (requestNeverSent(e)) {
+            if (ConnectionFailures.requestNeverSent(e)) {
                 throw e;   // conexão recusada ou timeout de conexão: certeza de que não vendeu
             }
             throw new SaleUncertainException(flight, day, e);
         }
-    }
-
-    private static boolean requestNeverSent(Throwable e) {
-        for (Throwable t = e; t != null; t = t.getCause()) {
-            if (t instanceof ConnectException || t instanceof HttpConnectTimeoutException) {
-                return true;
-            }
-        }
-        return false;
     }
 }

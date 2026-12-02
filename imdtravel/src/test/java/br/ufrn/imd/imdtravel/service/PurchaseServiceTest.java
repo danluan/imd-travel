@@ -31,14 +31,13 @@ import org.springframework.web.client.RestClientException;
 
 import br.ufrn.imd.imdtravel.client.AirlinesHubClient;
 import br.ufrn.imd.imdtravel.client.ExchangeClient;
-import br.ufrn.imd.imdtravel.client.FidelityClient;
-import br.ufrn.imd.imdtravel.client.dto.BonusResult;
 import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellResult;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
 import br.ufrn.imd.imdtravel.domain.Degradation;
+import br.ufrn.imd.imdtravel.domain.PendingBonus;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.InvalidRateException;
 import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
@@ -55,7 +54,7 @@ class PurchaseServiceTest {
 
     @Mock AirlinesHubClient airlines;
     @Mock ExchangeClient exchange;
-    @Mock FidelityClient fidelity;
+    @Mock BonusService bonusService;
     @Mock SaleService saleService;
 
     private final RateValidator rateValidator =
@@ -69,7 +68,15 @@ private PurchaseService service;
                 new ImdTravelProperties.Timeouts(Duration.ofSeconds(1), Duration.ofSeconds(1),
                         Duration.ofMillis(2500), Duration.ofSeconds(2), Duration.ofMillis(500)),
                 null, null, null, null);
-        service = new PurchaseService(airlines, exchange, fidelity, saleService, rateValidator, props);
+        service = new PurchaseService(airlines, exchange, bonusService, saleService, rateValidator, props);
+    }
+
+    /** Faz o registro da venda devolver um bônus pendente de "amount" pontos. */
+    private PendingBonus bonusGravado(String tx, int amount) {
+        PendingBonus pending = new PendingBonus(CID, tx, USER, amount, 0);
+        when(saleService.recordWithBonus(eq(CID), eq(tx), eq(FLIGHT), eq(DAY), eq(USER),
+                any(), any(), any(Instant.class), eq(amount))).thenReturn(pending);
+        return pending;
     }
 
     private FlightInfo flightInfo(String price) {
@@ -85,17 +92,19 @@ private PurchaseService service;
         when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("350.50"));
         when(exchange.getRate()).thenReturn(rate());
         when(airlines.sell(FLIGHT, DAY)).thenReturn(new SellResult("tx-1", 19));
-        when(fidelity.addBonus(USER, 350)).thenReturn(new BonusResult(USER, 350));
+        PendingBonus pending = bonusGravado("tx-1", 350);
+        when(bonusService.tryCredit(eq(pending), any(Deadline.class))).thenReturn(true);
 
         BuyTicketResponse resp = service.buy(FLIGHT, DAY, USER, CID);
 
-        InOrder order = inOrder(airlines, exchange, fidelity, saleService);
+        InOrder order = inOrder(airlines, exchange, saleService, bonusService);
         order.verify(airlines).getFlight(FLIGHT, DAY);
         order.verify(exchange).getRate();
         order.verify(airlines).sell(FLIGHT, DAY);
-        order.verify(fidelity).addBonus(USER, 350);
-        order.verify(saleService).record(eq(CID), eq("tx-1"), eq(FLIGHT), eq(DAY), eq(USER),
-                eq(new BigDecimal("350.50")), eq(new BigDecimal("1920.18")), any(Instant.class));
+        // P5: a venda e o bônus são gravados ANTES de falar com o Fidelity
+        order.verify(saleService).recordWithBonus(eq(CID), eq("tx-1"), eq(FLIGHT), eq(DAY), eq(USER),
+                eq(new BigDecimal("350.50")), eq(new BigDecimal("1920.18")), any(Instant.class), eq(350));
+        order.verify(bonusService).tryCredit(eq(pending), any(Deadline.class));
 
         assertThat(resp.transactionId()).isEqualTo("tx-1");
         assertThat(resp.flight()).isEqualTo(FLIGHT);
@@ -106,6 +115,8 @@ private PurchaseService service;
         assertThat(resp.rate()).isEqualByComparingTo("5.4784");
         assertThat(resp.rateAsOf()).isEqualTo("2026-11-23T20:00:00Z");
         assertThat(resp.bonus()).isEqualTo(350);
+        assertThat(resp.degraded()).isFalse();
+        assertThat(resp.degradations()).isEmpty();
     }
 
     @Test
@@ -113,12 +124,12 @@ private PurchaseService service;
         when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("99.99"));
         when(exchange.getRate()).thenReturn(rate());
         when(airlines.sell(FLIGHT, DAY)).thenReturn(new SellResult("tx-2", 18));
-        when(fidelity.addBonus(USER, 99)).thenReturn(new BonusResult(USER, 99));
+        PendingBonus pending = bonusGravado("tx-2", 99);
+        when(bonusService.tryCredit(eq(pending), any(Deadline.class))).thenReturn(true);
 
         BuyTicketResponse resp = service.buy(FLIGHT, DAY, USER, CID);
 
         assertThat(resp.bonus()).isEqualTo(99);
-        verify(fidelity).addBonus(USER, 99);
     }
 
     @Test
@@ -129,7 +140,7 @@ private PurchaseService service;
                 .isInstanceOf(FlightNotFoundException.class);
 
         verify(airlines, never()).sell(anyString(), anyString());
-        verifyNoInteractions(exchange, fidelity, saleService);
+        verifyNoInteractions(exchange, bonusService, saleService);
     }
 
     @Test
@@ -141,7 +152,7 @@ private PurchaseService service;
                 .isInstanceOf(RestClientException.class);
 
         verify(airlines, never()).sell(anyString(), anyString());
-        verifyNoInteractions(fidelity, saleService);
+        verifyNoInteractions(bonusService, saleService);
     }
 
     @Test
@@ -153,23 +164,23 @@ private PurchaseService service;
         assertThatThrownBy(() -> service.buy(FLIGHT, DAY, USER, CID))
                 .isInstanceOf(SoldOutException.class);
 
-        verifyNoInteractions(fidelity, saleService);
+        verifyNoInteractions(bonusService, saleService);
     }
 
     @Test
-    void falhaNoFidelityPropagaESemRegistroDeVenda() {
+    void falhaNoFidelityNaoDerrubaACompraEDeclaraBonusPendente() {
         when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("350.50"));
         when(exchange.getRate()).thenReturn(rate());
         when(airlines.sell(FLIGHT, DAY)).thenReturn(new SellResult("tx-3", 17));
-        when(fidelity.addBonus(USER, 350)).thenThrow(new RestClientException("fidelity fora do ar"));
+        PendingBonus pending = bonusGravado("tx-3", 350);
+        when(bonusService.tryCredit(eq(pending), any(Deadline.class))).thenReturn(false);
 
-        assertThatThrownBy(() -> service.buy(FLIGHT, DAY, USER, CID))
-                .isInstanceOf(RestClientException.class);
+        BuyTicketResponse resp = service.buy(FLIGHT, DAY, USER, CID);
 
-        // O assento já foi consumido no AirlinesHub, e nada foi gravado (cenário O3).
-        verify(airlines).sell(FLIGHT, DAY);
-        verify(saleService, never()).record(anyString(), anyString(), anyString(), anyString(),
-                anyString(), any(), any(), any());
+        assertThat(resp.transactionId()).isEqualTo("tx-3");
+        assertThat(resp.bonus()).isEqualTo(350);
+        assertThat(resp.degraded()).isTrue();
+        assertThat(resp.degradations()).containsExactly(Degradation.BONUS_PENDING);
     }
 
     @Test
@@ -181,7 +192,7 @@ private PurchaseService service;
                 .isInstanceOf(InvalidRateException.class);
 
         verify(airlines, never()).sell(anyString(), anyString());
-        verifyNoInteractions(fidelity, saleService);
+        verifyNoInteractions(bonusService, saleService);
     }
     @Test
     void vendaIncertaResponde200ComSaleUncertainENaoRepeteOSell() {
@@ -199,7 +210,7 @@ private PurchaseService service;
         verify(airlines, times(1)).sell(FLIGHT, DAY);
         verify(saleService).recordUncertain(eq(CID), eq(FLIGHT), eq(DAY), eq(USER),
                 eq(new BigDecimal("350.50")), eq(new BigDecimal("1920.18")), any(Instant.class));
-        verify(saleService, never()).record(any(), any(), any(), any(), any(), any(), any(), any());
-        verifyNoInteractions(fidelity);
+        verify(saleService, never()).recordWithBonus(any(), any(), any(), any(), any(), any(), any(), any(), anyInt());
+        verifyNoInteractions(bonusService);
     }
 }

@@ -12,13 +12,13 @@ import org.springframework.stereotype.Service;
 import br.ufrn.imd.imdtravel.client.AirlinesHubClient;
 import br.ufrn.imd.imdtravel.client.CallTimeout;
 import br.ufrn.imd.imdtravel.client.ExchangeClient;
-import br.ufrn.imd.imdtravel.client.FidelityClient;
 import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellResult;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
 import br.ufrn.imd.imdtravel.domain.Degradation;
+import br.ufrn.imd.imdtravel.domain.PendingBonus;
 import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
 
 /**
@@ -29,6 +29,8 @@ import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
  * P2: a taxa é validada antes de qualquer cálculo ou venda.
  * P3: o /sell é chamado no máximo uma vez, nunca repetido.
  * P4: venda sem resposta vira resposta 200 com SALE_UNCERTAIN, e não 201 nem 500.
+ * P5: venda e bônus devido são gravados juntos logo após o /sell; falha do Fidelity
+ *     não derruba a compra, e o bônus pendente é reenviado pelo BonusService.
  *
  * Sem @Transactional aqui (D-07): a transação cobre só o save, dentro do SaleService.
  */
@@ -37,18 +39,18 @@ public class PurchaseService {
 
     private final AirlinesHubClient airlines;
     private final ExchangeClient exchange;
-    private final FidelityClient fidelity;
+    private final BonusService bonusService;
     private final SaleService saleService;
     private final RateValidator rateValidator;
     private final ImdTravelProperties.Deadline deadlineConfig;
     private final ImdTravelProperties.Timeouts timeouts;
 
     public PurchaseService(AirlinesHubClient airlines, ExchangeClient exchange,
-                           FidelityClient fidelity, SaleService saleService,
+                           BonusService bonusService, SaleService saleService,
                            RateValidator rateValidator, ImdTravelProperties props) {
         this.airlines = airlines;
         this.exchange = exchange;
-        this.fidelity = fidelity;
+        this.bonusService = bonusService;
         this.saleService = saleService;
         this.rateValidator = rateValidator;
         this.deadlineConfig = props.deadline();
@@ -78,15 +80,16 @@ public class PurchaseService {
             return uncertainSale(flight, day, user, correlationId, valueUSD, valueBRL, validRate, rate);
         }
 
-        // 4. bônus de fidelidade (ainda no caminho crítico; o P5 vai tirá-lo daqui)
-        call(deadline, timeouts.bonus(), () -> fidelity.addBonus(user, bonus));
+        // 4. registro local: venda e bônus devido, na mesma transação, antes do Fidelity (P5)
+        PendingBonus pending = saleService.recordWithBonus(correlationId, sell.transactionId(),
+                flight, day, user, valueUSD, valueBRL, Instant.now(), bonus);
 
-        // 5. registro local: só depois do passo 4 (defeito da Parte 1; o P5 trata)
-        saleService.record(correlationId, sell.transactionId(), flight, day, user,
-                valueUSD, valueBRL, Instant.now());
+        // 5. uma tentativa de creditar o bônus; se falhar, a compra continua valendo
+        boolean credited = bonusService.tryCredit(pending, deadline);
+        List<Degradation> degradations = credited ? List.of() : List.of(Degradation.BONUS_PENDING);
 
-        return new BuyTicketResponse(sell.transactionId(), flight, day, user,
-                valueUSD, valueBRL, validRate, rate.asOf(), bonus);
+        return new BuyTicketResponse(sell.transactionId(), flight, day, user, valueUSD, valueBRL,
+                validRate, rate.asOf(), bonus, !degradations.isEmpty(), degradations);
     }
 
     /**

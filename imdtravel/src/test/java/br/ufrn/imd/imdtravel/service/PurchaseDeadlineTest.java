@@ -3,6 +3,7 @@ package br.ufrn.imd.imdtravel.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -32,7 +33,6 @@ import com.sun.net.httpserver.HttpServer;
 
 import br.ufrn.imd.imdtravel.client.AirlinesHubClient;
 import br.ufrn.imd.imdtravel.client.ExchangeClient;
-import br.ufrn.imd.imdtravel.client.FidelityClient;
 import br.ufrn.imd.imdtravel.client.TimeoutRequestFactory;
 import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
@@ -49,7 +49,7 @@ class PurchaseDeadlineTest {
     private ExecutorService pool;
     private AirlinesHubClient airlines;
     private final ExchangeClient exchange = mock(ExchangeClient.class);
-    private final FidelityClient fidelity = mock(FidelityClient.class);
+    private final BonusService bonusService = mock(BonusService.class);
     private final SaleService saleService = mock(SaleService.class);
     private volatile boolean flightPendurado;
     private final AtomicInteger sellHits = new AtomicInteger();   // quantos /sell chegaram ao servidor
@@ -114,7 +114,7 @@ class PurchaseDeadlineTest {
                         Duration.ofSeconds(2), Duration.ofMillis(500)),
                 null, null, null, null);
         RateValidator validator = new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
-        return new PurchaseService(airlines, exchange, fidelity, saleService, validator, props);
+        return new PurchaseService(airlines, exchange, bonusService, saleService, validator, props);
     }
 
     private long medeMs(Runnable compra) {
@@ -139,8 +139,9 @@ class PurchaseDeadlineTest {
         assertThat(resp.degradations()).containsExactly(Degradation.SALE_UNCERTAIN);
         verify(saleService).recordUncertain(eq("cid"), eq("IMD100"), eq("2026-12-01"), eq("ana"),
                 any(), any(), any(Instant.class));
-        verify(saleService, never()).record(any(), any(), any(), any(), any(), any(), any(), any());
-        verifyNoInteractions(fidelity);
+        verify(saleService, never()).recordWithBonus(any(), any(), any(), any(), any(), any(), any(), any(),
+                anyInt());
+        verifyNoInteractions(bonusService);
     }
 
     @Test
@@ -151,7 +152,7 @@ class PurchaseDeadlineTest {
         long ms = medeMs(() -> service.buy("IMD100", "2026-12-01", "ana", "cid"));
 
         assertThat(ms).isBetween(900L, 2500L);
-        verifyNoInteractions(fidelity, saleService);
+        verifyNoInteractions(bonusService, saleService);
     }
 
     @Test

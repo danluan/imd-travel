@@ -50,7 +50,8 @@ public record ImdTravelProperties(
             @DefaultValue("1s") Duration retryInitialDelay,
             @DefaultValue("30s") Duration retryMaxDelay,
             @DefaultValue("2.0") double retryMultiplier,
-            @DefaultValue("1s") Duration pollInterval) {}
+            @DefaultValue("1s") Duration pollInterval,
+            @DefaultValue("2s") Duration verifyDelay) {}
 
 /** P2: faixa de taxa aceita (contrato do Exchange: 5,00 a 6,00). */
     public record Rate(

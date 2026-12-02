@@ -1,7 +1,48 @@
 package br.ufrn.imd.imdtravel.config;
 
+import java.time.Duration;
+
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 @ConfigurationProperties(prefix = "imdtravel")
-public record ImdTravelProperties(String airlineshubUrl, String exchangeUrl, String fidelityUrl, String salesDir) {
+public record ImdTravelProperties(
+        String airlineshubUrl, String exchangeUrl, String fidelityUrl, String salesDir,
+        @DefaultValue Deadline deadline,
+        @DefaultValue Timeouts timeouts,
+        @DefaultValue Cache cache,
+        @DefaultValue Breaker breaker,
+        @DefaultValue Bonus bonus) {
+
+    /** P1: prazo total da compra e reserva para gravar e responder. */
+    public record Deadline(
+            @DefaultValue("5s") Duration total,
+            @DefaultValue("300ms") Duration reserve) {}
+
+    /** P1: timeout máximo de cada chamada (também limitado pelo orçamento restante). */
+    public record Timeouts(
+            @DefaultValue("1s") Duration flight,
+            @DefaultValue("1s") Duration convert,
+            @DefaultValue("2500ms") Duration sell,
+            @DefaultValue("2s") Duration bonus) {}
+
+    /** P6: idade máxima do dado guardado que pode ser usado numa compra degradada. */
+    public record Cache(
+            @DefaultValue("60s") Duration rateMaxAge,
+            @DefaultValue("1h") Duration flightMaxAge) {}
+
+    /** P7: circuit breaker (um por chamada, mesmos parâmetros no início). */
+    public record Breaker(
+            @DefaultValue("50") float failureRateThreshold,
+            @DefaultValue("10") int slidingWindowSize,
+            @DefaultValue("5") int minimumCalls,
+            @DefaultValue("10s") Duration openDuration,
+            @DefaultValue("3") int halfOpenCalls) {}
+
+    /** P5: reenvio do bônus pendente, com espera crescente. */
+    public record Bonus(
+            @DefaultValue("1s") Duration retryInitialDelay,
+            @DefaultValue("30s") Duration retryMaxDelay,
+            @DefaultValue("2.0") double retryMultiplier,
+            @DefaultValue("1s") Duration pollInterval) {}
 }

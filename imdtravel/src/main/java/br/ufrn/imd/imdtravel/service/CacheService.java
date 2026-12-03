@@ -16,6 +16,8 @@ import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.domain.LastValidValue;
 import br.ufrn.imd.imdtravel.obs.JsonLogger;
 import br.ufrn.imd.imdtravel.repository.LastValidValueRepository;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /**
  * P6 (Data Reset, 41): guarda a última taxa válida e o último preço de cada voo e dia, para
@@ -33,22 +35,25 @@ public class CacheService {
     private final LastValidValueRepository repository;
     private final ExchangeClient exchange;
     private final RateValidator rateValidator;
+    private final CircuitBreaker convertBreaker;
     private final JsonLogger logger;
     private final ImdTravelProperties.Cache config;
     private final LongSupplier clockMs;
 
     @Autowired
     public CacheService(LastValidValueRepository repository, ExchangeClient exchange,
-                        RateValidator rateValidator, JsonLogger logger, ImdTravelProperties props) {
-        this(repository, exchange, rateValidator, logger, props, System::currentTimeMillis);
+                        RateValidator rateValidator, CircuitBreakerRegistry breakers,
+                        JsonLogger logger, ImdTravelProperties props) {
+        this(repository, exchange, rateValidator, breakers, logger, props, System::currentTimeMillis);
     }
 
     CacheService(LastValidValueRepository repository, ExchangeClient exchange,
-                 RateValidator rateValidator, JsonLogger logger, ImdTravelProperties props,
-                 LongSupplier clockMs) {
+                 RateValidator rateValidator, CircuitBreakerRegistry breakers, JsonLogger logger,
+                 ImdTravelProperties props, LongSupplier clockMs) {
         this.repository = repository;
         this.exchange = exchange;
         this.rateValidator = rateValidator;
+        this.convertBreaker = breakers.circuitBreaker("convert");
         this.logger = logger;
         this.config = props.cache();
         this.clockMs = clockMs;
@@ -74,12 +79,17 @@ public class CacheService {
     /**
      * Renova a taxa em segundo plano; sem isso, um minuto sem vendas deixaria a taxa vencida.
      * Não define CallTimeout: vale o padrão do cliente do Exchange, que é o timeout do /convert.
+     * P7: usa o mesmo circuito da compra. Aberto, não insiste no Exchange; passada a espera, esta
+     * chamada serve de teste e fecha o circuito mesmo sem nenhuma venda.
      */
     @Scheduled(fixedDelayString = "${imdtravel.cache.rate-refresh-interval}")
     public void refreshRate() {
         try {
-            ExchangeRate rate = exchange.getRate();
-            rateValidator.validate(rate);
+            ExchangeRate rate = convertBreaker.executeSupplier(() -> {
+                ExchangeRate received = exchange.getRate();
+                rateValidator.validate(received);
+                return received;
+            });
             saveRate(rate);
         } catch (RuntimeException e) {
             // A taxa guardada continua valendo até vencer; a próxima renovação tenta de novo.

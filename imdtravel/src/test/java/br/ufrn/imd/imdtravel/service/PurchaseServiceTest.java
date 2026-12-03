@@ -39,10 +39,12 @@ import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
 import br.ufrn.imd.imdtravel.domain.Degradation;
 import br.ufrn.imd.imdtravel.domain.PendingBonus;
+import br.ufrn.imd.imdtravel.service.exception.DeadlineExceededException;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.InvalidRateException;
 import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 
 @ExtendWith(MockitoExtension.class)
@@ -61,16 +63,22 @@ class PurchaseServiceTest {
 
     private final RateValidator rateValidator =
         new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
+    private final CircuitBreakerRegistry breakers = CircuitBreakerRegistry.ofDefaults();
 private PurchaseService service;
 
     @BeforeEach
     void setUp() {
+        service = serviceWithTotal(Duration.ofSeconds(5));
+    }
+
+    private PurchaseService serviceWithTotal(Duration total) {
         ImdTravelProperties props = new ImdTravelProperties(null, null, null, null,
-                new ImdTravelProperties.Deadline(Duration.ofSeconds(5), Duration.ofMillis(300)),
+                new ImdTravelProperties.Deadline(total, Duration.ofMillis(300)),
                 new ImdTravelProperties.Timeouts(Duration.ofSeconds(1), Duration.ofSeconds(1),
                         Duration.ofMillis(2500), Duration.ofSeconds(2), Duration.ofMillis(500)),
                 null, null, null, null);
-        service = new PurchaseService(airlines, exchange, bonusService, saleService, rateValidator, cache, props);
+        return new PurchaseService(airlines, exchange, bonusService, saleService, rateValidator, cache,
+                breakers, props);
     }
 
     /** Faz o registro da venda devolver um bônus pendente de "amount" pontos. */
@@ -275,5 +283,18 @@ private PurchaseService service;
 
         assertThat(resp.degradations()).containsExactly(
                 Degradation.FLIGHT_CACHED, Degradation.RATE_CACHED, Degradation.SALE_UNCERTAIN);
+    }
+
+    // --- P7 ------------------------------------------------------------------------------------
+
+    @Test
+    void prazoEsgotadoNaoContaComoFalhaDaDependencia() {
+        PurchaseService semPrazo = serviceWithTotal(Duration.ofMillis(100));   // menor que a reserva
+
+        assertThatThrownBy(() -> semPrazo.buy(FLIGHT, DAY, USER, CID))
+                .isInstanceOf(DeadlineExceededException.class);
+
+        verifyNoInteractions(airlines);
+        assertThat(breakers.circuitBreaker("flight").getMetrics().getNumberOfBufferedCalls()).isZero();
     }
 }

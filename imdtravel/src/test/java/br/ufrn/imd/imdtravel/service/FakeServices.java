@@ -4,14 +4,17 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
-/** As três dependências falsas num servidor HTTP só, cada chamada com a sua falha (testes da P6). */
+/** As três dependências falsas num servidor HTTP só, cada chamada com a sua falha (testes da P6 e da P7). */
 class FakeServices implements AutoCloseable {
 
     enum Fault {
@@ -19,7 +22,9 @@ class FakeServices implements AutoCloseable {
         HANG,        // aceita a conexão e não responde (Tempo, Omissão, serviço pausado)
         CUT,         // corta a conexão sem resposta
         ERROR_500,
-        NOT_FOUND
+        NOT_FOUND,
+        SOLD_OUT,
+        LOST_ANSWER  // atende, mas corta a conexão sem resposta
     }
 
     static final String FLIGHT_OK = "{\"flight\":\"IMD100\",\"day\":\"2026-12-01\",\"priceUSD\":350.50,"
@@ -32,9 +37,11 @@ class FakeServices implements AutoCloseable {
     volatile String flightBody;
     volatile String convertBody;
 
+    final AtomicInteger flights = new AtomicInteger();
     final AtomicInteger converts = new AtomicInteger();
     final AtomicInteger sells = new AtomicInteger();
-    final AtomicInteger fidelityCalls = new AtomicInteger();
+    final AtomicInteger fidelityCalls = new AtomicInteger();   // POST /bonus e GET /points
+    final List<String> credits = new CopyOnWriteArrayList<>();   // cid de cada bônus creditado
 
     private final HttpServer server;
     private final ExecutorService pool = Executors.newCachedThreadPool(r -> {
@@ -51,7 +58,10 @@ class FakeServices implements AutoCloseable {
             throw new UncheckedIOException(e);
         }
         server.setExecutor(pool);
-        server.createContext("/flight", ex -> answer(ex, flight, 200, flightBody));
+        server.createContext("/flight", ex -> {
+            flights.incrementAndGet();
+            answer(ex, flight, 200, flightBody);
+        });
         server.createContext("/convert", ex -> {
             converts.incrementAndGet();
             answer(ex, convert, 200, convertBody);
@@ -62,11 +72,15 @@ class FakeServices implements AutoCloseable {
         });
         server.createContext("/bonus", ex -> {
             fidelityCalls.incrementAndGet();
-            answer(ex, fidelity, 201, "{\"user\":\"ana\",\"totalPoints\":350}");
+            Fault fault = fidelity;
+            if (fault == Fault.NONE || fault == Fault.LOST_ANSWER) {
+                credits.add(ex.getRequestHeaders().getFirst("X-Correlation-Id"));
+            }
+            answer(ex, fault, 201, "{\"user\":\"ana\",\"totalPoints\":350}");
         });
         server.createContext("/points", ex -> {
             fidelityCalls.incrementAndGet();
-            answer(ex, fidelity, 200, "{\"user\":\"ana\",\"totalPoints\":0,\"entries\":[]}");
+            answer(ex, fidelity, 200, pointsJson());
         });
         server.start();
     }
@@ -76,14 +90,22 @@ class FakeServices implements AutoCloseable {
         flight = convert = sell = fidelity = Fault.NONE;
         flightBody = FLIGHT_OK;
         rate("5.4784", "t-atual");
+        flights.set(0);
         converts.set(0);
         sells.set(0);
         fidelityCalls.set(0);
+        credits.clear();
     }
 
     /** "json" é o valor do campo rate como sai no JSON: 5.4784, "abc", null... */
     final void rate(String json, String asOf) {
         convertBody = "{\"rate\":" + json + ",\"asOf\":\"" + asOf + "\"}";
+    }
+
+    private String pointsJson() {
+        return credits.stream()
+                .map(cid -> "{\"bonus\":350,\"cid\":\"" + cid + "\",\"ts\":\"t\"}")
+                .collect(Collectors.joining(",", "{\"user\":\"ana\",\"totalPoints\":0,\"entries\":[", "]}"));
     }
 
     String url() {
@@ -108,9 +130,10 @@ class FakeServices implements AutoCloseable {
                 }
                 ex.close();
             }
-            case CUT -> ex.close();
+            case CUT, LOST_ANSWER -> ex.close();
             case ERROR_500 -> send(ex, 500, "{}");
             case NOT_FOUND -> send(ex, 404, "{\"error\":\"not-found\"}");
+            case SOLD_OUT -> send(ex, 409, "{\"error\":\"sold-out\"}");
         }
     }
 

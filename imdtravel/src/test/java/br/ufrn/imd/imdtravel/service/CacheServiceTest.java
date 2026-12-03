@@ -28,6 +28,7 @@ import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.domain.LastValidValue;
 import br.ufrn.imd.imdtravel.obs.JsonLogger;
 import br.ufrn.imd.imdtravel.repository.LastValidValueRepository;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /** P6: idade máxima, com relógio controlado pelo teste e SQLite real. */
 @DataJpaTest
@@ -149,7 +150,7 @@ class CacheServiceTest {
                 null, null, null);
         return new CacheService(repo, exchange,
                 new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0")),
-                new JsonLogger(), props, () -> now);
+                CircuitBreakerRegistry.ofDefaults(), new JsonLogger(), props, () -> now);
     }
 
     private static ExchangeRate rate(String value, String asOf) {

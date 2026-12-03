@@ -23,6 +23,9 @@ import br.ufrn.imd.imdtravel.domain.Degradation;
 import br.ufrn.imd.imdtravel.domain.PendingBonus;
 import br.ufrn.imd.imdtravel.service.exception.InvalidRateException;
 import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /**
  * Orquestra a compra: 4 chamadas síncronas, em ordem, sem paralelismo (R-02).
@@ -36,6 +39,8 @@ import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
  *     não derruba a compra, e o bônus pendente é reenviado pelo BonusService.
  * P6: se o /flight ou o /convert falha, a compra usa o último valor válido guardado pelo
  *     CacheService e declara a degradação. Sem valor guardado, o erro propaga sem vender.
+ * P7: cada chamada passa pelo seu circuito. Aberto, ele recusa na hora (CallNotPermittedException):
+ *     no /flight e no /convert vale o P6; no /sell a compra é recusada, com certeza sem vender.
  *
  * Sem @Transactional aqui (D-07): a transação cobre só o save, dentro do SaleService.
  */
@@ -48,19 +53,25 @@ public class PurchaseService {
     private final SaleService saleService;
     private final RateValidator rateValidator;
     private final CacheService cache;
+    private final CircuitBreaker flightBreaker;
+    private final CircuitBreaker convertBreaker;
+    private final CircuitBreaker sellBreaker;
     private final ImdTravelProperties.Deadline deadlineConfig;
     private final ImdTravelProperties.Timeouts timeouts;
 
     public PurchaseService(AirlinesHubClient airlines, ExchangeClient exchange,
                            BonusService bonusService, SaleService saleService,
                            RateValidator rateValidator, CacheService cache,
-                           ImdTravelProperties props) {
+                           CircuitBreakerRegistry breakers, ImdTravelProperties props) {
         this.airlines = airlines;
         this.exchange = exchange;
         this.bonusService = bonusService;
         this.saleService = saleService;
         this.rateValidator = rateValidator;
         this.cache = cache;
+        this.flightBreaker = breakers.circuitBreaker("flight");
+        this.convertBreaker = breakers.circuitBreaker("convert");
+        this.sellBreaker = breakers.circuitBreaker("sell");
         this.deadlineConfig = props.deadline();
         this.timeouts = props.timeouts();
     }
@@ -83,7 +94,7 @@ public class PurchaseService {
         // 3. efetiva a venda: UMA chamada, nunca repetida (P3). 409 -> SoldOutException.
         SellResult sell;
         try {
-            sell = call(deadline, timeouts.sell(), () -> airlines.sell(flight, day));
+            sell = call(deadline, timeouts.sell(), sellBreaker, () -> airlines.sell(flight, day));
         } catch (SaleUncertainException e) {
             return uncertainSale(flight, day, user, correlationId, valueUSD, valueBRL, rate, degradations);
         }
@@ -108,13 +119,16 @@ public class PurchaseService {
     private BigDecimal currentOrCachedPrice(String flight, String day, Deadline deadline,
                                             List<Degradation> degradations) {
         try {
-            FlightInfo info = call(deadline, timeouts.flight(), () -> airlines.getFlight(flight, day));
-            if (info == null || info.priceUSD() == null) {
-                throw new RestClientException("Resposta do /flight sem preço");
-            }
+            FlightInfo info = call(deadline, timeouts.flight(), flightBreaker, () -> {
+                FlightInfo received = airlines.getFlight(flight, day);
+                if (received == null || received.priceUSD() == null) {
+                    throw new RestClientException("Resposta do /flight sem preço");
+                }
+                return received;
+            });
             cache.savePrice(flight, day, info.priceUSD());
             return info.priceUSD();
-        } catch (RestClientException e) {
+        } catch (RestClientException | CallNotPermittedException e) {
             BigDecimal cached = cache.findPrice(flight, day).orElseThrow(() -> e);
             degradations.add(Degradation.FLIGHT_CACHED);
             return cached;
@@ -124,11 +138,15 @@ public class PurchaseService {
     /** P6: taxa atual ou, se o /convert falhou ou mandou taxa inválida (P2), a última válida. */
     private ExchangeRate currentOrCachedRate(Deadline deadline, List<Degradation> degradations) {
         try {
-            ExchangeRate rate = call(deadline, timeouts.convert(), exchange::getRate);
-            rateValidator.validate(rate);
+            // P7: valida dentro do circuito; senão um 200 com taxa errada contaria como sucesso.
+            ExchangeRate rate = call(deadline, timeouts.convert(), convertBreaker, () -> {
+                ExchangeRate received = exchange.getRate();
+                rateValidator.validate(received);
+                return received;
+            });
             cache.saveRate(rate);
             return rate;
-        } catch (RestClientException | InvalidRateException e) {
+        } catch (RestClientException | InvalidRateException | CallNotPermittedException e) {
             ExchangeRate cached = cache.findRate().orElseThrow(() -> e);
             degradations.add(Degradation.RATE_CACHED);
             return cached;
@@ -149,11 +167,14 @@ public class PurchaseService {
                 rate.rate(), rate.asOf(), 0, true, degradations);
     }
 
-    /** Executa a chamada com o timeout calculado pelo orçamento, ou falha sem chamar. */
-    private <T> T call(Deadline deadline, Duration configured, Supplier<T> action) {
+    /**
+     * Executa a chamada com o timeout calculado pelo orçamento, ou falha sem chamar. O timeout
+     * sai antes do circuito: falta de prazo da compra não é falha da dependência (P7).
+     */
+    private <T> T call(Deadline deadline, Duration configured, CircuitBreaker breaker, Supplier<T> action) {
         CallTimeout.set(deadline.timeoutFor(configured));
         try {
-            return action.get();
+            return breaker.executeSupplier(action);
         } finally {
             CallTimeout.clear();
         }

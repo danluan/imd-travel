@@ -14,6 +14,7 @@ import br.ufrn.imd.imdtravel.obs.JsonLogger;
 import br.ufrn.imd.imdtravel.service.exception.DeadlineExceededException;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 
 /**
  * Único lugar do sistema que captura exceções. Ele só MAPEIA falhas para códigos
@@ -51,5 +52,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(DeadlineExceededException.class)
     ResponseEntity<ErrorResponse> deadlineExceeded(DeadlineExceededException e) {
         return ResponseEntity.status(HttpStatus.GATEWAY_TIMEOUT).body(new ErrorResponse("deadline-exceeded"));
+    }
+
+    /** P7: circuito aberto e sem valor guardado para usar. Nada foi vendido. */
+    @ExceptionHandler(CallNotPermittedException.class)
+    ResponseEntity<ErrorResponse> dependencyUnavailable(CallNotPermittedException e) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(new ErrorResponse("dependency-unavailable"));
     }
 }

@@ -42,6 +42,8 @@ import br.ufrn.imd.imdtravel.domain.PendingBonus;
 import br.ufrn.imd.imdtravel.obs.CorrelationContext;
 import br.ufrn.imd.imdtravel.repository.PendingBonusRepository;
 import br.ufrn.imd.imdtravel.repository.SaleRepository;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /**
  * P5 de ponta a ponta: aplicação, SQLite e agendador reais contra um Fidelity falso em HTTP.
@@ -52,7 +54,8 @@ import br.ufrn.imd.imdtravel.repository.SaleRepository;
         "imdtravel.bonus.poll-interval=50ms",
         "imdtravel.bonus.retry-initial-delay=100ms",
         "imdtravel.bonus.retry-max-delay=400ms",
-        "imdtravel.bonus.verify-delay=300ms"
+        "imdtravel.bonus.verify-delay=300ms",
+        "imdtravel.breaker.open-duration=200ms"
 })
 class BonusRecoveryTest {
 
@@ -80,6 +83,7 @@ class BonusRecoveryTest {
     @Autowired PurchaseService purchases;
     @Autowired SaleRepository sales;
     @Autowired PendingBonusRepository bonuses;
+    @Autowired CircuitBreakerRegistry breakers;
 
     private final List<Credit> credits = new CopyOnWriteArrayList<>();
     private final AtomicInteger posts = new AtomicInteger();
@@ -89,6 +93,7 @@ class BonusRecoveryTest {
 
     @BeforeEach
     void setUp() throws IOException {
+        breakers.getAllCircuitBreakers().forEach(CircuitBreaker::reset);   // falhas de outro teste
         bonuses.deleteAll();
         sales.deleteAll();
         when(airlines.getFlight(anyString(), anyString()))

@@ -86,6 +86,13 @@ services:
       CACHE_RATE_MAX_AGE: ${CACHE_RATE_MAX_AGE:-60s}
       CACHE_FLIGHT_MAX_AGE: ${CACHE_FLIGHT_MAX_AGE:-1h}
       CACHE_RATE_REFRESH_INTERVAL: ${CACHE_RATE_REFRESH_INTERVAL:-10s}
+      # P7: circuito de cada chamada. Abre com esta % de falhas na janela das últimas chamadas
+      # (a partir do mínimo), fica aberto por este tempo e então testa com algumas chamadas.
+      BREAKER_FAILURE_RATE: ${BREAKER_FAILURE_RATE:-50}
+      BREAKER_WINDOW: ${BREAKER_WINDOW:-10}
+      BREAKER_MIN_CALLS: ${BREAKER_MIN_CALLS:-5}
+      BREAKER_OPEN_DURATION: ${BREAKER_OPEN_DURATION:-10s}
+      BREAKER_HALF_OPEN_CALLS: ${BREAKER_HALF_OPEN_CALLS:-3}
     ports:
       - "${IMDTRAVEL_HOST_PORT:-8080}:8080"   # a única porta exposta ao hospedeiro
     volumes:

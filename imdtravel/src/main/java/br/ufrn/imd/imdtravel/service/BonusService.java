@@ -21,6 +21,9 @@ import br.ufrn.imd.imdtravel.domain.PendingBonus;
 import br.ufrn.imd.imdtravel.obs.CorrelationContext;
 import br.ufrn.imd.imdtravel.obs.JsonLogger;
 import br.ufrn.imd.imdtravel.repository.PendingBonusRepository;
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /**
  * P5: credita cada bônus devido exatamente uma vez, sem que o Fidelity derrube a compra.
@@ -29,6 +32,8 @@ import br.ufrn.imd.imdtravel.repository.PendingBonusRepository;
  * - O que ficou pendente é reenviado em segundo plano (processPending), com espera crescente.
  * - O Fidelity não tem chave de idempotência. Se um envio pode ter chegado (timeout ou
  *   conexão cortada), o /points é conferido ANTES de reenviar.
+ * - P7: a compra e o reenvio dividem o circuito do POST /bonus. Aberto, o bônus fica pendente
+ *   sem que nada seja enviado.
  *
  * Nenhuma transação fica aberta durante as chamadas HTTP (D-07).
  */
@@ -37,6 +42,7 @@ public class BonusService {
 
     private final FidelityClient fidelity;
     private final PendingBonusRepository repository;
+    private final CircuitBreaker breaker;
     private final JsonLogger logger;
     private final ImdTravelProperties.Bonus config;
     private final Duration callTimeout;
@@ -49,14 +55,16 @@ public class BonusService {
 
     @Autowired
     public BonusService(FidelityClient fidelity, PendingBonusRepository repository,
-                        JsonLogger logger, ImdTravelProperties props) {
-        this(fidelity, repository, logger, props, System::currentTimeMillis);
+                        CircuitBreakerRegistry breakers, JsonLogger logger, ImdTravelProperties props) {
+        this(fidelity, repository, breakers, logger, props, System::currentTimeMillis);
     }
 
-    BonusService(FidelityClient fidelity, PendingBonusRepository repository, JsonLogger logger,
+    BonusService(FidelityClient fidelity, PendingBonusRepository repository,
+                 CircuitBreakerRegistry breakers, JsonLogger logger,
                  ImdTravelProperties props, LongSupplier clockMs) {
         this.fidelity = fidelity;
         this.repository = repository;
+        this.breaker = breakers.circuitBreaker("bonus");
         this.logger = logger;
         this.config = props.bonus();
         this.callTimeout = props.timeouts().bonus();
@@ -99,6 +107,10 @@ public class BonusService {
             try {
                 process(bonus);
                 unreachableCount = 0;
+            } catch (CallNotPermittedException e) {
+                // P7: os outros também seriam recusados. Este continua na vez e tenta de novo no
+                // próximo ciclo: passada a espera do circuito, é ele que testa se o Fidelity voltou.
+                return;
             } catch (ResourceAccessException e) {
                 // Fidelity fora do ar: os outros também falhariam. Para e espera mais a cada vez.
                 unreachableCount++;
@@ -125,7 +137,12 @@ public class BonusService {
     /** Pré-condição: o bônus já está gravado como incerto (PendingBonus.sending). */
     private void send(PendingBonus bonus, Duration timeout) {
         try {
-            withTimeout(timeout, () -> fidelity.addBonus(bonus.getUser(), bonus.getAmount()));
+            withTimeout(timeout, () -> breaker.executeSupplier(
+                    () -> fidelity.addBonus(bonus.getUser(), bonus.getAmount())));
+        } catch (CallNotPermittedException e) {
+            bonus.notSent();
+            repository.save(bonus);
+            throw e;
         } catch (RestClientException e) {
             bonus.sendFailed(!ConnectionFailures.requestNeverSent(e), nextAttempt(bonus));
             repository.save(bonus);

@@ -38,6 +38,7 @@ import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
 import br.ufrn.imd.imdtravel.controller.dto.BuyTicketResponse;
 import br.ufrn.imd.imdtravel.domain.Degradation;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /** P1, P3 e P4: prazo respeitado, um único /sell e venda incerta declarada. */
 class PurchaseDeadlineTest {
@@ -115,7 +116,8 @@ class PurchaseDeadlineTest {
                         Duration.ofSeconds(2), Duration.ofMillis(500)),
                 null, null, null, null);
         RateValidator validator = new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
-        return new PurchaseService(airlines, exchange, bonusService, saleService, validator, cache, props);
+        return new PurchaseService(airlines, exchange, bonusService, saleService, validator, cache,
+                CircuitBreakerRegistry.ofDefaults(), props);
     }
 
     private long medeMs(Runnable compra) {

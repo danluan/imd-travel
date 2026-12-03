@@ -89,6 +89,11 @@ public class PendingBonus {
         this.nextAttemptAt = nextAttemptAt;
     }
 
+    /** P7: o circuito recusou o envio. Nada saiu, então não conta tentativa nem aumenta a espera. */
+    public void notSent() {
+        uncertain = false;
+    }
+
     /** O /points não respondeu: a conferência recomeça do zero. */
     public void checkFailed(long nextAttemptAt) {
         this.absentOnce = false;

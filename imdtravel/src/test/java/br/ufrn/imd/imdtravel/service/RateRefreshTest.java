@@ -22,13 +22,16 @@ import br.ufrn.imd.imdtravel.domain.PendingBonus;
 import br.ufrn.imd.imdtravel.repository.LastValidValueRepository;
 import br.ufrn.imd.imdtravel.repository.PendingBonusRepository;
 import br.ufrn.imd.imdtravel.service.FakeServices.Fault;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /** P6: a taxa guardada é renovada em segundo plano, sem nenhuma compra, pelo agendador real. */
 @SpringBootTest(properties = {
         "imdtravel.cache.rate-refresh-interval=100ms",
         "imdtravel.timeouts.convert=300ms",
         "imdtravel.bonus.poll-interval=50ms",
-        "imdtravel.timeouts.bonus=5s"
+        "imdtravel.timeouts.bonus=5s",
+        "imdtravel.breaker.open-duration=50ms"   // P7: aberto, o circuito só pausa as tentativas
 })
 class RateRefreshTest {
 
@@ -45,9 +48,11 @@ class RateRefreshTest {
 
     @Autowired LastValidValueRepository values;
     @Autowired PendingBonusRepository bonuses;
+    @Autowired CircuitBreakerRegistry breakers;
 
     @BeforeEach
     void setUp() {
+        breakers.getAllCircuitBreakers().forEach(CircuitBreaker::reset);
         fake.reset();
         awaitRate("5.4784");
     }

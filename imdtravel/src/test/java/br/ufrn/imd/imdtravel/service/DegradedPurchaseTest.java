@@ -30,6 +30,8 @@ import br.ufrn.imd.imdtravel.domain.LastValidValue;
 import br.ufrn.imd.imdtravel.repository.LastValidValueRepository;
 import br.ufrn.imd.imdtravel.repository.SaleRepository;
 import br.ufrn.imd.imdtravel.service.FakeServices.Fault;
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /**
  * P6 de ponta a ponta, com os parâmetros padrão: POST /buyTicket real, SQLite real e
@@ -61,6 +63,7 @@ class DegradedPurchaseTest {
     @Autowired LastValidValueRepository values;
     @Autowired SaleRepository sales;
     @Autowired JdbcTemplate jdbc;
+    @Autowired CircuitBreakerRegistry breakers;
 
     @BeforeEach
     void setUp() {
@@ -68,6 +71,7 @@ class DegradedPurchaseTest {
             await().until(() -> fake.converts.get() > 0);   // espera a renovação da subida
             started = true;
         }
+        breakers.getAllCircuitBreakers().forEach(CircuitBreaker::reset);   // falhas de outro teste
         fake.reset();
         values.deleteAll();
         sales.deleteAll();

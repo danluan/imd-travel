@@ -51,6 +51,7 @@ class PurchaseDeadlineTest {
     private final ExchangeClient exchange = mock(ExchangeClient.class);
     private final BonusService bonusService = mock(BonusService.class);
     private final SaleService saleService = mock(SaleService.class);
+    private final CacheService cache = mock(CacheService.class);   // sem nenhum valor guardado
     private volatile boolean flightPendurado;
     private final AtomicInteger sellHits = new AtomicInteger();   // quantos /sell chegaram ao servidor
 
@@ -114,7 +115,7 @@ class PurchaseDeadlineTest {
                         Duration.ofSeconds(2), Duration.ofMillis(500)),
                 null, null, null, null);
         RateValidator validator = new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
-        return new PurchaseService(airlines, exchange, bonusService, saleService, validator, props);
+        return new PurchaseService(airlines, exchange, bonusService, saleService, validator, cache, props);
     }
 
     private long medeMs(Runnable compra) {

@@ -32,10 +32,14 @@ public record ImdTravelProperties(
             @DefaultValue("2s") Duration bonus,
             @DefaultValue("500ms") Duration connect) {}
 
-    /** P6: idade máxima do dado guardado que pode ser usado numa compra degradada. */
+    /**
+     * P6: idade máxima do dado guardado que pode ser usado numa compra degradada e
+     * intervalo em que a taxa é renovada em segundo plano.
+     */
     public record Cache(
             @DefaultValue("60s") Duration rateMaxAge,
-            @DefaultValue("1h") Duration flightMaxAge) {}
+            @DefaultValue("1h") Duration flightMaxAge,
+            @DefaultValue("10s") Duration rateRefreshInterval) {}
 
     /** P7: circuit breaker (um por chamada, mesmos parâmetros no início). */
     public record Breaker(

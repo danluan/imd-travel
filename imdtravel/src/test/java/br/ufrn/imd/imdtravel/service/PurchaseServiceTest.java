@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.Duration;
+import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -56,6 +57,7 @@ class PurchaseServiceTest {
     @Mock ExchangeClient exchange;
     @Mock BonusService bonusService;
     @Mock SaleService saleService;
+    @Mock CacheService cache;   // sem valor guardado, a menos que o teste diga o contrário
 
     private final RateValidator rateValidator =
         new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
@@ -68,7 +70,7 @@ private PurchaseService service;
                 new ImdTravelProperties.Timeouts(Duration.ofSeconds(1), Duration.ofSeconds(1),
                         Duration.ofMillis(2500), Duration.ofSeconds(2), Duration.ofMillis(500)),
                 null, null, null, null);
-        service = new PurchaseService(airlines, exchange, bonusService, saleService, rateValidator, props);
+        service = new PurchaseService(airlines, exchange, bonusService, saleService, rateValidator, cache, props);
     }
 
     /** Faz o registro da venda devolver um bônus pendente de "amount" pontos. */
@@ -212,5 +214,66 @@ private PurchaseService service;
                 eq(new BigDecimal("350.50")), eq(new BigDecimal("1920.18")), any(Instant.class));
         verify(saleService, never()).recordWithBonus(any(), any(), any(), any(), any(), any(), any(), any(), anyInt());
         verifyNoInteractions(bonusService);
+    }
+
+    // --- P6 ------------------------------------------------------------------------------------
+
+    @Test
+    void valoresAtuaisSaoGuardadosENadaEDeclarado() {
+        when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("350.50"));
+        when(exchange.getRate()).thenReturn(rate());
+        when(airlines.sell(FLIGHT, DAY)).thenReturn(new SellResult("tx-1", 19));
+        PendingBonus pending = bonusGravado("tx-1", 350);
+        when(bonusService.tryCredit(eq(pending), any(Deadline.class))).thenReturn(true);
+
+        assertThat(service.buy(FLIGHT, DAY, USER, CID).degradations()).isEmpty();
+
+        verify(cache).savePrice(FLIGHT, DAY, new BigDecimal("350.50"));
+        verify(cache).saveRate(rate());
+        verify(cache, never()).findPrice(any(), any());
+        verify(cache, never()).findRate();
+    }
+
+    @Test
+    void taxaInvalidaUsaAGuardadaENuncaEGuardada() {
+        when(airlines.getFlight(FLIGHT, DAY)).thenReturn(flightInfo("350.50"));
+        when(exchange.getRate()).thenReturn(new ExchangeRate(new BigDecimal("54784"), "t-errado"));
+        when(cache.findRate()).thenReturn(Optional.of(rate()));
+        when(airlines.sell(FLIGHT, DAY)).thenReturn(new SellResult("tx-1", 19));
+        PendingBonus pending = bonusGravado("tx-1", 350);
+        when(bonusService.tryCredit(eq(pending), any(Deadline.class))).thenReturn(true);
+
+        BuyTicketResponse resp = service.buy(FLIGHT, DAY, USER, CID);
+
+        assertThat(resp.degradations()).containsExactly(Degradation.RATE_CACHED);
+        assertThat(resp.rate()).isEqualByComparingTo("5.4784");
+        assertThat(resp.rateAsOf()).isEqualTo(rate().asOf());
+        assertThat(resp.valueBRL()).isEqualByComparingTo("1920.18");
+        verify(cache, never()).saveRate(any());
+    }
+
+    @Test
+    void voo404NaoConsultaOPrecoGuardado() {
+        when(airlines.getFlight(FLIGHT, DAY)).thenThrow(new FlightNotFoundException(FLIGHT, DAY));
+
+        assertThatThrownBy(() -> service.buy(FLIGHT, DAY, USER, CID))
+                .isInstanceOf(FlightNotFoundException.class);
+
+        verifyNoInteractions(cache);
+    }
+
+    @Test
+    void valoresGuardadosEVendaIncertaSaoDeclaradosJuntos() {
+        when(airlines.getFlight(FLIGHT, DAY)).thenThrow(new RestClientException("airlineshub lento"));
+        when(cache.findPrice(FLIGHT, DAY)).thenReturn(Optional.of(new BigDecimal("350.50")));
+        when(exchange.getRate()).thenThrow(new RestClientException("exchange fora do ar"));
+        when(cache.findRate()).thenReturn(Optional.of(rate()));
+        when(airlines.sell(FLIGHT, DAY))
+                .thenThrow(new SaleUncertainException(FLIGHT, DAY, new IOException("sem resposta")));
+
+        BuyTicketResponse resp = service.buy(FLIGHT, DAY, USER, CID);
+
+        assertThat(resp.degradations()).containsExactly(
+                Degradation.FLIGHT_CACHED, Degradation.RATE_CACHED, Degradation.SALE_UNCERTAIN);
     }
 }

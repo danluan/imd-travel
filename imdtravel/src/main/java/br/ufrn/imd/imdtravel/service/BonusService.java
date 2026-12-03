@@ -42,7 +42,8 @@ public class BonusService {
     private final Duration callTimeout;
     private final LongSupplier clockMs;
 
-    // Espera global enquanto o Fidelity não responde. Só a thread do agendador usa.
+    // Espera global enquanto o Fidelity não responde. Só o processPending usa, e o agendador
+    // garante que uma execução dele enxerga o que a anterior gravou, mesmo em outra thread.
     private int unreachableCount;
     private long pausedUntil;
 

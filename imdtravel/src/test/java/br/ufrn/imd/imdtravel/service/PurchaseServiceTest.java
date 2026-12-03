@@ -75,7 +75,8 @@ private PurchaseService service;
         ImdTravelProperties props = new ImdTravelProperties(null, null, null, null,
                 new ImdTravelProperties.Deadline(total, Duration.ofMillis(300)),
                 new ImdTravelProperties.Timeouts(Duration.ofSeconds(1), Duration.ofSeconds(1),
-                        Duration.ofMillis(2500), Duration.ofSeconds(2), Duration.ofMillis(500)),
+                        Duration.ofMillis(2500), Duration.ofSeconds(2), Duration.ofMillis(500),
+                        Duration.ofMillis(3300), Duration.ofSeconds(30)),
                 null, null, null, null);
         return new PurchaseService(airlines, exchange, bonusService, saleService, rateValidator, cache,
                 breakers, props);
@@ -267,7 +268,8 @@ private PurchaseService service;
         assertThatThrownBy(() -> service.buy(FLIGHT, DAY, USER, CID))
                 .isInstanceOf(FlightNotFoundException.class);
 
-        verifyNoInteractions(cache);
+        verify(cache, never()).findPrice(any(), any());
+        verify(cache, never()).fetchPriceInBackground(any(), any());
     }
 
     @Test

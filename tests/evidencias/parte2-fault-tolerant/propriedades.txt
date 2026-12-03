@@ -1,0 +1,190 @@
+Execução prop1796264105, imagem do IMDTravel: imdtravel-imdtravel:evid
+
+== P1 — prazo total: nenhuma compra passa de 5000 ms
+   [preparando: sem falha]
+
+ -- airlineshub pausado, 5 compras simultâneas
+   compras: 5 × 200
+   ok     P1  nenhuma compra acima de 5000 ms com o airlineshub pausado: 5 compras, 3513 a 3516 ms
+   ok     P1  as 5 sofreram a pausa e mesmo assim responderam 200: 5 × 200, 5 × FLIGHT_CACHED, 5 × SALE_UNCERTAIN
+
+ -- exchange pausado, 5 compras simultâneas
+   compras: 5 × 201
+   ok     P1  nenhuma compra acima de 5000 ms com o exchange pausado: 5 compras, 1427 a 1861 ms
+   ok     P1  as 5 sofreram a pausa e mesmo assim responderam 201: 5 × 201, 5 × RATE_CACHED
+
+ -- fidelity pausado, 5 compras simultâneas
+   compras: 5 × 201
+   ok     P1  nenhuma compra acima de 5000 ms com o fidelity pausado: 5 compras, 2326 a 2800 ms
+   ok     P1  as 5 sofreram a pausa e mesmo assim responderam 201: 5 × 201, 5 × BONUS_PENDING
+
+ -- pior caso: /flight lento, Exchange pausado e /sell omisso; 20 compras simultâneas, as primeiras depois da subida
+   [preparando: FAULT_FLIGHT_P=1 FAULT_FLIGHT_TTL_SEC=12 FAULT_SELL_P=1 FAULT_SELL_TTL_SEC=12]
+   compras: 20 × 200
+   ok     P1  as 20 compras sofreram as três falhas, com preço e taxa guardados: 20 × FLIGHT_CACHED, 20 × RATE_CACHED, 20 × SALE_UNCERTAIN
+   ok     P1  nenhuma compra acima de 5000 ms no pior caso: 20 compras, 4571 a 4581 ms
+
+== P2 — nenhum valor inválido respondido ou gravado
+   [preparando: sem falha]
+
+ -- /convert sempre errado; circuito desligado na prática, para toda compra receber uma taxa errada
+   [preparando: FAULT_CONVERT_P=1 BREAKER_MIN_CALLS=1000 BREAKER_WINDOW=1000]
+   compras: 30 × 201
+   ok     P2  todas as compras receberam taxa errada, das quatro variantes: 1 × absurdo, 11 × nao_numerico, 9 × negativo, 9 × zero
+   ok     P2  toda resposta tem taxa numérica em [5,0; 6,0] e valueBRL = valueUSD × taxa: 30 respostas, taxa de 5.487 a 5.487
+   ok     P2  toda linha de /sales tem valor dentro da faixa e igual ao respondido: 30 linhas, valueBRL de 2576.15 a 2576.15
+
+== P3 — no máximo um assento por compra
+   [preparando: sem falha]
+
+ -- /sell sempre omisso (vende e não responde): 10 compras simultâneas e mais 5 em seguida
+   [preparando: FAULT_SELL_P=1 FAULT_SELL_TTL_SEC=5]
+   compras: 10 × 200, 5 × 503
+   ok     P3  cada compra chama o /sell no máximo uma vez e consome no máximo um assento: 10 chamadas, 10 assentos; compras com mais de um: nenhuma
+   ok     P3  assentos consumidos = vendas confirmadas + incertas: 10 assentos (estoque 300 → 290), 0 confirmadas + 10 incertas
+   ok     P3  compra recusada com o circuito aberto não consome assento: 5 respostas 503, 0 chamadas ao /sell
+   [preparando: sem falha]
+
+ -- AirlinesHub pausado no meio das compras e depois solto, com as chamadas ao /sell na fila dele
+   compras: 4 × 200
+   ok     P3  cada compra chama o /sell no máximo uma vez e consome no máximo um assento: 4 chamadas, 4 assentos; compras com mais de um: nenhuma
+   ok     P3  assentos consumidos no máximo iguais às vendas gravadas: 4 assentos (estoque 297 → 293), 4 vendas, todas incertas: true
+
+== P4 — resposta honesta
+
+ -- as quatro falhas, uma parte do tempo, e só 12 assentos: 40 compras, 4 por segundo
+   [preparando: BREAKER_MIN_CALLS=1000 BREAKER_WINDOW=1000 CATALOG_SEATS=12 FAULT_FLIGHT_P=0.2 FAULT_FLIGHT_TTL_SEC=2 FAULT_SELL_P=0.2 FAULT_SELL_TTL_SEC=1 FAULT_CONVERT_P=0.4 FAULT_CONVERT_TTL_SEC=1 FAULT_BONUS_P=0.3 FAULT_BONUS_TTL_SEC=3]
+   compras: 21 × 200, 5 × 201, 14 × 409
+   ok     P4  o cenário produziu os três casos: 201, 200 e 409 (esgotado): 21 × 200, 5 × 201, 14 × 409
+   ok     P4  201 se e somente se há uma linha CONFIRMED com o cid e o AirlinesHub confirmou: 5 respostas 201, 5 linhas, 5 confirmações do AirlinesHub
+   ok     P4  200 se e somente se há uma linha UNCERTAIN com o cid e SALE_UNCERTAIN declarado: 21 respostas 200, 21 linhas, 21 declarações
+   ok     P4  compra recusada (nem 201 nem 200) não vendeu nem deixou linha: 14 recusadas (14 × 409), com venda: nenhuma
+   ok     P4  as degradações declaradas são as que os logs mostram, nem mais nem menos: 26 compras, 26 degradadas (4 × BONUS_PENDING, 9 × FLIGHT_CACHED, 19 × RATE_CACHED, 21 × SALE_UNCERTAIN), divergentes: nenhuma
+
+== P5 — o Fidelity não é essencial, e cada bônus entra exatamente uma vez
+   [preparando: sem falha]
+
+ -- Fidelity pausado (aceita a conexão e não responde): 5 compras simultâneas
+   bônus creditados: 5 de 5, 0 s depois de o Fidelity voltar ou da última compra; esperando mais 35 s para ver se algum repete
+   compras: 5 × 201
+   ok     P5  todas as compras deram 201 com o bônus declarado pendente: 5 × 201, 5 × BONUS_PENDING
+   ok     P5  exatamente um crédito por venda confirmada, com o valor certo, e nenhum a mais (Fidelity pausado): 5 vendas confirmadas, 5 créditos no /points, 5 cids distintos
+
+ -- Fidelity parado (conexão recusada): 5 compras, uma por segundo
+   bônus creditados: 5 de 5, 10 s depois de o Fidelity voltar ou da última compra; esperando mais 35 s para ver se algum repete
+   compras: 5 × 201
+   ok     P5  todas as compras deram 201 com o bônus declarado pendente: 5 × 201, 5 × BONUS_PENDING
+   ok     P5  exatamente um crédito por venda confirmada, com o valor certo, e nenhum a mais (Fidelity parado): 5 vendas confirmadas, 5 créditos no /points, 5 cids distintos
+
+ -- Crash do modelo em todo /bonus (p=1, janela de 10 s): 5 compras, uma por segundo
+   [preparando: FAULT_BONUS_P=1 FAULT_BONUS_TTL_SEC=10]
+   compras: 5 × 201
+   ok     P5  todas as compras deram 201 com o bônus declarado pendente: 5 × 201, 5 × BONUS_PENDING
+   [preparando: sem falha]
+   bônus creditados: 5 de 5, 1 s depois de o Fidelity voltar ou da última compra; esperando mais 35 s para ver se algum repete
+   compras: 5 × 201
+   ok     P5  exatamente um crédito por venda confirmada, com o valor certo, e nenhum a mais (Crash, com o IMDTravel recriado no meio): 5 vendas confirmadas, 5 créditos no /points, 5 cids distintos
+
+== P6 — compra possível sob Tempo e Resposta, sem usar dado vencido
+
+ -- /flight sempre lento (janela de 8 s): 8 compras
+   [preparando: FAULT_FLIGHT_P=1 FAULT_FLIGHT_TTL_SEC=8]
+   compras: 8 × 201
+   ok     P6  todas 201 com o preço guardado, igual ao preço real (469.50): 8 × 201, 8 × FLIGHT_CACHED, preço 469.5
+   [preparando: sem falha]
+
+ -- /convert sempre errado: 8 compras, com a idade máxima da taxa em 60 s
+   [preparando: FAULT_CONVERT_P=1 CACHE_RATE_MAX_AGE=60s]
+   compras: 8 × 201
+   ok     P6  todas 201 com a última taxa válida, de no máximo 60 s: 8 × 201, 8 × RATE_CACHED, taxa de 16 a 19 s antes (rateAsOf)
+
+ -- idade máxima reduzida para 8 s, com o Exchange pausado
+   [preparando: EXCHANGE_TICK_S=1 CACHE_RATE_MAX_AGE=8s CACHE_FLIGHT_MAX_AGE=8s]
+   compras: 1 × 201
+   ok     P6  taxa ainda dentro da idade é usada: 1 × 201, 1 × RATE_CACHED, taxa de 4 s antes (rateAsOf)
+   compras: 3 × 500
+   ok     P6  taxa vencida: as compras são recusadas sem vender: 3 × 500, idade de 13803 a 13805 ms, 0 chamadas ao /sell, 0 vendas
+
+ -- idade máxima reduzida para 8 s, com o AirlinesHub pausado
+   compras: 3 × 500
+   ok     P6  preço vencido: as compras são recusadas sem vender: 3 × 500, idade de 13128 a 13128 ms, 0 chamadas ao /sell, 0 vendas
+
+ -- idade máxima reduzida para 8 s, com o /convert sempre errado
+   [preparando: FAULT_CONVERT_P=1 CACHE_RATE_MAX_AGE=8s]
+   compras: 3 × 500, 1 × 503
+   ok     P6  taxa errada e guardada vencida: as compras são recusadas sem vender: 3 × 500, 1 × 503, idade de 25658 a 27077 ms, 0 chamadas ao /sell, 0 vendas
+   ok     P6  o estoque não mudou: 300 → 300
+
+ -- /flight sempre lento (janela de 3 s) num voo nunca comprado, sem preço guardado: 5 compras, uma por segundo
+   [preparando: CATALOG_FLIGHTS=IMD200,FRIOa1796264105 CATALOG_BASE_PRICES=420.50,300.00 FAULT_FLIGHT_P=1 FAULT_FLIGHT_TTL_SEC=3]
+   compras: 5 × 201
+   ok     P6  todas 201, dentro do prazo e com o preço real (349.00): 5 × 201, 589 a 3482 ms, 1 × FLIGHT_CACHED
+
+ -- /flight sempre lento (janela de 8 s) num voo nunca comprado: uma compra por segundo até dar certo
+   [preparando: CATALOG_FLIGHTS=IMD200,FRIOb1796264105 CATALOG_BASE_PRICES=420.50,300.00 FAULT_FLIGHT_P=1 FAULT_FLIGHT_TTL_SEC=8]
+   compras: 4 × 201, 2 × 500
+   ok     P6  o preço chega em segundo plano: recusadas sem vender, depois 201 com o preço guardado, em até 30 s: 2 × 500 antes da primeira 201, 10 s; depois 4 × 201, 4 × FLIGHT_CACHED
+
+== P7 — falha rápida e volta sozinha
+   [preparando: sem falha]
+
+ -- /sell sempre omisso
+   [preparando: FAULT_SELL_P=1 FAULT_SELL_TTL_SEC=3]
+   compras: 11 × 200, 54 × 503
+   ok     P7  /sell: com o circuito aberto, as compras respondem em até 500 ms: antes 2574 a 2575 ms (5 × 200), depois 9 a 13 ms (10 × 503)
+   ok     P7  /sell: com o circuito aberto, o airlineshub não recebe chamadas das compras: 5 chamadas nas 5 compras antes, 0 nas 10 depois
+   ok     P7  /sell: na falha persistente só chegam as chamadas de teste (no máximo 3 a cada 10 s): 6 chamadas em 50 compras durante 25 s; mediana das compras: 9 ms
+   ok     P7  AirlinesHub recriado sem a falha: volta ao normal sozinho, sem reiniciar o IMDTravel: primeira de 3 compras normais seguidas 0 s depois (limite 60 s), mesmo processo do IMDTravel: sim
+
+ -- Exchange pausado
+   compras: 15 × 201
+   ok     P7  /convert: com o circuito aberto, as compras respondem em até 1500 ms: antes 1467 a 1891 ms (5 × 201), depois 335 a 813 ms (10 × 201)
+   ok     P7  /convert: com o circuito aberto, o exchange não recebe chamadas das compras: 5 chamadas nas 5 compras antes, 0 nas 10 depois
+   ok     P7  Exchange solto: volta ao normal sozinho, sem reiniciar o IMDTravel: primeira de 3 compras normais seguidas 6 s depois (limite 30 s), mesmo processo do IMDTravel: sim
+
+ -- Fidelity pausado
+   compras: 15 × 201
+   ok     P7  /bonus: com o circuito aberto, as compras respondem em até 1500 ms: antes 2424 a 2859 ms (5 × 201), depois 361 a 882 ms (10 × 201)
+   ok     P7  /bonus: com o circuito aberto, o fidelity não recebe chamadas das compras: 5 chamadas nas 5 compras antes, 0 nas 10 depois
+   ok     P7  Fidelity solto: volta ao normal sozinho, sem reiniciar o IMDTravel: primeira de 3 compras normais seguidas 5 s depois (limite 30 s), mesmo processo do IMDTravel: sim
+
+ -- /flight sempre lento (janela de 20 s)
+   [preparando: FAULT_FLIGHT_P=1 FAULT_FLIGHT_TTL_SEC=20]
+   compras: 15 × 201
+   ok     P7  /flight: com o circuito aberto, as compras respondem em até 1500 ms: antes 1454 a 1877 ms (5 × 201), depois 401 a 901 ms (10 × 201)
+   ok     P7  /flight: com o circuito aberto, o airlineshub não recebe chamadas das compras: 5 chamadas nas 5 compras antes, 0 nas 10 depois
+   ok     P7  AirlinesHub recriado sem a falha: volta ao normal sozinho, sem reiniciar o IMDTravel: primeira de 3 compras normais seguidas 1 s depois (limite 60 s), mesmo processo do IMDTravel: sim
+
+== Carga combinada — as quatro falhas ao mesmo tempo, 200 compras, 4 por segundo
+   [preparando: FAULT_FLIGHT_P=0.08 FAULT_FLIGHT_TTL_SEC=4 FAULT_SELL_P=0.02 FAULT_SELL_TTL_SEC=2 FAULT_CONVERT_P=0.3 FAULT_CONVERT_TTL_SEC=1 FAULT_BONUS_P=0.1 FAULT_BONUS_TTL_SEC=4]
+   bônus creditados: 108 de 108, 17 s depois de o Fidelity voltar ou da última compra; esperando mais 35 s para ver se algum repete
+   compras: 12 × 200, 108 × 201, 80 × 503
+   requisições atingidas pelas falhas: 44 no airlineshub, 22 no exchange, 7 no fidelity; degradações: 90 × BONUS_PENDING, 92 × FLIGHT_CACHED, 105 × RATE_CACHED, 12 × SALE_UNCERTAIN
+   ok     P1  nenhuma compra acima de 5000 ms na carga: 200 compras, 2 a 2009 ms
+   ok     P2  toda resposta tem taxa numérica em [5,0; 6,0] e valueBRL = valueUSD × taxa: 120 respostas, taxa de 5.4934 a 5.5062
+   ok     P2  toda linha de /sales tem valor dentro da faixa e igual ao respondido: 120 linhas, valueBRL de 2579.15 a 2585.16
+   ok     P3  cada compra chama o /sell no máximo uma vez e consome no máximo um assento: 120 chamadas, 120 assentos; compras com mais de um: nenhuma
+   ok     P3  assentos consumidos = vendas confirmadas + incertas: 120 assentos (estoque 300 → 180), 108 confirmadas + 12 incertas
+   ok     P4  201 se e somente se há uma linha CONFIRMED com o cid e o AirlinesHub confirmou: 108 respostas 201, 108 linhas, 108 confirmações do AirlinesHub
+   ok     P4  200 se e somente se há uma linha UNCERTAIN com o cid e SALE_UNCERTAIN declarado: 12 respostas 200, 12 linhas, 12 declarações
+   ok     P4  compra recusada (nem 201 nem 200) não vendeu nem deixou linha: 80 recusadas (80 × 503), com venda: nenhuma
+   ok     P4  as degradações declaradas são as que os logs mostram, nem mais nem menos: 120 compras, 120 degradadas (90 × BONUS_PENDING, 92 × FLIGHT_CACHED, 105 × RATE_CACHED, 12 × SALE_UNCERTAIN), divergentes: nenhuma
+   ok     P5  nenhuma venda confirmada pelo AirlinesHub virou erro por causa do Fidelity: 108 confirmadas, 0 sem 201; 90 com o bônus pendente na resposta
+   ok     P5  exatamente um crédito por venda confirmada, com o valor certo, e nenhum a mais (na carga): 108 vendas confirmadas, 108 créditos no /points, 108 cids distintos
+
+== Todas as compras desta execução
+   compras: 83 × 200, 315 × 201, 14 × 409, 11 × 500, 163 × 503
+   ok     P1  nenhuma compra acima de 5000 ms em nenhum dos testes acima: 586 compras, 2 a 4581 ms
+
+== Resumo
+   P1  10 de 10 verificações ok
+   P2  5 de 5 verificações ok
+   P3  7 de 7 verificações ok
+   P4  9 de 9 verificações ok
+   P5  8 de 8 verificações ok
+   P6  9 de 9 verificações ok
+   P7  13 de 13 verificações ok
+   total: 61 ok, 0 falharam, em 823 s
+
+Devolvendo os serviços ao normal (recriados, sem falha)...
+Pronto.

@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.time.Instant;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,6 +23,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.ResourceAccessException;
 
+import br.ufrn.imd.imdtravel.client.AirlinesHubClient;
 import br.ufrn.imd.imdtravel.client.ExchangeClient;
 import br.ufrn.imd.imdtravel.client.dto.ExchangeRate;
 import br.ufrn.imd.imdtravel.config.ImdTravelProperties;
@@ -111,6 +113,29 @@ class CacheServiceTest {
     }
 
     @Test
+    void idadeDaTaxaContaDoAsOfENaoDaChegada() {
+        now = Instant.parse("2026-12-02T12:00:10Z").toEpochMilli();
+        cache.saveRate(rate("5.1", "2026-12-02T12:00:00Z"));   // já chegou com 10 s
+        flush();
+
+        now += MINUTE - 10_000;
+        assertThat(cache.findRate()).isPresent();
+        now += 1;
+        assertThat(cache.findRate()).isEmpty();
+    }
+
+    @Test
+    void asOfNoFuturoNaoProlongaAVidaDaTaxa() {
+        now = Instant.parse("2026-12-02T12:00:00Z").toEpochMilli();
+        cache.saveRate(rate("5.1", "2026-12-02T13:00:00Z"));
+        flush();
+
+        assertThat(cache.findRate()).isPresent();
+        now += MINUTE + 1;
+        assertThat(cache.findRate()).isEmpty();
+    }
+
+    @Test
     void valorObtidoNoFuturoNaoEUsado() {
         cache.saveRate(rate("5.1", "t1"));
         now -= 1;   // o relógio da máquina voltou
@@ -145,10 +170,11 @@ class CacheServiceTest {
     }
 
     private CacheService cacheWith(LastValidValueRepository repo) {
-        ImdTravelProperties props = new ImdTravelProperties(null, null, null, null, null, null,
+        ImdTravelProperties props = new ImdTravelProperties(null, null, null, null, null,
+                new ImdTravelProperties.Timeouts(null, null, null, null, null, null, Duration.ofSeconds(30)),
                 new ImdTravelProperties.Cache(Duration.ofMillis(MINUTE), Duration.ofMillis(HOUR), null),
                 null, null, null);
-        return new CacheService(repo, exchange,
+        return new CacheService(repo, mock(AirlinesHubClient.class), exchange,
                 new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0")),
                 CircuitBreakerRegistry.ofDefaults(), new JsonLogger(), props, () -> now);
     }

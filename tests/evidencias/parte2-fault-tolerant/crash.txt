@@ -1,0 +1,91 @@
+
+== Cenário: crash
+   falha no endpoint de BONUS, serviço fidelity: FAULT_BONUS_P=1 FAULT_BONUS_TTL_SEC=10
+   5 compras de IMD200 em 2026-12-05 para o usuário cen1796265327, uma a cada 1 s
+
+== Preparando: recriando AirlinesHub, Exchange e Fidelity (falha ligada em fidelity)
+   pronto: estoque reiniciado, falha ligada em fidelity, IMDTravel reiniciado
+
+== Compras
+   nº   t(s)   status duração   resultado
+   1    +0     201    0.846346s valueBRL=2588.64  rate=5.5136
+   2    +1     201    0.497129s valueBRL=2588.64  rate=5.5136
+   3    +2     201    0.472600s valueBRL=2588.64  rate=5.5136
+   4    +3     201    0.639725s valueBRL=2588.64  rate=5.5136
+   5    +4     201    0.637650s valueBRL=2588.64  rate=5.5136
+
+== Balanço
+   esperando o Fidelity voltar para contar os bônus...
+   compras respondidas com 201                  5 de 5
+   compras respondidas com 500                  0
+   assentos consumidos no AirlinesHub           5  (estoque 20 → 15)
+   vendas registradas no IMDTravel (/sales)     5
+   bônus creditados no Fidelity                 0
+
+   ⚠ 5 assento(s) vendido(s) sem bônus creditado
+
+== Caminho da compra cen1796265327-1 pelos logs (X-Correlation-Id)
+   02:35:41.104  imdtravel  requisicao.recebida  ms=0  /buyTicket
+   02:35:41.131  airlineshub  requisicao.recebida  /flight?flight=IMD200&day=2026-12-05
+   02:35:41.148  airlineshub  resposta.enviada  ms=17  /flight?flight=IMD200&day=2026-12-05  status=200
+   02:35:41.148  imdtravel  chamada.concluida  ms=20  /flight  status=200
+   02:35:41.152  exchange  requisicao.recebida  /convert
+   02:35:41.153  exchange  resposta.enviada  ms=0  /convert  status=200
+   02:35:41.153  imdtravel  chamada.concluida  ms=1  /convert  status=200
+   02:35:41.159  airlineshub  requisicao.recebida  /sell
+   02:35:41.924  airlineshub  resposta.enviada  ms=765  /sell  status=201
+   02:35:41.925  imdtravel  chamada.concluida  ms=767  /sell  status=201
+   02:35:41.937  fidelity  falha.disparada  tipo=crash
+   02:35:41.937  fidelity  requisicao.recebida  /bonus
+   02:35:41.938  fidelity  falha.aplicada  ms=0  tipo=crash
+   02:35:41.938  fidelity  resposta.omitida  ms=1  /bonus  statusOmitido=200
+   02:35:41.940  imdtravel  chamada.falhou  ms=5  /bonus
+   02:35:41.942  imdtravel  bonus.pendente  ms=0
+   02:35:41.949  imdtravel  resposta.enviada  ms=845  /buyTicket  status=201
+   02:35:43.635  imdtravel  chamada.falhou  ms=1  /points
+   02:35:46.646  imdtravel  chamada.falhou  ms=1  /points
+   02:35:50.651  imdtravel  chamada.falhou  ms=1  /points
+
+== Eventos da falha em fidelity (todas as compras)
+   02:35:41.937  cen1796265327-1  falha.disparada  fimJanela=02:35:51.937
+   02:35:41.938  cen1796265327-1  falha.aplicada  ms=0  disparou=true  fimJanela=02:35:51.937
+   02:35:41.938  cen1796265327-1  resposta.omitida  ms=1
+   02:35:41.942  -  falha.crash.inicio  fimJanela=02:35:51.937
+   02:35:51.939  -  falha.crash.fim  ms=10001
+
+   falha desligada: fidelity recriado com os valores padrão (e IMDTravel reiniciado)
+
+== Segunda contagem (acrescentada pela equipe, pelo menos 15 s depois do balanço acima)
+   GET /points?user=cen1796265327
+{
+  "user": "cen1796265327",
+  "totalPoints": 2345,
+  "entries": [
+    {
+      "bonus": 469,
+      "cid": "cen1796265327-2",
+      "ts": "2026-12-03T02:35:58.706354375Z"
+    },
+    {
+      "bonus": 469,
+      "cid": "cen1796265327-3",
+      "ts": "2026-12-03T02:35:58.713048183Z"
+    },
+    {
+      "bonus": 469,
+      "cid": "cen1796265327-4",
+      "ts": "2026-12-03T02:35:58.717977107Z"
+    },
+    {
+      "bonus": 469,
+      "cid": "cen1796265327-5",
+      "ts": "2026-12-03T02:35:58.722366514Z"
+    },
+    {
+      "bonus": 469,
+      "cid": "cen1796265327-1",
+      "ts": "2026-12-03T02:36:01.717688601Z"
+    }
+  ]
+}
+   bônus creditados: 5, cids distintos: 5

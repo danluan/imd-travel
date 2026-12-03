@@ -26,7 +26,7 @@ public class LastValidValue {
     @Column(name = "as_of")
     private String asOf;
 
-    /** Quando o IMDTravel obteve o valor (epoch ms): é daqui que se conta a idade. */
+    /** Epoch ms de onde se conta a idade: o asOf da taxa, ou quando o preço foi obtido. */
     @Column(name = "obtained_at")
     private long obtainedAt;
 

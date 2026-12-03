@@ -162,6 +162,17 @@ class PurchaseControllerTest {
                 .andExpect(header().string("X-Correlation-Id", "cid-500"));
     }
 
+    /** O JDK trocaria os acentos por "?" ao repassar o cabeçalho, e a conferência do bônus (P5) falharia. */
+    @Test
+    void correlationIdForaDoAsciiETrocadoPorUmNovo() throws Exception {
+        when(purchaseService.buy(anyString(), anyString(), anyString(), anyString())).thenReturn(resposta());
+
+        mvc.perform(post("/buyTicket").header("X-Correlation-Id", "compra-ação")
+                        .contentType(MediaType.APPLICATION_JSON).content(BODY_OK))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("X-Correlation-Id", org.hamcrest.Matchers.matchesPattern("[0-9a-f-]{36}")));
+    }
+
     @Test
     void correlationIdVoltaTambemNo400() throws Exception {
         mvc.perform(post("/buyTicket")

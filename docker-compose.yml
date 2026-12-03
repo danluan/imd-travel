@@ -65,13 +65,24 @@ services:
 
   imdtravel:
     build: ./imdtravel
-    image: imdtravel-imdtravel:local
+    image: imdtravel-imdtravel:fault-tolerant   # nome diferente do da BASELINE, para não se confundirem
     environment:
       PORT: 8080
       SALES_DIR: /data
       AIRLINESHUB_URL: http://airlineshub:8080
       EXCHANGE_URL: http://exchange:8080
       FIDELITY_URL: http://fidelity:8080
+      # P1: prazo total da compra, reserva para gravar e responder, e timeout de cada chamada
+      # (vale o menor entre ele e o que resta do prazo).
+      DEADLINE_TOTAL: ${DEADLINE_TOTAL:-5s}
+      DEADLINE_RESERVE: ${DEADLINE_RESERVE:-300ms}
+      TIMEOUT_CONNECT: ${TIMEOUT_CONNECT:-500ms}
+      TIMEOUT_FLIGHT: ${TIMEOUT_FLIGHT:-1s}
+      TIMEOUT_CONVERT: ${TIMEOUT_CONVERT:-1s}
+      TIMEOUT_SELL: ${TIMEOUT_SELL:-2500ms}
+      # P2: faixa de taxa aceita (o contrato do Exchange é de 5,00 a 6,00).
+      RATE_MIN: ${RATE_MIN:-5.0}
+      RATE_MAX: ${RATE_MAX:-6.0}
       # P5: crédito do bônus. Timeout de cada chamada ao Fidelity, espera entre reenvios
       # (inicial × multiplicador, até o máximo), intervalo em que a fila é lida e espera entre
       # as duas conferências no /points antes de reenviar um bônus incerto.
@@ -83,9 +94,13 @@ services:
       BONUS_VERIFY_DELAY: ${BONUS_VERIFY_DELAY:-2s}
       # P6: idade máxima da taxa e do preço guardados que uma compra degradada pode usar, e
       # intervalo em que a taxa é renovada em segundo plano (o passo do Exchange é de 10 s).
-      CACHE_RATE_MAX_AGE: ${CACHE_RATE_MAX_AGE:-60s}
+      CACHE_RATE_MAX_AGE: ${CACHE_RATE_MAX_AGE:-5m}
       CACHE_FLIGHT_MAX_AGE: ${CACHE_FLIGHT_MAX_AGE:-1h}
       CACHE_RATE_REFRESH_INTERVAL: ${CACHE_RATE_REFRESH_INTERVAL:-10s}
+      # P6, voo ainda sem preço guardado: a compra espera o /flight por mais tempo; se ainda assim
+      # ele falhar, o preço é buscado em segundo plano, com o segundo timeout.
+      TIMEOUT_FLIGHT_COLD: ${TIMEOUT_FLIGHT_COLD:-3300ms}
+      TIMEOUT_FLIGHT_BACKGROUND: ${TIMEOUT_FLIGHT_BACKGROUND:-30s}
       # P7: circuito de cada chamada. Abre com esta % de falhas na janela das últimas chamadas
       # (a partir do mínimo), fica aberto por este tempo e então testa com algumas chamadas.
       BREAKER_FAILURE_RATE: ${BREAKER_FAILURE_RATE:-50}

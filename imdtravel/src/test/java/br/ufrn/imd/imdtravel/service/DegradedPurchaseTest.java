@@ -27,6 +27,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import br.ufrn.imd.imdtravel.domain.LastValidValue;
+import br.ufrn.imd.imdtravel.domain.SaleStatus;
 import br.ufrn.imd.imdtravel.repository.LastValidValueRepository;
 import br.ufrn.imd.imdtravel.repository.SaleRepository;
 import br.ufrn.imd.imdtravel.service.FakeServices.Fault;
@@ -129,6 +130,32 @@ class DegradedPurchaseTest {
         assertFailsWithoutSelling();
     }
 
+    /** Sistema recém-instalado: sem plano B, a compra espera mais pelo /flight, dentro do prazo. */
+    @Test
+    void semPrecoGuardadoACompraEsperaOFlightLentoEConclui() {
+        FakeServices.lateMs = 3000;   // a janela padrão do cenario.sh tempo
+        fake.flight = Fault.LATE;
+
+        long start = System.nanoTime();
+        JsonNode body = buy(201);
+
+        assertDegradations(body);   // a resposta é a atual, só demorou
+        assertThat((System.nanoTime() - start) / 1_000_000).isLessThan(5000);
+    }
+
+    /** Janela maior que o prazo: a 1ª compra não tem como, mas o preço chega para as próximas. */
+    @Test
+    void precoQueChegaTardeDemaisServeParaAsProximasCompras() {
+        FakeServices.lateMs = 4500;
+        fake.flight = Fault.LATE;
+        assertFailsWithoutSelling();
+
+        await().atMost(Duration.ofSeconds(15)).until(() -> values.findById(PRICE).isPresent());
+
+        assertDegradations(buy(201), "FLIGHT_CACHED");
+        assertThat(fake.flights).hasValue(3);   // 2 compras e uma única busca em segundo plano
+    }
+
     @Test
     void precoDeOutroDiaNaoEUsado() {
         store("preco|IMD100|2026-12-02", "362.75", null, 0);
@@ -176,10 +203,10 @@ class DegradedPurchaseTest {
     void taxaVencidaNaoEUsadaENadaEVendido() {
         fake.rate("0", "t-errado");
 
-        store(RATE, "5.5", "t", 50_000);
+        store(RATE, "5.5", "t", Duration.ofMinutes(5).toMillis() - 10_000);
         assertDegradations(buy(201), "RATE_CACHED");
 
-        store(RATE, "5.5", "t", 60_001);
+        store(RATE, "5.5", "t", Duration.ofMinutes(5).toMillis() + 1);
         assertFailsWithoutSelling();
     }
 
@@ -193,6 +220,16 @@ class DegradedPurchaseTest {
         fake.flight = Fault.NONE;
         fake.rate("\"abc\"", "t-errado");
         assertFailsWithoutSelling();
+    }
+
+    /** P4: sem confirmação legível do /sell, a venda pode ter acontecido. */
+    @Test
+    void sellCom500RespondeVendaIncertaEGravaComoTal() {
+        fake.sell = Fault.ERROR_500;
+
+        assertDegradations(buy(200), "SALE_UNCERTAIN");
+        assertThat(sales.findAll()).singleElement()
+                .satisfies(s -> assertThat(s.getStatus()).isEqualTo(SaleStatus.UNCERTAIN));
     }
 
     @Test

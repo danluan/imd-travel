@@ -24,11 +24,15 @@ class FakeServices implements AutoCloseable {
         ERROR_500,
         NOT_FOUND,
         SOLD_OUT,
-        LOST_ANSWER  // atende, mas corta a conexão sem resposta
+        LOST_ANSWER, // atende, mas corta a conexão sem resposta
+        LATE,        // Tempo: responde certo, só que depois de lateMs
+        BAD_REQUEST
     }
 
     static final String FLIGHT_OK = "{\"flight\":\"IMD100\",\"day\":\"2026-12-01\",\"priceUSD\":350.50,"
             + "\"seatsAvailable\":20}";
+
+    static volatile long lateMs = 2000;
 
     volatile Fault flight;
     volatile Fault convert;
@@ -130,9 +134,18 @@ class FakeServices implements AutoCloseable {
                 }
                 ex.close();
             }
+            case LATE -> {
+                try {
+                    Thread.sleep(lateMs);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                send(ex, okStatus, okBody);
+            }
             case CUT, LOST_ANSWER -> ex.close();
             case ERROR_500 -> send(ex, 500, "{}");
             case NOT_FOUND -> send(ex, 404, "{\"error\":\"not-found\"}");
+            case BAD_REQUEST -> send(ex, 400, "{\"error\":\"invalid-request\"}");
             case SOLD_OUT -> send(ex, 409, "{\"error\":\"sold-out\"}");
         }
     }

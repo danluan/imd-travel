@@ -12,7 +12,6 @@ abaixo é o que acontece quando as dependências falham.
 | `evidencias/testes-sh.txt` | Saída de `./testes.sh --reiniciar`: **40 passaram, 0 falharam**. |
 | `evidencias/testes-sh-com-falhas.txt` | Saída de `./testes.sh --com-falhas`: **43 passaram, 0 falharam** (a seção 7 levou 72 s até o 500). |
 | `evidencias/testes-unitarios.txt` | Saída de `./mvnw test` (em container): **44 testes, 0 falhas**. |
-| `revisao-spec4.md` | Revisão do código contra a §4: nenhuma violação. |
 
 Cada pasta `evidencias/Ox/` tem: `terminal.txt` (saída do terminal), `respostas*.tsv` (uma linha por
 requisição: cid, instante, status HTTP, tempo em segundos, código de saída do curl, corpo),

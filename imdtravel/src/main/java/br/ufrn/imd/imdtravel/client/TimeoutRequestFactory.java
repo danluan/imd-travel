@@ -12,8 +12,8 @@ import org.springframework.http.client.JdkClientHttpRequestFactory;
 
 /**
  * P1: aplica a cada requisição o timeout definido em CallTimeout (ou o padrão de
- * segurança). O timeout do JDK HttpClient cobre a espera pelo início da resposta,
- * que é o que a Omissão e o Tempo bloqueiam; o estouro vira ResourceAccessException.
+ * segurança). Ele cobre a chamada inteira, do envio ao fim do corpo da resposta; o estouro
+ * na espera pela resposta vira ResourceAccessException.
  */
 public class TimeoutRequestFactory implements ClientHttpRequestFactory {
 

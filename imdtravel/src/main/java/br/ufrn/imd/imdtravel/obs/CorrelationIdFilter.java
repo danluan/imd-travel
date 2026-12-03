@@ -33,7 +33,9 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain chain) throws ServletException, IOException {
         String cid = request.getHeader(CorrelationContext.HEADER);
-        if (cid == null || cid.isBlank()) {
+        // Fora do ASCII, o cabeçalho chegaria alterado às dependências: a correlação se perderia e
+        // a conferência do bônus no /points não acharia o crédito (P5).
+        if (cid == null || cid.isBlank() || !cid.matches("[\\x20-\\x7E]+")) {
             cid = UUID.randomUUID().toString();
         }
         CorrelationContext.set(cid);

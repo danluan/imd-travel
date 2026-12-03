@@ -4,9 +4,9 @@ package br.ufrn.imd.imdtravel.client;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientException;
 
 import br.ufrn.imd.imdtravel.client.dto.FlightInfo;
 import br.ufrn.imd.imdtravel.client.dto.SellRequest;
@@ -14,7 +14,6 @@ import br.ufrn.imd.imdtravel.client.dto.SellResult;
 import br.ufrn.imd.imdtravel.service.exception.FlightNotFoundException;
 import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
 import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
-import br.ufrn.imd.imdtravel.service.exception.SaleUncertainException;
 
 @Component
 public class AirlinesHubClient {
@@ -39,14 +38,15 @@ public class AirlinesHubClient {
                 .body(FlightInfo.class);
     }
 
-/**
- * POST /sell ; 409 vira SoldOutException. P3/P4: se a requisição pode ter chegado e
- * nenhuma resposta voltou (timeout de leitura, conexão fechada), vira
- * SaleUncertainException. Nunca é repetido.
- */
+    /**
+     * POST /sell ; 409 vira SoldOutException. P3/P4: se a requisição pode ter chegado e nenhuma
+     * confirmação legível voltou (timeout, conexão fechada, 5xx, corpo ilegível ou sem
+     * transactionId), vira SaleUncertainException. Nunca é repetido.
+     */
     public SellResult sell(String flight, String day) {
+        SellResult result;
         try {
-            return restClient.post()
+            result = restClient.post()
                     .uri("/sell")
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(new SellRequest(flight, day))
@@ -55,11 +55,16 @@ public class AirlinesHubClient {
                         throw new SoldOutException(flight, day);
                     })
                     .body(SellResult.class);
-        } catch (ResourceAccessException e) {
-            if (ConnectionFailures.requestNeverSent(e)) {
-                throw e;   // conexão recusada ou timeout de conexão: certeza de que não vendeu
+        } catch (RestClientException e) {
+            // Conexão nem aberta, ou pedido recusado com 4xx: certeza de que não vendeu.
+            if (ConnectionFailures.requestNeverSent(e) || e instanceof HttpClientErrorException) {
+                throw e;
             }
             throw new SaleUncertainException(flight, day, e);
         }
+        if (result == null || result.transactionId() == null) {
+            throw new SaleUncertainException(flight, day, null);
+        }
+        return result;
     }
 }

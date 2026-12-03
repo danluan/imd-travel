@@ -177,7 +177,7 @@ class CircuitBreakerTest {
     void convertAbertoComTaxaVencidaRecusaSemVender() {
         fake.convert = Fault.ERROR_500;
         buyTimes(FAILURES_TO_OPEN, 201);
-        values.save(new LastValidValue("taxa", new BigDecimal("5.5"), "t", System.currentTimeMillis() - 60_001));
+        values.save(new LastValidValue("taxa", new BigDecimal("5.5"), "t", System.currentTimeMillis() - 300_001));
 
         assertRefusedWithoutSelling(fake.converts);
     }
@@ -201,9 +201,17 @@ class CircuitBreakerTest {
     }
 
     @Test
+    void pedidoRecusadoCom400NaoAbreOCircuitoParaOsOutros() {
+        fake.flight = Fault.BAD_REQUEST;
+        buyTimes(FAILURES_TO_OPEN * 2, 201);   // com o preço guardado
+
+        assertThat(fake.flights).hasValue(FAILURES_TO_OPEN * 2);   // nenhuma chamada foi recusada
+    }
+
+    @Test
     void erroHttpDoSellTambemAbreOCircuito() {
         fake.sell = Fault.ERROR_500;
-        buyTimes(FAILURES_TO_OPEN, 500);
+        buyTimes(FAILURES_TO_OPEN, 200);   // venda incerta
         buy(503);
         assertThat(fake.sells).hasValue(FAILURES_TO_OPEN);
     }

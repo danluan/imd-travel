@@ -1,0 +1,50 @@
+[INFO] Running br.ufrn.imd.imdtravel.service.SaleServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.567 s -- in br.ufrn.imd.imdtravel.service.SaleServiceTest
+[INFO] Running br.ufrn.imd.imdtravel.service.RateValidatorTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in br.ufrn.imd.imdtravel.service.RateValidatorTest
+[INFO] Running br.ufrn.imd.imdtravel.service.RateRefreshTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.552 s -- in br.ufrn.imd.imdtravel.service.RateRefreshTest
+[INFO] Running br.ufrn.imd.imdtravel.service.PurchaseServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.212 s -- in br.ufrn.imd.imdtravel.service.PurchaseServiceTest
+[INFO] Running br.ufrn.imd.imdtravel.service.PurchaseDeadlineTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.229 s -- in br.ufrn.imd.imdtravel.service.PurchaseDeadlineTest
+[INFO] Running br.ufrn.imd.imdtravel.service.HealthServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in br.ufrn.imd.imdtravel.service.HealthServiceTest
+[INFO] Running br.ufrn.imd.imdtravel.service.DegradedPurchaseTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.40 s -- in br.ufrn.imd.imdtravel.service.DegradedPurchaseTest
+[INFO] Running br.ufrn.imd.imdtravel.service.DeadlineTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in br.ufrn.imd.imdtravel.service.DeadlineTest
+[INFO] Running br.ufrn.imd.imdtravel.service.CircuitRecoveryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.77 s -- in br.ufrn.imd.imdtravel.service.CircuitRecoveryTest
+[INFO] Running br.ufrn.imd.imdtravel.service.CircuitBreakerTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.16 s -- in br.ufrn.imd.imdtravel.service.CircuitBreakerTest
+[INFO] Running br.ufrn.imd.imdtravel.service.CacheServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.253 s -- in br.ufrn.imd.imdtravel.service.CacheServiceTest
+[INFO] Running br.ufrn.imd.imdtravel.service.CacheRestartTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.679 s -- in br.ufrn.imd.imdtravel.service.CacheRestartTest
+[INFO] Running br.ufrn.imd.imdtravel.service.BonusRecoveryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.86 s -- in br.ufrn.imd.imdtravel.service.BonusRecoveryTest
+[INFO] Running br.ufrn.imd.imdtravel.repository.SaleRepositoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in br.ufrn.imd.imdtravel.repository.SaleRepositoryTest
+[INFO] Running br.ufrn.imd.imdtravel.obs.OutboundCallInterceptorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in br.ufrn.imd.imdtravel.obs.OutboundCallInterceptorTest
+[INFO] Running br.ufrn.imd.imdtravel.obs.JsonLoggerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.ufrn.imd.imdtravel.obs.JsonLoggerTest
+[INFO] Running br.ufrn.imd.imdtravel.obs.HealthControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in br.ufrn.imd.imdtravel.obs.HealthControllerTest
+[INFO] Running br.ufrn.imd.imdtravel.controller.SalesControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in br.ufrn.imd.imdtravel.controller.SalesControllerTest
+[INFO] Running br.ufrn.imd.imdtravel.controller.PurchaseControllerTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in br.ufrn.imd.imdtravel.controller.PurchaseControllerTest
+[INFO] Running br.ufrn.imd.imdtravel.client.FidelityClientTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in br.ufrn.imd.imdtravel.client.FidelityClientTest
+[INFO] Running br.ufrn.imd.imdtravel.client.ExchangeRateRejectionTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in br.ufrn.imd.imdtravel.client.ExchangeRateRejectionTest
+[INFO] Running br.ufrn.imd.imdtravel.client.ExchangeClientTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in br.ufrn.imd.imdtravel.client.ExchangeClientTest
+[INFO] Running br.ufrn.imd.imdtravel.client.AirlinesHubClientTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in br.ufrn.imd.imdtravel.client.AirlinesHubClientTest
+[INFO] Running br.ufrn.imd.imdtravel.ImdTravelApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.347 s -- in br.ufrn.imd.imdtravel.ImdTravelApplicationTests
+[INFO] Tests run: 164, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

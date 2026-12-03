@@ -17,8 +17,8 @@ import br.ufrn.imd.imdtravel.service.exception.SoldOutException;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 
 /**
- * Único lugar do sistema que captura exceções. Ele só MAPEIA falhas para códigos
- * de erro; não transforma falha em sucesso (R-21).
+ * MAPEIA para códigos de erro as exceções que as estratégias de tolerância não resolveram.
+ * Não transforma falha em sucesso.
  */
 @RestControllerAdvice
 public class ApiExceptionHandler {

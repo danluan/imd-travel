@@ -113,7 +113,7 @@ class PurchaseDeadlineTest {
         ImdTravelProperties props = new ImdTravelProperties(null, null, null, null,
                 new ImdTravelProperties.Deadline(total, Duration.ofMillis(300)),
                 new ImdTravelProperties.Timeouts(flight, Duration.ofSeconds(1), sell,
-                        Duration.ofSeconds(2), Duration.ofMillis(500)),
+                        Duration.ofSeconds(2), Duration.ofMillis(500), flight, Duration.ofSeconds(30)),
                 null, null, null, null);
         RateValidator validator = new RateValidator(new BigDecimal("5.0"), new BigDecimal("6.0"));
         return new PurchaseService(airlines, exchange, bonusService, saleService, validator, cache,

@@ -33,7 +33,7 @@ class SaleServiceTest {
     @BeforeEach
     void setUp() {
         ImdTravelProperties props = new ImdTravelProperties(null, null, null, null, null,
-                new ImdTravelProperties.Timeouts(null, null, null, Duration.ofSeconds(2), null),
+                new ImdTravelProperties.Timeouts(null, null, null, Duration.ofSeconds(2), null, null, null),
                 null, null,
                 new ImdTravelProperties.Bonus(Duration.ofSeconds(1), Duration.ofSeconds(30), 2.0,
                         Duration.ofSeconds(1), Duration.ofSeconds(2)),

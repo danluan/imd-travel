@@ -6,9 +6,11 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
 
 import br.ufrn.imd.imdtravel.client.AirlinesHubClient;
@@ -38,7 +40,8 @@ import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
  * P5: venda e bônus devido são gravados juntos logo após o /sell; falha do Fidelity
  *     não derruba a compra, e o bônus pendente é reenviado pelo BonusService.
  * P6: se o /flight ou o /convert falha, a compra usa o último valor válido guardado pelo
- *     CacheService e declara a degradação. Sem valor guardado, o erro propaga sem vender.
+ *     CacheService e declara a degradação. Sem preço guardado, espera o /flight por mais tempo;
+ *     se nem assim houver valor, o erro propaga sem vender.
  * P7: cada chamada passa pelo seu circuito. Aberto, ele recusa na hora (CallNotPermittedException):
  *     no /flight e no /convert vale o P6; no /sell a compra é recusada, com certeza sem vender.
  *
@@ -118,8 +121,10 @@ public class PurchaseService {
      */
     private BigDecimal currentOrCachedPrice(String flight, String day, Deadline deadline,
                                             List<Degradation> degradations) {
+        // Sem preço guardado não há plano B: vale a pena esperar mais, dentro do prazo da compra.
+        Duration timeout = cache.hasPrice(flight, day) ? timeouts.flight() : timeouts.flightCold();
         try {
-            FlightInfo info = call(deadline, timeouts.flight(), flightBreaker, () -> {
+            FlightInfo info = call(deadline, timeout, flightBreaker, () -> {
                 FlightInfo received = airlines.getFlight(flight, day);
                 if (received == null || received.priceUSD() == null) {
                     throw new RestClientException("Resposta do /flight sem preço");
@@ -129,7 +134,11 @@ public class PurchaseService {
             cache.savePrice(flight, day, info.priceUSD());
             return info.priceUSD();
         } catch (RestClientException | CallNotPermittedException e) {
-            BigDecimal cached = cache.findPrice(flight, day).orElseThrow(() -> e);
+            Optional<BigDecimal> found = cache.findPrice(flight, day);
+            if (found.isEmpty() && e instanceof ResourceAccessException) {
+                cache.fetchPriceInBackground(flight, day);
+            }
+            BigDecimal cached = found.orElseThrow(() -> e);
             degradations.add(Degradation.FLIGHT_CACHED);
             return cached;
         }

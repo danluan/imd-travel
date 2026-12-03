@@ -12,7 +12,7 @@ import org.springframework.http.client.ClientHttpResponse;
 /**
  * Propaga o X-Correlation-Id nas chamadas de saída (R-12) e registra UM evento
  * por chamada: chamada.concluida ou chamada.falhou. Não altera o comportamento:
- * sem timeout, sem retry, e a exceção é relançada como veio.
+ * só observa, e a exceção é relançada como veio.
  */
 public class OutboundCallInterceptor implements ClientHttpRequestInterceptor {
 

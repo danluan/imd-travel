@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClientException;
 
 import br.ufrn.imd.imdtravel.obs.JsonLogger;
@@ -41,6 +42,8 @@ public class FaultToleranceConfig {
                 // respostas válidas de um serviço que está funcionando.
                 .recordExceptions(RestClientException.class, InvalidRateException.class,
                         SaleUncertainException.class)
+                // Os demais 4xx são culpa do pedido: não podem isolar a dependência para os outros.
+                .ignoreExceptions(HttpClientErrorException.class)
                 .build());
         for (String name : List.of("flight", "convert", "sell", "bonus")) {
             registry.circuitBreaker(name).getEventPublisher().onStateTransition(e ->

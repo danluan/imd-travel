@@ -1,0 +1,41 @@
+
+== Cenário: normal
+   5 compras de IMD200 em 2026-12-05 para o usuário cen1796265082, uma a cada 1 s
+
+== Preparando: recriando AirlinesHub, Exchange e Fidelity
+   pronto: estoque reiniciado, IMDTravel reiniciado
+
+== Compras
+   nº   t(s)   status duração   resultado
+   1    +0     201    0.600471s valueBRL=2576.52  rate=5.4878
+   2    +1     201    0.614629s valueBRL=2576.52  rate=5.4878
+   3    +2     201    0.856913s valueBRL=2576.52  rate=5.4878
+   4    +3     201    0.589991s valueBRL=2576.52  rate=5.4878
+   5    +4     201    0.544950s valueBRL=2576.52  rate=5.4878
+
+== Balanço
+   compras respondidas com 201                  5 de 5
+   compras respondidas com 500                  0
+   assentos consumidos no AirlinesHub           5  (estoque 20 → 15)
+   vendas registradas no IMDTravel (/sales)     5
+   bônus creditados no Fidelity                 5
+
+   ✓ estoque, vendas e bônus batem
+
+== Caminho da compra cen1796265082-1 pelos logs (X-Correlation-Id)
+   02:31:35.615  imdtravel  requisicao.recebida  ms=0  /buyTicket
+   02:31:35.640  airlineshub  requisicao.recebida  /flight?flight=IMD200&day=2026-12-05
+   02:31:35.656  airlineshub  resposta.enviada  ms=17  /flight?flight=IMD200&day=2026-12-05  status=200
+   02:31:35.657  imdtravel  chamada.concluida  ms=20  /flight  status=200
+   02:31:35.664  exchange  requisicao.recebida  /convert
+   02:31:35.665  exchange  resposta.enviada  ms=1  /convert  status=200
+   02:31:35.665  imdtravel  chamada.concluida  ms=2  /convert  status=200
+   02:31:35.672  airlineshub  requisicao.recebida  /sell
+   02:31:36.166  airlineshub  resposta.enviada  ms=493  /sell  status=201
+   02:31:36.167  imdtravel  chamada.concluida  ms=497  /sell  status=201
+   02:31:36.178  fidelity  requisicao.recebida  /bonus
+   02:31:36.205  fidelity  resposta.enviada  ms=27  /bonus  status=201
+   02:31:36.205  imdtravel  chamada.concluida  ms=30  /bonus  status=201
+   02:31:36.207  imdtravel  bonus.creditado  ms=0
+   02:31:36.214  imdtravel  resposta.enviada  ms=599  /buyTicket  status=201
+

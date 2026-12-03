@@ -19,6 +19,8 @@ import java.net.http.HttpTimeoutException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -111,14 +113,33 @@ class AirlinesHubClientTest {
     }
 
     @Test
-    void sell500PropagaRestClientException() {
+    void sell500ViraVendaIncerta() {
         server.expect(requestTo("http://airlineshub/sell"))
                 .andRespond(withServerError());
 
         assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
-                .isInstanceOf(RestClientException.class)
-                .isNotInstanceOf(SoldOutException.class);
+                .isInstanceOf(SaleUncertainException.class);
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "{}", "{\"transactionId\":", "<html>ok</html>", "{\"seatsRemaining\":19}"})
+    void sell201SemConfirmacaoLegivelViraVendaIncerta(String body) {
+        server.expect(requestTo("http://airlineshub/sell"))
+                .andRespond(withStatus(HttpStatus.CREATED).contentType(MediaType.APPLICATION_JSON).body(body));
+
+        assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
+                .isInstanceOf(SaleUncertainException.class);
+    }
+
+    @Test
+    void sellRecusadoCom400NaoEIncerto() {
+        server.expect(requestTo("http://airlineshub/sell"))
+                .andRespond(withStatus(HttpStatus.BAD_REQUEST));
+
+        assertThatThrownBy(() -> client.sell("IMD100", "2026-12-01"))
+                .isInstanceOf(RestClientException.class);
+    }
+
     @Test
     void sellSemRespostaPorTimeoutDeLeituraViraVendaIncerta() {
         server.expect(requestTo("http://airlineshub/sell"))

@@ -64,8 +64,8 @@ services:
     healthcheck: *healthcheck
 
   imdtravel:
-    build: ./imdtravel
-    image: imdtravel-imdtravel:fault-tolerant   # nome diferente do da BASELINE, para não se confundirem
+    build: ${IMDTRAVEL_CONTEXT:-./imdtravel}
+    image: ${IMDTRAVEL_IMAGE:-imdtravel-imdtravel:fault-tolerant}   # nome diferente do da BASELINE, para não se confundirem
     environment:
       PORT: 8080
       SALES_DIR: /data

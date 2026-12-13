@@ -1,0 +1,22 @@
+Execução carga1797130307: 240 compras, ritmo fixo de 4.0/s, 61.5 s no total
+
+Compras tentadas ................................ 240
+Concluídas (201) ................................ 139
+Respondidas com 200 (venda incerta) ............. 0
+Respostas por código ............................ 139 × 201, 101 × 500
+Compras degradadas (declararam degradação) ...... 0  
+Tempo de resposta (ms): médio / p95 / máximo .... 1945 / 6199 / 10104
+Máximo de compras simultâneas ................... 30
+Compras que passaram do prazo de 5 s ............ 22  (inclui 0 sem resposta)
+Respostas ao cliente com valor inválido ......... 7
+Vendas em /sales ................................ 139 (139 confirmadas, 0 incertas)
+Vendas com valor inválido em /sales ............. 7
+Assentos consumidos (AirlinesHub) ............... 236  (estoque lido em 21 de 21 pares)
+Assentos consumidos sem venda registrada ........ 97
+Bônus devidos × creditados (vendas) ............. 157 × 139
+Bônus devidos × creditados (pontos) ............. 72362 × 63585
+Bônus creditados mais de uma vez ................ 0
+Espera pelos créditos ........................... 124 s (limite atingido)
+
+Falhas que de fato atingiram as compras: {'airlineshub omissao disparada': 5, 'airlineshub omissao aplicada': 79, 'airlineshub tempo disparada': 2, 'airlineshub tempo aplicada': 49, 'exchange resposta disparada': 22, 'exchange resposta aplicada': 22, 'fidelity crash disparada': 2, 'fidelity crash aplicada': 2}
+Mudanças de circuito: nenhuma

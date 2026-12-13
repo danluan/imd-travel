@@ -1,0 +1,39 @@
+== Carga: 200 compras, concorrência 8
+   20/200 compras respondidas (4 s)
+   40/200 compras respondidas (4 s)
+   60/200 compras respondidas (4 s)
+   80/200 compras respondidas (4 s)
+   100/200 compras respondidas (4 s)
+   120/200 compras respondidas (4 s)
+   140/200 compras respondidas (4 s)
+   160/200 compras respondidas (4 s)
+   180/200 compras respondidas (4 s)
+   200/200 compras respondidas (5 s)
+== Coleta (as falhas continuam ligadas; leituras com tentativas)
+   estoque lido
+   /sales lido
+   bônus: 3 creditados de 3 devidos após 4 s
+   esperando 35 s para ver se algum bônus se repete
+   logs salvos
+Execução carga1797128496: 200 compras, concorrência 8, 4.8 s no total
+
+Compras tentadas ................................ 200
+Concluídas (201) ................................ 3
+Respondidas com 200 (venda incerta) ............. 8
+Respostas por código ............................ 8 × 200, 3 × 201, 189 × 503
+Compras degradadas (declararam degradação) ...... 8  {'SALE_UNCERTAIN': 8}
+Tempo de resposta (ms): médio / p95 / máximo .... 179 / 1032 / 2739
+Compras que passaram do prazo de 5 s ............ 0  (inclui 0 sem resposta)
+Respostas ao cliente com valor inválido ......... 0
+Vendas em /sales ................................ 11 (3 confirmadas, 8 incertas)
+Vendas com valor inválido em /sales ............. 0
+Assentos consumidos (AirlinesHub) ............... 11  (estoque lido em 21 de 21 pares)
+Assentos consumidos sem venda registrada ........ 0
+Bônus devidos × creditados (vendas) ............. 3 × 3
+Bônus devidos × creditados (pontos) ............. 1148 × 1148
+Bônus creditados mais de uma vez ................ 0
+Espera pelos créditos ........................... 4 s
+
+Falhas que de fato atingiram as compras: {'airlineshub  disparada': 2, 'airlineshub  aplicada': 17, 'exchange  disparada': 16, 'exchange  aplicada': 16}
+Mudanças de circuito: {'sell → OPEN': 1, 'flight → OPEN': 1, 'convert → OPEN': 1, 'convert → HALF_OPEN': 1, 'convert → CLOSED': 1}
+

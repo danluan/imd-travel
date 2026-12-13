@@ -1,0 +1,151 @@
+== 1. Ponto de partida limpo, sem falhas (FAULT-TOLERANT)
+ Image imdtravel-imdtravel:fault-tolerant Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 626B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 939B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 ...
+
+#4 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk
+#5 DONE 1.8s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#3 DONE 1.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 100B done
+#6 DONE 0.0s
+
+#7 [build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d
+#7 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
+#8 resolve docker.io/library/eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 8.26kB 0.0s done
+#9 DONE 0.0s
+
+#10 [build 4/7] COPY .mvn .mvn
+#10 CACHED
+
+#11 [build 5/7] RUN sh mvnw -B -q dependency:go-offline
+#11 CACHED
+
+#12 [stage-1 3/4] RUN groupadd --system app && useradd --system --gid app --home-dir /app app  && mkdir -p /app /data && chown app:app /data
+#12 CACHED
+
+#13 [build 2/7] WORKDIR /w
+#13 CACHED
+
+#14 [build 6/7] COPY src src
+#14 CACHED
+
+#15 [stage-1 2/4] RUN apt-get update  && apt-get install -y --no-install-recommends curl  && rm -rf /var/lib/apt/lists/*
+#15 CACHED
+
+#16 [build 3/7] COPY mvnw pom.xml ./
+#16 CACHED
+
+#17 [build 7/7] RUN sh mvnw -B -q package -DskipTests  && cp target/*.jar /w/app.jar
+#17 CACHED
+
+#18 [stage-1 4/4] COPY --from=build /w/app.jar /app/app.jar
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:6cc391133d5ba36c7746b437486318f8dc7e5e430d55e43540be7b25eb4707de done
+#19 exporting config sha256:aa780457702c53df6e75252c6953ed021abb84b303051a0452657e8eb36d61af done
+#19 exporting attestation manifest sha256:88d551f87e29c3aab29b3ed09f1182e9f56cf01ee9750f3d0612832293a0b59c 0.0s done
+#19 exporting manifest list sha256:f4938c9ef6f66ea048e690f6941a6f5488c187abfce285a155f4485a0c1b1c04 0.0s done
+#19 naming to docker.io/library/imdtravel-imdtravel:fault-tolerant
+#19 naming to docker.io/library/imdtravel-imdtravel:fault-tolerant 0.0s done
+#19 unpacking to docker.io/library/imdtravel-imdtravel:fault-tolerant 0.0s done
+#19 DONE 0.2s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image imdtravel-imdtravel:fault-tolerant Built 
+ Network imd-travel_default Creating 
+ Volume imd-travel_sales-data Creating 
+ Volume imd-travel_sales-data Created 
+ Network imd-travel_default Created 
+ Container imd-travel-fidelity-1 Creating 
+ Container imd-travel-exchange-1 Creating 
+ Container imd-travel-airlineshub-1 Creating 
+ Container imd-travel-exchange-1 Created 
+ Container imd-travel-fidelity-1 Created 
+ Container imd-travel-airlineshub-1 Created 
+ Container imd-travel-imdtravel-1 Creating 
+ Container imd-travel-imdtravel-1 Created 
+ Container imd-travel-airlineshub-1 Starting 
+ Container imd-travel-exchange-1 Starting 
+ Container imd-travel-fidelity-1 Starting 
+ Container imd-travel-airlineshub-1 Started 
+ Container imd-travel-airlineshub-1 Waiting 
+ Container imd-travel-exchange-1 Started 
+ Container imd-travel-exchange-1 Waiting 
+ Container imd-travel-fidelity-1 Started 
+ Container imd-travel-fidelity-1 Waiting 
+ Container imd-travel-airlineshub-1 Healthy 
+ Container imd-travel-exchange-1 Healthy 
+ Container imd-travel-fidelity-1 Healthy 
+ Container imd-travel-imdtravel-1 Starting 
+ Container imd-travel-imdtravel-1 Started 
+ Container imd-travel-imdtravel-1 Waiting 
+ Container imd-travel-airlineshub-1 Waiting 
+ Container imd-travel-exchange-1 Waiting 
+ Container imd-travel-fidelity-1 Waiting 
+ Container imd-travel-fidelity-1 Healthy 
+ Container imd-travel-exchange-1 Healthy 
+ Container imd-travel-airlineshub-1 Healthy 
+ Container imd-travel-imdtravel-1 Healthy 
+== 2. Aquecimento: uma compra por voo e dia (usuário 'aquec')
+   21 compras, todas 201
+== 3. Ligando todas as falhas (evidencias/falhas.env)
+ Container imd-travel-fidelity-1 Recreate 
+ Container imd-travel-exchange-1 Recreate 
+ Container imd-travel-airlineshub-1 Recreate 
+ Container imd-travel-fidelity-1 Recreated 
+ Container imd-travel-exchange-1 Recreated 
+ Container imd-travel-airlineshub-1 Recreated 
+ Container imd-travel-fidelity-1 Starting 
+ Container imd-travel-airlineshub-1 Starting 
+ Container imd-travel-exchange-1 Starting 
+ Container imd-travel-fidelity-1 Started 
+ Container imd-travel-airlineshub-1 Started 
+ Container imd-travel-exchange-1 Started 
+ Container imd-travel-airlineshub-1 Waiting 
+ Container imd-travel-exchange-1 Waiting 
+ Container imd-travel-fidelity-1 Waiting 
+ Container imd-travel-fidelity-1 Healthy 
+ Container imd-travel-airlineshub-1 Healthy 
+ Container imd-travel-exchange-1 Healthy 
+ Container imd-travel-imdtravel-1 Restarting 
+ Container imd-travel-imdtravel-1 Started 
+ Container imd-travel-imdtravel-1 Running 
+ Container imd-travel-imdtravel-1 Waiting 
+ Container imd-travel-imdtravel-1 Healthy 
+
+== Pronto
+   versão: FAULT-TOLERANT  commit: e6921b1
+   imagem: imdtravel-imdtravel:fault-tolerant
+   FAULT_BONUS_P=0.05
+   FAULT_BONUS_TTL_SEC=10
+   FAULT_CONVERT_P=0.15
+   FAULT_CONVERT_TTL_SEC=0
+   FAULT_FLIGHT_P=0.10
+   FAULT_FLIGHT_TTL_SEC=8
+   FAULT_SELL_P=0.10
+   FAULT_SELL_TTL_SEC=6

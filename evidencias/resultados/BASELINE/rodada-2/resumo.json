@@ -1,0 +1,59 @@
+{
+ "execucao": {
+  "exec": "carga1797191304",
+  "base": "http://localhost:8080",
+  "compras": 240,
+  "concorrencia": 100,
+  "ritmo_por_s": 4.0,
+  "usuarios": 20,
+  "timeout_cliente_s": 60,
+  "duracao_s": 61.0
+ },
+ "compras_tentadas": 240,
+ "por_codigo": {
+  "201": 108,
+  "500": 132
+ },
+ "concluidas_201": 108,
+ "respondidas_200": 0,
+ "degradadas": 0,
+ "degradacoes": {},
+ "tempo_ms": {
+  "medio": 1707,
+  "p95": 5702,
+  "max": 6859,
+  "sem_resposta": 0
+ },
+ "simultaneas_max": 26,
+ "passaram_do_prazo": 19,
+ "respostas_com_valor_invalido": 7,
+ "vendas": {
+  "registradas": 108,
+  "confirmadas": 108,
+  "incertas": 0
+ },
+ "vendas_com_valor_invalido": 7,
+ "estoque_lido": "21 de 21 pares",
+ "assentos_consumidos": 235,
+ "assentos_sem_venda_registrada": 127,
+ "bonus": {
+  "vendas_confirmadas": 171,
+  "pontos_devidos": 78534,
+  "vendas_creditadas": 108,
+  "pontos_creditados": 49019,
+  "creditos_repetidos": 0,
+  "espera_s": 122,
+  "esgotou_a_espera": true
+ },
+ "falhas_nos_servicos": {
+  "airlineshub tempo disparada": 2,
+  "airlineshub tempo aplicada": 49,
+  "airlineshub omissao disparada": 4,
+  "airlineshub omissao aplicada": 64,
+  "exchange resposta disparada": 30,
+  "exchange resposta aplicada": 30,
+  "fidelity crash disparada": 3,
+  "fidelity crash aplicada": 4
+ },
+ "mudancas_de_circuito": {}
+}

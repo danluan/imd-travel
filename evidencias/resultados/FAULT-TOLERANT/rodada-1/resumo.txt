@@ -1,0 +1,22 @@
+Execução carga1797130104: 240 compras, ritmo fixo de 4.0/s, 59.8 s no total
+
+Compras tentadas ................................ 240
+Concluídas (201) ................................ 139
+Respondidas com 200 (venda incerta) ............. 32
+Respostas por código ............................ 32 × 200, 139 × 201, 69 × 503
+Compras degradadas (declararam degradação) ...... 168  {'RATE_CACHED': 17, 'FLIGHT_CACHED': 150, 'BONUS_PENDING': 61, 'SALE_UNCERTAIN': 32}
+Tempo de resposta (ms): médio / p95 / máximo .... 802 / 2519 / 3531
+Máximo de compras simultâneas ................... 15
+Compras que passaram do prazo de 5 s ............ 0  (inclui 0 sem resposta)
+Respostas ao cliente com valor inválido ......... 0
+Vendas em /sales ................................ 171 (139 confirmadas, 32 incertas)
+Vendas com valor inválido em /sales ............. 0
+Assentos consumidos (AirlinesHub) ............... 171  (estoque lido em 21 de 21 pares)
+Assentos consumidos sem venda registrada ........ 0
+Bônus devidos × creditados (vendas) ............. 139 × 139
+Bônus devidos × creditados (pontos) ............. 63955 × 63955
+Bônus creditados mais de uma vez ................ 0
+Espera pelos créditos ........................... 3 s
+
+Falhas que de fato atingiram as compras: {'airlineshub tempo disparada': 4, 'airlineshub tempo aplicada': 35, 'airlineshub omissao disparada': 2, 'airlineshub omissao aplicada': 32, 'exchange resposta disparada': 24, 'exchange resposta aplicada': 24, 'fidelity crash disparada': 3, 'fidelity crash aplicada': 3}
+Mudanças de circuito: {'flight → OPEN': 4, 'bonus → OPEN': 2, 'flight → HALF_OPEN': 3, 'flight → CLOSED': 3, 'bonus → HALF_OPEN': 2, 'bonus → CLOSED': 2, 'sell → OPEN': 2, 'sell → HALF_OPEN': 1, 'sell → CLOSED': 1}

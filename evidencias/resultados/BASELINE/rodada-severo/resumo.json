@@ -1,0 +1,55 @@
+{
+ "execucao": {
+  "exec": "carga1797128636",
+  "base": "http://localhost:8080",
+  "compras": 200,
+  "concorrencia": 8,
+  "usuarios": 20,
+  "timeout_cliente_s": 60,
+  "duracao_s": 149.1
+ },
+ "compras_tentadas": 200,
+ "por_codigo": {
+  "201": 94,
+  "500": 106
+ },
+ "concluidas_201": 94,
+ "respondidas_200": 0,
+ "degradadas": 0,
+ "degradacoes": {},
+ "tempo_ms": {
+  "medio": 5713,
+  "p95": 13619,
+  "max": 14400,
+  "sem_resposta": 0
+ },
+ "passaram_do_prazo": 133,
+ "respostas_com_valor_invalido": 15,
+ "vendas": {
+  "registradas": 94,
+  "confirmadas": 94,
+  "incertas": 0
+ },
+ "vendas_com_valor_invalido": 15,
+ "estoque_lido": "21 de 21 pares",
+ "assentos_consumidos": 196,
+ "assentos_sem_venda_registrada": 102,
+ "bonus": {
+  "vendas_confirmadas": 124,
+  "pontos_devidos": 56902,
+  "vendas_creditadas": 94,
+  "pontos_creditados": 43062,
+  "creditos_repetidos": 0,
+  "espera_s": 120,
+  "esgotou_a_espera": true
+ },
+ "falhas_nos_servicos": {
+  "airlineshub  disparada": 26,
+  "airlineshub  aplicada": 170,
+  "exchange  disparada": 29,
+  "exchange  aplicada": 29,
+  "fidelity  disparada": 4,
+  "fidelity  aplicada": 4
+ },
+ "mudancas_de_circuito": {}
+}

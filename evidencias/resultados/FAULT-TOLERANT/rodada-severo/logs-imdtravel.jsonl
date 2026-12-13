@@ -1,0 +1,1008 @@
+{"ts": "2026-12-13T02:21:07.683303071Z", "svc": "imdtravel", "cid": null, "event": "app.iniciada", "ms": 0}
+{"ts": "2026-12-13T02:21:07.824347257Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 115, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:08.438480180Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:08.538660760Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "chamada.concluida", "ms": 37, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:08.555204225Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "chamada.concluida", "ms": 10, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:09.225809040Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "chamada.concluida", "ms": 660, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:09.298201606Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "chamada.concluida", "ms": 55, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:09.306274270Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 350, "via": "envio"}
+{"ts": "2026-12-13T02:21:09.342736876Z", "svc": "imdtravel", "cid": "e8430088-a337-4e8c-84fb-7d864e7bc2f3", "event": "resposta.enviada", "ms": 904, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:09.352736694Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:09.359154251Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:09.365466539Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:10.108873938Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "chamada.concluida", "ms": 741, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:10.118184431Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:10.120911131Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 362, "via": "envio"}
+{"ts": "2026-12-13T02:21:10.122116292Z", "svc": "imdtravel", "cid": "95bd620f-3d3f-4534-98ef-209573607125", "event": "resposta.enviada", "ms": 769, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:10.128221168Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:10.134029912Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:10.161576325Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "chamada.concluida", "ms": 25, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:10.599782638Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "chamada.concluida", "ms": 435, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:10.610152571Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:10.612801348Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 375, "via": "envio"}
+{"ts": "2026-12-13T02:21:10.614072659Z", "svc": "imdtravel", "cid": "3b35ca15-c770-4540-8305-9c863812dc41", "event": "resposta.enviada", "ms": 485, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:10.620684468Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:10.628888719Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "chamada.concluida", "ms": 4, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:10.636229006Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:11.409710860Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "chamada.concluida", "ms": 771, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:11.436638723Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "chamada.concluida", "ms": 22, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:11.439796536Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 387, "via": "envio"}
+{"ts": "2026-12-13T02:21:11.442155385Z", "svc": "imdtravel", "cid": "1b87a941-4877-4405-a16a-9de20ee27722", "event": "resposta.enviada", "ms": 821, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:11.448906335Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:11.455124145Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:11.462874719Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:12.212040955Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "chamada.concluida", "ms": 746, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:12.220773173Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "chamada.concluida", "ms": 5, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:12.223985485Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 399, "via": "envio"}
+{"ts": "2026-12-13T02:21:12.225216465Z", "svc": "imdtravel", "cid": "30c49965-0d32-4322-b60a-6899ebc89961", "event": "resposta.enviada", "ms": 776, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:12.232270857Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:12.239439659Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "chamada.concluida", "ms": 4, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:12.245765877Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:12.826313544Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "chamada.concluida", "ms": 576, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:12.834641084Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:12.837153876Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 411, "via": "envio"}
+{"ts": "2026-12-13T02:21:12.838103773Z", "svc": "imdtravel", "cid": "31562970-9f6f-4eae-8bc3-b7d5bc213b88", "event": "resposta.enviada", "ms": 605, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:12.844089109Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:12.850162248Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:12.856814210Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:13.585334865Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "chamada.concluida", "ms": 725, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:13.599760429Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "chamada.concluida", "ms": 7, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:13.603084387Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 424, "via": "envio"}
+{"ts": "2026-12-13T02:21:13.604321348Z", "svc": "imdtravel", "cid": "a8c5ec71-3118-41de-80b6-dd2e5a275ca5", "event": "resposta.enviada", "ms": 760, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:13.612219860Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:13.617879832Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:13.623795322Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:14.512947345Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "chamada.concluida", "ms": 886, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:14.527005059Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "chamada.concluida", "ms": 6, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:14.529694820Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 420, "via": "envio"}
+{"ts": "2026-12-13T02:21:14.530808145Z", "svc": "imdtravel", "cid": "eec5e2a2-75b1-4513-8899-54e68c4b1ace", "event": "resposta.enviada", "ms": 918, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:14.564556800Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:14.575911763Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "chamada.concluida", "ms": 8, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:14.582263455Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:15.091324116Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "chamada.concluida", "ms": 506, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:15.104392823Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "chamada.concluida", "ms": 6, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:15.108834096Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 432, "via": "envio"}
+{"ts": "2026-12-13T02:21:15.109985993Z", "svc": "imdtravel", "cid": "bd9c7e94-8c99-4104-a145-63959aedc860", "event": "resposta.enviada", "ms": 545, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:15.116134490Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:15.121675600Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:15.127178135Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:15.529548380Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "chamada.concluida", "ms": 399, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:15.537266188Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:15.539982176Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 445, "via": "envio"}
+{"ts": "2026-12-13T02:21:15.541260066Z", "svc": "imdtravel", "cid": "763785b4-9b2e-48df-90e8-944541726c4c", "event": "resposta.enviada", "ms": 425, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:15.547899894Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:15.553888143Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:15.559619729Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:16.459213907Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "chamada.concluida", "ms": 896, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:16.472863070Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "chamada.concluida", "ms": 6, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:16.476185740Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 457, "via": "envio"}
+{"ts": "2026-12-13T02:21:16.477661133Z", "svc": "imdtravel", "cid": "1cdb288b-1351-4e91-b1bf-dd414bbb09b0", "event": "resposta.enviada", "ms": 929, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:16.485023469Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:16.490483095Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:16.496062023Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:17.088666895Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "chamada.concluida", "ms": 590, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:17.095948382Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "chamada.concluida", "ms": 3, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:17.098304193Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 469, "via": "envio"}
+{"ts": "2026-12-13T02:21:17.099266384Z", "svc": "imdtravel", "cid": "26a4fb8b-17e8-43c0-aef1-11e4c9774018", "event": "resposta.enviada", "ms": 614, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:17.106242422Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:17.111500653Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:17.118141768Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:17.638618333Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "chamada.concluida", "ms": 517, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:17.666362520Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "chamada.concluida", "ms": 5, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:17.669549405Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 481, "via": "envio"}
+{"ts": "2026-12-13T02:21:17.671529235Z", "svc": "imdtravel", "cid": "7f65f372-e242-453a-b224-321ad5fe6c6e", "event": "resposta.enviada", "ms": 565, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:17.682098065Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:17.688339471Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:17.697236978Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:17.942627317Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:18.569501882Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "chamada.concluida", "ms": 869, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:18.577331379Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:18.579716725Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 494, "via": "envio"}
+{"ts": "2026-12-13T02:21:18.580683445Z", "svc": "imdtravel", "cid": "c78d7c75-0718-4ec2-bace-51c3bf40c68c", "event": "resposta.enviada", "ms": 898, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:18.587222053Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:18.593206195Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:18.598894412Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:19.251805094Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "chamada.concluida", "ms": 650, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:19.258995530Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "chamada.concluida", "ms": 3, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:19.261256155Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 510, "via": "envio"}
+{"ts": "2026-12-13T02:21:19.262222146Z", "svc": "imdtravel", "cid": "aa06f94e-c04a-4e76-81d7-c2d7c8be6bdb", "event": "resposta.enviada", "ms": 675, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:19.297371285Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:19.303388388Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:19.308980371Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:19.903633127Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "chamada.concluida", "ms": 592, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:19.927264404Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "chamada.concluida", "ms": 10, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:19.931151849Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 522, "via": "envio"}
+{"ts": "2026-12-13T02:21:19.932979486Z", "svc": "imdtravel", "cid": "6cac7c7e-d61a-499a-a9f8-c6c047b8508f", "event": "resposta.enviada", "ms": 635, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:19.954842810Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:19.966631757Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "chamada.concluida", "ms": 6, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:19.976319208Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:20.695995062Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "chamada.concluida", "ms": 714, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:20.725086770Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "chamada.concluida", "ms": 25, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:20.727409449Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 535, "via": "envio"}
+{"ts": "2026-12-13T02:21:20.729170347Z", "svc": "imdtravel", "cid": "0b6f2a96-60e8-4c98-b88e-6f5e7293cdf3", "event": "resposta.enviada", "ms": 774, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:20.735109293Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:20.740714826Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:20.746256218Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:21.573129278Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "chamada.concluida", "ms": 824, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:21.581251976Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:21.583827213Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 547, "via": "envio"}
+{"ts": "2026-12-13T02:21:21.585027623Z", "svc": "imdtravel", "cid": "fb5e85c1-07e0-4ab5-a28c-6b1819de1b51", "event": "resposta.enviada", "ms": 849, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:21.591460569Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:21.597045090Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:21.602722100Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:21.986623520Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "chamada.concluida", "ms": 381, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:22.003101246Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "chamada.concluida", "ms": 12, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:22.006515143Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 559, "via": "envio"}
+{"ts": "2026-12-13T02:21:22.007571728Z", "svc": "imdtravel", "cid": "8e3b86bf-55ba-40b0-8917-16fce40d6d63", "event": "resposta.enviada", "ms": 416, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:22.014384327Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:22.020046971Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:22.025737286Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:22.783692873Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "chamada.concluida", "ms": 755, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:22.809712016Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "chamada.concluida", "ms": 5, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:22.813031692Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 571, "via": "envio"}
+{"ts": "2026-12-13T02:21:22.814145002Z", "svc": "imdtravel", "cid": "ff3d8cef-908c-4e8d-82bc-dbab15468497", "event": "resposta.enviada", "ms": 799, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:22.823704620Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:22.834243115Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "chamada.concluida", "ms": 6, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:22.840470027Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:23.208221010Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "chamada.concluida", "ms": 365, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:23.218518631Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "chamada.concluida", "ms": 5, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:23.222200004Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 584, "via": "envio"}
+{"ts": "2026-12-13T02:21:23.223262558Z", "svc": "imdtravel", "cid": "f68cad0f-5257-4d51-8db3-d67b1902b29a", "event": "resposta.enviada", "ms": 399, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:28.048371507Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 102, "dest": "exchange", "method": "GET", "path": "/convert", "status": 404}
+{"ts": "2026-12-13T02:21:28.053661196Z", "svc": "imdtravel", "cid": null, "event": "cache.renovacao.falhou", "ms": 0, "erro": "org.springframework.web.client.HttpClientErrorException$NotFound: 404 Not Found: \"{\"timestamp\":\"2026-12-13T02:21:28.032+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/convert\"}\""}
+{"ts": "2026-12-13T02:21:35.332641086Z", "svc": "imdtravel", "cid": null, "event": "app.iniciada", "ms": 0}
+{"ts": "2026-12-13T02:21:35.443874877Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 95, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.675294531Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.675316838Z", "svc": "imdtravel", "cid": "carga1797128496-0000", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.675812135Z", "svc": "imdtravel", "cid": "carga1797128496-0002", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.678515306Z", "svc": "imdtravel", "cid": "carga1797128496-0005", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.679693563Z", "svc": "imdtravel", "cid": "carga1797128496-0007", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.680683855Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.682589421Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.683538450Z", "svc": "imdtravel", "cid": "carga1797128496-0006", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:36.800614423Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "chamada.concluida", "ms": 40, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.801716734Z", "svc": "imdtravel", "cid": "carga1797128496-0000", "event": "chamada.concluida", "ms": 37, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.802267462Z", "svc": "imdtravel", "cid": "carga1797128496-0007", "event": "chamada.concluida", "ms": 49, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.802323055Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "chamada.concluida", "ms": 46, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.802267658Z", "svc": "imdtravel", "cid": "carga1797128496-0002", "event": "chamada.concluida", "ms": 45, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.803579438Z", "svc": "imdtravel", "cid": "carga1797128496-0006", "event": "chamada.concluida", "ms": 50, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.802945368Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "chamada.concluida", "ms": 41, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.802908059Z", "svc": "imdtravel", "cid": "carga1797128496-0005", "event": "chamada.concluida", "ms": 44, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:36.817214104Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.821857287Z", "svc": "imdtravel", "cid": "carga1797128496-0007", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.822420611Z", "svc": "imdtravel", "cid": "carga1797128496-0006", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.827307324Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.827683132Z", "svc": "imdtravel", "cid": "carga1797128496-0000", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.832131303Z", "svc": "imdtravel", "cid": "carga1797128496-0002", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.835732295Z", "svc": "imdtravel", "cid": "carga1797128496-0005", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:36.837325583Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:37.230904063Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "chamada.concluida", "ms": 386, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:37.315093037Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "chamada.concluida", "ms": 63, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:37.321739441Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 387, "via": "envio"}
+{"ts": "2026-12-13T02:21:37.334572409Z", "svc": "imdtravel", "cid": "carga1797128496-0003", "event": "resposta.enviada", "ms": 651, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:37.341320773Z", "svc": "imdtravel", "cid": "carga1797128496-0008", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:37.348755667Z", "svc": "imdtravel", "cid": "carga1797128496-0008", "event": "chamada.concluida", "ms": 5, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:37.355443993Z", "svc": "imdtravel", "cid": "carga1797128496-0008", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:37.620269578Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "chamada.concluida", "ms": 775, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:37.632019489Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "chamada.concluida", "ms": 6, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:37.635228739Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 399, "via": "envio"}
+{"ts": "2026-12-13T02:21:37.636474870Z", "svc": "imdtravel", "cid": "carga1797128496-0004", "event": "resposta.enviada", "ms": 955, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:37.638241552Z", "svc": "imdtravel", "cid": "carga1797128496-0009", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:37.644932518Z", "svc": "imdtravel", "cid": "carga1797128496-0009", "event": "chamada.concluida", "ms": 4, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:37.652851869Z", "svc": "imdtravel", "cid": "carga1797128496-0009", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:37.666540314Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "chamada.concluida", "ms": 820, "dest": "airlineshub", "method": "POST", "path": "/sell", "status": 201}
+{"ts": "2026-12-13T02:21:37.674400607Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "chamada.concluida", "ms": 4, "dest": "fidelity", "method": "POST", "path": "/bonus", "status": 201}
+{"ts": "2026-12-13T02:21:37.676996074Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "bonus.creditado", "ms": 0, "tentativasFalhas": 0, "bonus": 362, "via": "envio"}
+{"ts": "2026-12-13T02:21:37.678103992Z", "svc": "imdtravel", "cid": "carga1797128496-0001", "event": "resposta.enviada", "ms": 1002, "method": "POST", "path": "/buyTicket", "status": 201}
+{"ts": "2026-12-13T02:21:37.680275160Z", "svc": "imdtravel", "cid": "carga1797128496-0010", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:37.686353515Z", "svc": "imdtravel", "cid": "carga1797128496-0010", "event": "chamada.concluida", "ms": 3, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:37.692691853Z", "svc": "imdtravel", "cid": "carga1797128496-0010", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:39.348539382Z", "svc": "imdtravel", "cid": "carga1797128496-0005", "event": "chamada.falhou", "ms": 2504, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:39.350322739Z", "svc": "imdtravel", "cid": "carga1797128496-0007", "event": "chamada.falhou", "ms": 2505, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:39.350900391Z", "svc": "imdtravel", "cid": "carga1797128496-0002", "event": "chamada.falhou", "ms": 2506, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: null"}
+{"ts": "2026-12-13T02:21:39.351147497Z", "svc": "imdtravel", "cid": "carga1797128496-0000", "event": "chamada.falhou", "ms": 2506, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: null"}
+{"ts": "2026-12-13T02:21:39.352246683Z", "svc": "imdtravel", "cid": "carga1797128496-0006", "event": "chamada.falhou", "ms": 2507, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: null"}
+{"ts": "2026-12-13T02:21:39.353975978Z", "svc": "imdtravel", "cid": "carga1797128496-0002", "event": "circuito.mudou", "ms": 0, "nome": "sell", "para": "OPEN", "de": "CLOSED"}
+{"ts": "2026-12-13T02:21:39.357854703Z", "svc": "imdtravel", "cid": "carga1797128496-0005", "event": "resposta.enviada", "ms": 2679, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:39.359414555Z", "svc": "imdtravel", "cid": "carga1797128496-0007", "event": "resposta.enviada", "ms": 2679, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:39.361601774Z", "svc": "imdtravel", "cid": "carga1797128496-0011", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.361729010Z", "svc": "imdtravel", "cid": "carga1797128496-0006", "event": "resposta.enviada", "ms": 2678, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:39.362491110Z", "svc": "imdtravel", "cid": "carga1797128496-0012", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.363398191Z", "svc": "imdtravel", "cid": "carga1797128496-0000", "event": "resposta.enviada", "ms": 2688, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:39.364965657Z", "svc": "imdtravel", "cid": "carga1797128496-0013", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.374555423Z", "svc": "imdtravel", "cid": "carga1797128496-0011", "event": "chamada.concluida", "ms": 7, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:39.375246776Z", "svc": "imdtravel", "cid": "carga1797128496-0012", "event": "chamada.concluida", "ms": 7, "dest": "airlineshub", "method": "GET", "path": "/flight", "status": 200}
+{"ts": "2026-12-13T02:21:39.382730714Z", "svc": "imdtravel", "cid": "carga1797128496-0011", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:39.384763739Z", "svc": "imdtravel", "cid": "carga1797128496-0002", "event": "resposta.enviada", "ms": 2708, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:39.386020388Z", "svc": "imdtravel", "cid": "carga1797128496-0014", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.386452773Z", "svc": "imdtravel", "cid": "carga1797128496-0012", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:39.387256878Z", "svc": "imdtravel", "cid": "carga1797128496-0015", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.392243840Z", "svc": "imdtravel", "cid": "carga1797128496-0011", "event": "resposta.enviada", "ms": 30, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:39.392241550Z", "svc": "imdtravel", "cid": "carga1797128496-0012", "event": "resposta.enviada", "ms": 29, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:39.394631839Z", "svc": "imdtravel", "cid": "carga1797128496-0016", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.394946945Z", "svc": "imdtravel", "cid": "carga1797128496-0017", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:39.858892997Z", "svc": "imdtravel", "cid": "carga1797128496-0008", "event": "chamada.falhou", "ms": 2500, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:39.866089228Z", "svc": "imdtravel", "cid": "carga1797128496-0008", "event": "resposta.enviada", "ms": 2524, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:39.870735204Z", "svc": "imdtravel", "cid": "carga1797128496-0018", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.158700893Z", "svc": "imdtravel", "cid": "carga1797128496-0009", "event": "chamada.falhou", "ms": 2500, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.161676443Z", "svc": "imdtravel", "cid": "carga1797128496-0009", "event": "resposta.enviada", "ms": 2523, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:40.182621281Z", "svc": "imdtravel", "cid": "carga1797128496-0019", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.196475567Z", "svc": "imdtravel", "cid": "carga1797128496-0010", "event": "chamada.falhou", "ms": 2501, "dest": "airlineshub", "method": "POST", "path": "/sell", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.199692011Z", "svc": "imdtravel", "cid": "carga1797128496-0010", "event": "resposta.enviada", "ms": 2519, "method": "POST", "path": "/buyTicket", "status": 200}
+{"ts": "2026-12-13T02:21:40.201589036Z", "svc": "imdtravel", "cid": "carga1797128496-0020", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.369741274Z", "svc": "imdtravel", "cid": "carga1797128496-0013", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.374020949Z", "svc": "imdtravel", "cid": "carga1797128496-0013", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 22683}
+{"ts": "2026-12-13T02:21:40.381283870Z", "svc": "imdtravel", "cid": "carga1797128496-0013", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.386795524Z", "svc": "imdtravel", "cid": "carga1797128496-0013", "event": "resposta.enviada", "ms": 1021, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.389193474Z", "svc": "imdtravel", "cid": "carga1797128496-0021", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.390548677Z", "svc": "imdtravel", "cid": "carga1797128496-0014", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.392024973Z", "svc": "imdtravel", "cid": "carga1797128496-0015", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.394320530Z", "svc": "imdtravel", "cid": "carga1797128496-0014", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 21800}
+{"ts": "2026-12-13T02:21:40.398622888Z", "svc": "imdtravel", "cid": "carga1797128496-0017", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.398988583Z", "svc": "imdtravel", "cid": "carga1797128496-0015", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21094}
+{"ts": "2026-12-13T02:21:40.399873230Z", "svc": "imdtravel", "cid": "carga1797128496-0016", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.400304328Z", "svc": "imdtravel", "cid": "carga1797128496-0016", "event": "circuito.mudou", "ms": 0, "nome": "flight", "para": "OPEN", "de": "CLOSED"}
+{"ts": "2026-12-13T02:21:40.401140258Z", "svc": "imdtravel", "cid": "carga1797128496-0017", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 19660}
+{"ts": "2026-12-13T02:21:40.401474333Z", "svc": "imdtravel", "cid": "carga1797128496-0014", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.402990735Z", "svc": "imdtravel", "cid": "carga1797128496-0016", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20435}
+{"ts": "2026-12-13T02:21:40.406944445Z", "svc": "imdtravel", "cid": "carga1797128496-0015", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.407462645Z", "svc": "imdtravel", "cid": "carga1797128496-0014", "event": "resposta.enviada", "ms": 1021, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.410247524Z", "svc": "imdtravel", "cid": "carga1797128496-0016", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.411284027Z", "svc": "imdtravel", "cid": "carga1797128496-0022", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.412307825Z", "svc": "imdtravel", "cid": "carga1797128496-0015", "event": "resposta.enviada", "ms": 1025, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.415495586Z", "svc": "imdtravel", "cid": "carga1797128496-0023", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.416426031Z", "svc": "imdtravel", "cid": "carga1797128496-0022", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 3608}
+{"ts": "2026-12-13T02:21:40.416489203Z", "svc": "imdtravel", "cid": "carga1797128496-0016", "event": "resposta.enviada", "ms": 1021, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.419221913Z", "svc": "imdtravel", "cid": "carga1797128496-0024", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.420791674Z", "svc": "imdtravel", "cid": "carga1797128496-0022", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.420784471Z", "svc": "imdtravel", "cid": "carga1797128496-0023", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 3612}
+{"ts": "2026-12-13T02:21:40.422767783Z", "svc": "imdtravel", "cid": "carga1797128496-0024", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 3614}
+{"ts": "2026-12-13T02:21:40.425999691Z", "svc": "imdtravel", "cid": "carga1797128496-0023", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.426715903Z", "svc": "imdtravel", "cid": "carga1797128496-0024", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.426937617Z", "svc": "imdtravel", "cid": "carga1797128496-0022", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.429698780Z", "svc": "imdtravel", "cid": "carga1797128496-0025", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.430109118Z", "svc": "imdtravel", "cid": "carga1797128496-0023", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.431399639Z", "svc": "imdtravel", "cid": "carga1797128496-0024", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.432702910Z", "svc": "imdtravel", "cid": "carga1797128496-0026", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.433985097Z", "svc": "imdtravel", "cid": "carga1797128496-0025", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 3626}
+{"ts": "2026-12-13T02:21:40.434112291Z", "svc": "imdtravel", "cid": "carga1797128496-0027", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.437840221Z", "svc": "imdtravel", "cid": "carga1797128496-0026", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 3629}
+{"ts": "2026-12-13T02:21:40.438136816Z", "svc": "imdtravel", "cid": "carga1797128496-0025", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.438887372Z", "svc": "imdtravel", "cid": "carga1797128496-0027", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 3631}
+{"ts": "2026-12-13T02:21:40.439758313Z", "svc": "imdtravel", "cid": "carga1797128496-0017", "event": "chamada.concluida", "ms": 35, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.443052972Z", "svc": "imdtravel", "cid": "carga1797128496-0027", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.443539246Z", "svc": "imdtravel", "cid": "carga1797128496-0025", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.443967987Z", "svc": "imdtravel", "cid": "carga1797128496-0026", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.444538888Z", "svc": "imdtravel", "cid": "carga1797128496-0017", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2818}
+{"ts": "2026-12-13T02:21:40.445995511Z", "svc": "imdtravel", "cid": "carga1797128496-0028", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.446646054Z", "svc": "imdtravel", "cid": "carga1797128496-0017", "event": "resposta.enviada", "ms": 1051, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.446723794Z", "svc": "imdtravel", "cid": "carga1797128496-0027", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.448289161Z", "svc": "imdtravel", "cid": "carga1797128496-0026", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.449645913Z", "svc": "imdtravel", "cid": "carga1797128496-0030", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.449756205Z", "svc": "imdtravel", "cid": "carga1797128496-0029", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.451294961Z", "svc": "imdtravel", "cid": "carga1797128496-0028", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 3644}
+{"ts": "2026-12-13T02:21:40.451423327Z", "svc": "imdtravel", "cid": "carga1797128496-0031", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.453457356Z", "svc": "imdtravel", "cid": "carga1797128496-0030", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 2806}
+{"ts": "2026-12-13T02:21:40.455445123Z", "svc": "imdtravel", "cid": "carga1797128496-0028", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.456457567Z", "svc": "imdtravel", "cid": "carga1797128496-0029", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3106}
+{"ts": "2026-12-13T02:21:40.457618689Z", "svc": "imdtravel", "cid": "carga1797128496-0031", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 2770}
+{"ts": "2026-12-13T02:21:40.457624150Z", "svc": "imdtravel", "cid": "carga1797128496-0030", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.459913741Z", "svc": "imdtravel", "cid": "carga1797128496-0028", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.460953516Z", "svc": "imdtravel", "cid": "carga1797128496-0031", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.461795022Z", "svc": "imdtravel", "cid": "carga1797128496-0029", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.462129288Z", "svc": "imdtravel", "cid": "carga1797128496-0032", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.462633038Z", "svc": "imdtravel", "cid": "carga1797128496-0030", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.465440531Z", "svc": "imdtravel", "cid": "carga1797128496-0031", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.465491784Z", "svc": "imdtravel", "cid": "carga1797128496-0033", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.465388196Z", "svc": "imdtravel", "cid": "carga1797128496-0029", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2839}
+{"ts": "2026-12-13T02:21:40.466831272Z", "svc": "imdtravel", "cid": "carga1797128496-0029", "event": "resposta.enviada", "ms": 17, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.467598576Z", "svc": "imdtravel", "cid": "carga1797128496-0034", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.468280345Z", "svc": "imdtravel", "cid": "carga1797128496-0032", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1093}
+{"ts": "2026-12-13T02:21:40.468909281Z", "svc": "imdtravel", "cid": "carga1797128496-0035", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.472254053Z", "svc": "imdtravel", "cid": "carga1797128496-0033", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1096}
+{"ts": "2026-12-13T02:21:40.473184617Z", "svc": "imdtravel", "cid": "carga1797128496-0032", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.475499508Z", "svc": "imdtravel", "cid": "carga1797128496-0034", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 22785}
+{"ts": "2026-12-13T02:21:40.476461837Z", "svc": "imdtravel", "cid": "carga1797128496-0035", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 21882}
+{"ts": "2026-12-13T02:21:40.477204239Z", "svc": "imdtravel", "cid": "carga1797128496-0033", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.479724483Z", "svc": "imdtravel", "cid": "carga1797128496-0032", "event": "resposta.enviada", "ms": 17, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.480982832Z", "svc": "imdtravel", "cid": "carga1797128496-0033", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.481056717Z", "svc": "imdtravel", "cid": "carga1797128496-0035", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.481056296Z", "svc": "imdtravel", "cid": "carga1797128496-0034", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.481816516Z", "svc": "imdtravel", "cid": "carga1797128496-0036", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.483550089Z", "svc": "imdtravel", "cid": "carga1797128496-0037", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.484328260Z", "svc": "imdtravel", "cid": "carga1797128496-0035", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.485691418Z", "svc": "imdtravel", "cid": "carga1797128496-0034", "event": "resposta.enviada", "ms": 18, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.486565222Z", "svc": "imdtravel", "cid": "carga1797128496-0038", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.487903139Z", "svc": "imdtravel", "cid": "carga1797128496-0039", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.488489866Z", "svc": "imdtravel", "cid": "carga1797128496-0036", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21184}
+{"ts": "2026-12-13T02:21:40.489530928Z", "svc": "imdtravel", "cid": "carga1797128496-0037", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20522}
+{"ts": "2026-12-13T02:21:40.492714051Z", "svc": "imdtravel", "cid": "carga1797128496-0036", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.493942761Z", "svc": "imdtravel", "cid": "carga1797128496-0037", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.494004360Z", "svc": "imdtravel", "cid": "carga1797128496-0038", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 19752}
+{"ts": "2026-12-13T02:21:40.495341Z", "svc": "imdtravel", "cid": "carga1797128496-0039", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 18898}
+{"ts": "2026-12-13T02:21:40.497665425Z", "svc": "imdtravel", "cid": "carga1797128496-0036", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.498218204Z", "svc": "imdtravel", "cid": "carga1797128496-0038", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.499583577Z", "svc": "imdtravel", "cid": "carga1797128496-0039", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.499694510Z", "svc": "imdtravel", "cid": "carga1797128496-0040", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.499650779Z", "svc": "imdtravel", "cid": "carga1797128496-0037", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.502443031Z", "svc": "imdtravel", "cid": "carga1797128496-0041", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.502634090Z", "svc": "imdtravel", "cid": "carga1797128496-0038", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.504646451Z", "svc": "imdtravel", "cid": "carga1797128496-0042", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.504609315Z", "svc": "imdtravel", "cid": "carga1797128496-0039", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.504790326Z", "svc": "imdtravel", "cid": "carga1797128496-0040", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18484}
+{"ts": "2026-12-13T02:21:40.506756411Z", "svc": "imdtravel", "cid": "carga1797128496-0043", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.507690032Z", "svc": "imdtravel", "cid": "carga1797128496-0041", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 17672}
+{"ts": "2026-12-13T02:21:40.508553695Z", "svc": "imdtravel", "cid": "carga1797128496-0042", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 3701}
+{"ts": "2026-12-13T02:21:40.510265951Z", "svc": "imdtravel", "cid": "carga1797128496-0040", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.511198985Z", "svc": "imdtravel", "cid": "carga1797128496-0043", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 3703}
+{"ts": "2026-12-13T02:21:40.512105244Z", "svc": "imdtravel", "cid": "carga1797128496-0041", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.512979231Z", "svc": "imdtravel", "cid": "carga1797128496-0040", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2886}
+{"ts": "2026-12-13T02:21:40.513216775Z", "svc": "imdtravel", "cid": "carga1797128496-0042", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.514311312Z", "svc": "imdtravel", "cid": "carga1797128496-0040", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.515378620Z", "svc": "imdtravel", "cid": "carga1797128496-0043", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.516324238Z", "svc": "imdtravel", "cid": "carga1797128496-0041", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.516900346Z", "svc": "imdtravel", "cid": "carga1797128496-0044", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.518249452Z", "svc": "imdtravel", "cid": "carga1797128496-0042", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.518751520Z", "svc": "imdtravel", "cid": "carga1797128496-0045", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.519783022Z", "svc": "imdtravel", "cid": "carga1797128496-0043", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.520334685Z", "svc": "imdtravel", "cid": "carga1797128496-0046", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.520764609Z", "svc": "imdtravel", "cid": "carga1797128496-0044", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 3712}
+{"ts": "2026-12-13T02:21:40.522007834Z", "svc": "imdtravel", "cid": "carga1797128496-0047", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.525099966Z", "svc": "imdtravel", "cid": "carga1797128496-0045", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 3717}
+{"ts": "2026-12-13T02:21:40.525208584Z", "svc": "imdtravel", "cid": "carga1797128496-0044", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.526982811Z", "svc": "imdtravel", "cid": "carga1797128496-0046", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 3719}
+{"ts": "2026-12-13T02:21:40.528128Z", "svc": "imdtravel", "cid": "carga1797128496-0047", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 3720}
+{"ts": "2026-12-13T02:21:40.530082146Z", "svc": "imdtravel", "cid": "carga1797128496-0045", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.531148448Z", "svc": "imdtravel", "cid": "carga1797128496-0044", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.532945161Z", "svc": "imdtravel", "cid": "carga1797128496-0046", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.533302768Z", "svc": "imdtravel", "cid": "carga1797128496-0047", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.533588591Z", "svc": "imdtravel", "cid": "carga1797128496-0045", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2907}
+{"ts": "2026-12-13T02:21:40.533819935Z", "svc": "imdtravel", "cid": "carga1797128496-0048", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.534598246Z", "svc": "imdtravel", "cid": "carga1797128496-0045", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.536595989Z", "svc": "imdtravel", "cid": "carga1797128496-0049", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.536878442Z", "svc": "imdtravel", "cid": "carga1797128496-0047", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.538500894Z", "svc": "imdtravel", "cid": "carga1797128496-0046", "event": "resposta.enviada", "ms": 18, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.538956900Z", "svc": "imdtravel", "cid": "carga1797128496-0050", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.540448629Z", "svc": "imdtravel", "cid": "carga1797128496-0048", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 3733}
+{"ts": "2026-12-13T02:21:40.540672291Z", "svc": "imdtravel", "cid": "carga1797128496-0051", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.541218820Z", "svc": "imdtravel", "cid": "carga1797128496-0049", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 3734}
+{"ts": "2026-12-13T02:21:40.543912394Z", "svc": "imdtravel", "cid": "carga1797128496-0050", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3193}
+{"ts": "2026-12-13T02:21:40.544502600Z", "svc": "imdtravel", "cid": "carga1797128496-0049", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.544582595Z", "svc": "imdtravel", "cid": "carga1797128496-0048", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.544752433Z", "svc": "imdtravel", "cid": "carga1797128496-0051", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 2897}
+{"ts": "2026-12-13T02:21:40.548643509Z", "svc": "imdtravel", "cid": "carga1797128496-0049", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.548847033Z", "svc": "imdtravel", "cid": "carga1797128496-0051", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.548904923Z", "svc": "imdtravel", "cid": "carga1797128496-0050", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.549808311Z", "svc": "imdtravel", "cid": "carga1797128496-0048", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.551778942Z", "svc": "imdtravel", "cid": "carga1797128496-0052", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.552376064Z", "svc": "imdtravel", "cid": "carga1797128496-0053", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.552556658Z", "svc": "imdtravel", "cid": "carga1797128496-0051", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.553801155Z", "svc": "imdtravel", "cid": "carga1797128496-0050", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.555364556Z", "svc": "imdtravel", "cid": "carga1797128496-0054", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.556167040Z", "svc": "imdtravel", "cid": "carga1797128496-0055", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.556878084Z", "svc": "imdtravel", "cid": "carga1797128496-0052", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 2869}
+{"ts": "2026-12-13T02:21:40.557786408Z", "svc": "imdtravel", "cid": "carga1797128496-0053", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1182}
+{"ts": "2026-12-13T02:21:40.561136868Z", "svc": "imdtravel", "cid": "carga1797128496-0054", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1185}
+{"ts": "2026-12-13T02:21:40.561779134Z", "svc": "imdtravel", "cid": "carga1797128496-0053", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.562617635Z", "svc": "imdtravel", "cid": "carga1797128496-0052", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.563177234Z", "svc": "imdtravel", "cid": "carga1797128496-0055", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 22873}
+{"ts": "2026-12-13T02:21:40.565794411Z", "svc": "imdtravel", "cid": "carga1797128496-0053", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.565558354Z", "svc": "imdtravel", "cid": "carga1797128496-0054", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.565754833Z", "svc": "imdtravel", "cid": "carga1797128496-0052", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2939}
+{"ts": "2026-12-13T02:21:40.567355980Z", "svc": "imdtravel", "cid": "carga1797128496-0052", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.567685111Z", "svc": "imdtravel", "cid": "carga1797128496-0055", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.568812772Z", "svc": "imdtravel", "cid": "carga1797128496-0056", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.569643706Z", "svc": "imdtravel", "cid": "carga1797128496-0057", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.570296817Z", "svc": "imdtravel", "cid": "carga1797128496-0054", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.571072248Z", "svc": "imdtravel", "cid": "carga1797128496-0055", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.573067590Z", "svc": "imdtravel", "cid": "carga1797128496-0058", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.573133798Z", "svc": "imdtravel", "cid": "carga1797128496-0059", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.573310246Z", "svc": "imdtravel", "cid": "carga1797128496-0056", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 21979}
+{"ts": "2026-12-13T02:21:40.574241637Z", "svc": "imdtravel", "cid": "carga1797128496-0057", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21270}
+{"ts": "2026-12-13T02:21:40.576613732Z", "svc": "imdtravel", "cid": "carga1797128496-0059", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 19835}
+{"ts": "2026-12-13T02:21:40.577685219Z", "svc": "imdtravel", "cid": "carga1797128496-0057", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.578467277Z", "svc": "imdtravel", "cid": "carga1797128496-0058", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20611}
+{"ts": "2026-12-13T02:21:40.578663995Z", "svc": "imdtravel", "cid": "carga1797128496-0056", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.581316393Z", "svc": "imdtravel", "cid": "carga1797128496-0059", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.582855944Z", "svc": "imdtravel", "cid": "carga1797128496-0057", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.583210439Z", "svc": "imdtravel", "cid": "carga1797128496-0056", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2957}
+{"ts": "2026-12-13T02:21:40.584852337Z", "svc": "imdtravel", "cid": "carga1797128496-0058", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.585309592Z", "svc": "imdtravel", "cid": "carga1797128496-0059", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.585309947Z", "svc": "imdtravel", "cid": "carga1797128496-0056", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.585762894Z", "svc": "imdtravel", "cid": "carga1797128496-0060", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.588018901Z", "svc": "imdtravel", "cid": "carga1797128496-0062", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.589065205Z", "svc": "imdtravel", "cid": "carga1797128496-0058", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.589901492Z", "svc": "imdtravel", "cid": "carga1797128496-0060", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 18992}
+{"ts": "2026-12-13T02:21:40.591827436Z", "svc": "imdtravel", "cid": "carga1797128496-0061", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.591810044Z", "svc": "imdtravel", "cid": "carga1797128496-0063", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.592260508Z", "svc": "imdtravel", "cid": "carga1797128496-0062", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 17757}
+{"ts": "2026-12-13T02:21:40.596272057Z", "svc": "imdtravel", "cid": "carga1797128496-0060", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.597552695Z", "svc": "imdtravel", "cid": "carga1797128496-0061", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18577}
+{"ts": "2026-12-13T02:21:40.598650018Z", "svc": "imdtravel", "cid": "carga1797128496-0062", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.598947475Z", "svc": "imdtravel", "cid": "carga1797128496-0063", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 3791}
+{"ts": "2026-12-13T02:21:40.601552602Z", "svc": "imdtravel", "cid": "carga1797128496-0062", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2975}
+{"ts": "2026-12-13T02:21:40.601787803Z", "svc": "imdtravel", "cid": "carga1797128496-0060", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.602360101Z", "svc": "imdtravel", "cid": "carga1797128496-0061", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.602926143Z", "svc": "imdtravel", "cid": "carga1797128496-0062", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.602933996Z", "svc": "imdtravel", "cid": "carga1797128496-0063", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.604131321Z", "svc": "imdtravel", "cid": "carga1797128496-0064", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.605346676Z", "svc": "imdtravel", "cid": "carga1797128496-0065", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.606040515Z", "svc": "imdtravel", "cid": "carga1797128496-0061", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.608091510Z", "svc": "imdtravel", "cid": "carga1797128496-0063", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.608324071Z", "svc": "imdtravel", "cid": "carga1797128496-0066", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.610550800Z", "svc": "imdtravel", "cid": "carga1797128496-0064", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 3802}
+{"ts": "2026-12-13T02:21:40.611397089Z", "svc": "imdtravel", "cid": "carga1797128496-0067", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.611936878Z", "svc": "imdtravel", "cid": "carga1797128496-0065", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 3803}
+{"ts": "2026-12-13T02:21:40.616370891Z", "svc": "imdtravel", "cid": "carga1797128496-0066", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 3808}
+{"ts": "2026-12-13T02:21:40.616568417Z", "svc": "imdtravel", "cid": "carga1797128496-0065", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.617074130Z", "svc": "imdtravel", "cid": "carga1797128496-0064", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.617659829Z", "svc": "imdtravel", "cid": "carga1797128496-0067", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 3810}
+{"ts": "2026-12-13T02:21:40.619602442Z", "svc": "imdtravel", "cid": "carga1797128496-0065", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.619820673Z", "svc": "imdtravel", "cid": "carga1797128496-0064", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 2993}
+{"ts": "2026-12-13T02:21:40.621053395Z", "svc": "imdtravel", "cid": "carga1797128496-0064", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.622025411Z", "svc": "imdtravel", "cid": "carga1797128496-0068", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.623517957Z", "svc": "imdtravel", "cid": "carga1797128496-0067", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.625837142Z", "svc": "imdtravel", "cid": "carga1797128496-0066", "event": "chamada.concluida", "ms": 8, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.626792203Z", "svc": "imdtravel", "cid": "carga1797128496-0069", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.630141470Z", "svc": "imdtravel", "cid": "carga1797128496-0068", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 3822}
+{"ts": "2026-12-13T02:21:40.630491540Z", "svc": "imdtravel", "cid": "carga1797128496-0067", "event": "resposta.enviada", "ms": 19, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.632828446Z", "svc": "imdtravel", "cid": "carga1797128496-0066", "event": "resposta.enviada", "ms": 24, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.633213295Z", "svc": "imdtravel", "cid": "carga1797128496-0070", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.635402733Z", "svc": "imdtravel", "cid": "carga1797128496-0069", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 3828}
+{"ts": "2026-12-13T02:21:40.635685868Z", "svc": "imdtravel", "cid": "carga1797128496-0071", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.636791259Z", "svc": "imdtravel", "cid": "carga1797128496-0068", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.639357696Z", "svc": "imdtravel", "cid": "carga1797128496-0070", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 3832}
+{"ts": "2026-12-13T02:21:40.640390168Z", "svc": "imdtravel", "cid": "carga1797128496-0069", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.640763608Z", "svc": "imdtravel", "cid": "carga1797128496-0068", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3014}
+{"ts": "2026-12-13T02:21:40.642226412Z", "svc": "imdtravel", "cid": "carga1797128496-0068", "event": "resposta.enviada", "ms": 20, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.642371241Z", "svc": "imdtravel", "cid": "carga1797128496-0071", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3292}
+{"ts": "2026-12-13T02:21:40.645327320Z", "svc": "imdtravel", "cid": "carga1797128496-0072", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.646125591Z", "svc": "imdtravel", "cid": "carga1797128496-0069", "event": "resposta.enviada", "ms": 19, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.646757015Z", "svc": "imdtravel", "cid": "carga1797128496-0070", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.647573155Z", "svc": "imdtravel", "cid": "carga1797128496-0071", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.648436504Z", "svc": "imdtravel", "cid": "carga1797128496-0073", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.650981286Z", "svc": "imdtravel", "cid": "carga1797128496-0070", "event": "resposta.enviada", "ms": 17, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.652082138Z", "svc": "imdtravel", "cid": "carga1797128496-0071", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.652080809Z", "svc": "imdtravel", "cid": "carga1797128496-0072", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3005}
+{"ts": "2026-12-13T02:21:40.653287223Z", "svc": "imdtravel", "cid": "carga1797128496-0074", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.654642638Z", "svc": "imdtravel", "cid": "carga1797128496-0073", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 2967}
+{"ts": "2026-12-13T02:21:40.657081784Z", "svc": "imdtravel", "cid": "carga1797128496-0072", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.657263151Z", "svc": "imdtravel", "cid": "carga1797128496-0074", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1282}
+{"ts": "2026-12-13T02:21:40.659760025Z", "svc": "imdtravel", "cid": "carga1797128496-0073", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.660866479Z", "svc": "imdtravel", "cid": "carga1797128496-0072", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.661362275Z", "svc": "imdtravel", "cid": "carga1797128496-0074", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.662521731Z", "svc": "imdtravel", "cid": "carga1797128496-0073", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3036}
+{"ts": "2026-12-13T02:21:40.663727885Z", "svc": "imdtravel", "cid": "carga1797128496-0073", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.664448341Z", "svc": "imdtravel", "cid": "carga1797128496-0074", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.667921541Z", "svc": "imdtravel", "cid": "carga1797128496-0076", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.667927767Z", "svc": "imdtravel", "cid": "carga1797128496-0075", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.668694713Z", "svc": "imdtravel", "cid": "carga1797128496-0077", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.668993285Z", "svc": "imdtravel", "cid": "carga1797128496-0078", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.675110816Z", "svc": "imdtravel", "cid": "carga1797128496-0076", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 22985}
+{"ts": "2026-12-13T02:21:40.675764555Z", "svc": "imdtravel", "cid": "carga1797128496-0077", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 22081}
+{"ts": "2026-12-13T02:21:40.676643201Z", "svc": "imdtravel", "cid": "carga1797128496-0075", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1300}
+{"ts": "2026-12-13T02:21:40.678422706Z", "svc": "imdtravel", "cid": "carga1797128496-0078", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21374}
+{"ts": "2026-12-13T02:21:40.679664404Z", "svc": "imdtravel", "cid": "carga1797128496-0076", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.680503995Z", "svc": "imdtravel", "cid": "carga1797128496-0077", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.684034750Z", "svc": "imdtravel", "cid": "carga1797128496-0075", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.685495820Z", "svc": "imdtravel", "cid": "carga1797128496-0078", "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.685941681Z", "svc": "imdtravel", "cid": "carga1797128496-0076", "event": "resposta.enviada", "ms": 18, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.686985223Z", "svc": "imdtravel", "cid": "carga1797128496-0077", "event": "resposta.enviada", "ms": 18, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.688317807Z", "svc": "imdtravel", "cid": "carga1797128496-0075", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3062}
+{"ts": "2026-12-13T02:21:40.689853697Z", "svc": "imdtravel", "cid": "carga1797128496-0079", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.689935123Z", "svc": "imdtravel", "cid": "carga1797128496-0075", "event": "resposta.enviada", "ms": 22, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.689856846Z", "svc": "imdtravel", "cid": "carga1797128496-0080", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.691308482Z", "svc": "imdtravel", "cid": "carga1797128496-0078", "event": "resposta.enviada", "ms": 22, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.691927547Z", "svc": "imdtravel", "cid": "carga1797128496-0081", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.693520073Z", "svc": "imdtravel", "cid": "carga1797128496-0082", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.694764407Z", "svc": "imdtravel", "cid": "carga1797128496-0079", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20727}
+{"ts": "2026-12-13T02:21:40.697273980Z", "svc": "imdtravel", "cid": "carga1797128496-0081", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19100}
+{"ts": "2026-12-13T02:21:40.699119485Z", "svc": "imdtravel", "cid": "carga1797128496-0080", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 19958}
+{"ts": "2026-12-13T02:21:40.700551652Z", "svc": "imdtravel", "cid": "carga1797128496-0079", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.700707245Z", "svc": "imdtravel", "cid": "carga1797128496-0082", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18680}
+{"ts": "2026-12-13T02:21:40.700838797Z", "svc": "imdtravel", "cid": "carga1797128496-0081", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.703528002Z", "svc": "imdtravel", "cid": "carga1797128496-0080", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.703549211Z", "svc": "imdtravel", "cid": "carga1797128496-0082", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.704270784Z", "svc": "imdtravel", "cid": "carga1797128496-0079", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.705458431Z", "svc": "imdtravel", "cid": "carga1797128496-0081", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.707054584Z", "svc": "imdtravel", "cid": "carga1797128496-0082", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.707425939Z", "svc": "imdtravel", "cid": "carga1797128496-0083", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.707526717Z", "svc": "imdtravel", "cid": "carga1797128496-0084", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.707728238Z", "svc": "imdtravel", "cid": "carga1797128496-0080", "event": "resposta.enviada", "ms": 17, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.709477705Z", "svc": "imdtravel", "cid": "carga1797128496-0085", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.710092945Z", "svc": "imdtravel", "cid": "carga1797128496-0086", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.712913829Z", "svc": "imdtravel", "cid": "carga1797128496-0083", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 17877}
+{"ts": "2026-12-13T02:21:40.714545413Z", "svc": "imdtravel", "cid": "carga1797128496-0084", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 3907}
+{"ts": "2026-12-13T02:21:40.715410676Z", "svc": "imdtravel", "cid": "carga1797128496-0085", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 3907}
+{"ts": "2026-12-13T02:21:40.716570254Z", "svc": "imdtravel", "cid": "carga1797128496-0086", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 3908}
+{"ts": "2026-12-13T02:21:40.716859448Z", "svc": "imdtravel", "cid": "carga1797128496-0083", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.719160976Z", "svc": "imdtravel", "cid": "carga1797128496-0085", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.719878163Z", "svc": "imdtravel", "cid": "carga1797128496-0084", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.720702936Z", "svc": "imdtravel", "cid": "carga1797128496-0083", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.721624283Z", "svc": "imdtravel", "cid": "carga1797128496-0086", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.721733959Z", "svc": "imdtravel", "cid": "carga1797128496-0084", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3095}
+{"ts": "2026-12-13T02:21:40.722918001Z", "svc": "imdtravel", "cid": "carga1797128496-0084", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.723205300Z", "svc": "imdtravel", "cid": "carga1797128496-0087", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.723857667Z", "svc": "imdtravel", "cid": "carga1797128496-0085", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.724202791Z", "svc": "imdtravel", "cid": "carga1797128496-0086", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3098}
+{"ts": "2026-12-13T02:21:40.724621734Z", "svc": "imdtravel", "cid": "carga1797128496-0088", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.725893906Z", "svc": "imdtravel", "cid": "carga1797128496-0086", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.726481427Z", "svc": "imdtravel", "cid": "carga1797128496-0089", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.728429277Z", "svc": "imdtravel", "cid": "carga1797128496-0087", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 3920}
+{"ts": "2026-12-13T02:21:40.728526543Z", "svc": "imdtravel", "cid": "carga1797128496-0090", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.729489648Z", "svc": "imdtravel", "cid": "carga1797128496-0088", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 3922}
+{"ts": "2026-12-13T02:21:40.731911148Z", "svc": "imdtravel", "cid": "carga1797128496-0089", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 3923}
+{"ts": "2026-12-13T02:21:40.732718770Z", "svc": "imdtravel", "cid": "carga1797128496-0087", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.732719469Z", "svc": "imdtravel", "cid": "carga1797128496-0088", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.733745792Z", "svc": "imdtravel", "cid": "carga1797128496-0090", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 3926}
+{"ts": "2026-12-13T02:21:40.736006543Z", "svc": "imdtravel", "cid": "carga1797128496-0087", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.737645090Z", "svc": "imdtravel", "cid": "carga1797128496-0089", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.737607703Z", "svc": "imdtravel", "cid": "carga1797128496-0090", "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.737997128Z", "svc": "imdtravel", "cid": "carga1797128496-0088", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.738697257Z", "svc": "imdtravel", "cid": "carga1797128496-0091", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.739465293Z", "svc": "imdtravel", "cid": "carga1797128496-0089", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3113}
+{"ts": "2026-12-13T02:21:40.740103474Z", "svc": "imdtravel", "cid": "carga1797128496-0092", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.740461437Z", "svc": "imdtravel", "cid": "carga1797128496-0089", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.741897359Z", "svc": "imdtravel", "cid": "carga1797128496-0090", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.742342248Z", "svc": "imdtravel", "cid": "carga1797128496-0093", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.744297536Z", "svc": "imdtravel", "cid": "carga1797128496-0091", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 3937}
+{"ts": "2026-12-13T02:21:40.744313857Z", "svc": "imdtravel", "cid": "carga1797128496-0094", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.746402294Z", "svc": "imdtravel", "cid": "carga1797128496-0092", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3396}
+{"ts": "2026-12-13T02:21:40.747236848Z", "svc": "imdtravel", "cid": "carga1797128496-0093", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3100}
+{"ts": "2026-12-13T02:21:40.749479548Z", "svc": "imdtravel", "cid": "carga1797128496-0091", "event": "chamada.concluida", "ms": 4, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.749430757Z", "svc": "imdtravel", "cid": "carga1797128496-0092", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.750347189Z", "svc": "imdtravel", "cid": "carga1797128496-0094", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 3063}
+{"ts": "2026-12-13T02:21:40.750578275Z", "svc": "imdtravel", "cid": "carga1797128496-0093", "event": "chamada.concluida", "ms": 2, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.751536664Z", "svc": "imdtravel", "cid": "carga1797128496-0091", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3125}
+{"ts": "2026-12-13T02:21:40.752494731Z", "svc": "imdtravel", "cid": "carga1797128496-0091", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.753734616Z", "svc": "imdtravel", "cid": "carga1797128496-0093", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.754807158Z", "svc": "imdtravel", "cid": "carga1797128496-0095", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.755416694Z", "svc": "imdtravel", "cid": "carga1797128496-0092", "event": "resposta.enviada", "ms": 15, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.755810182Z", "svc": "imdtravel", "cid": "carga1797128496-0096", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.756403635Z", "svc": "imdtravel", "cid": "carga1797128496-0094", "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:21:40.756950486Z", "svc": "imdtravel", "cid": "carga1797128496-0094", "event": "circuito.mudou", "ms": 0, "nome": "convert", "para": "OPEN", "de": "CLOSED"}
+{"ts": "2026-12-13T02:21:40.757648627Z", "svc": "imdtravel", "cid": "carga1797128496-0097", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.757961167Z", "svc": "imdtravel", "cid": "carga1797128496-0094", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3131}
+{"ts": "2026-12-13T02:21:40.758812213Z", "svc": "imdtravel", "cid": "carga1797128496-0094", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.760107203Z", "svc": "imdtravel", "cid": "carga1797128496-0095", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1385}
+{"ts": "2026-12-13T02:21:40.760584772Z", "svc": "imdtravel", "cid": "carga1797128496-0098", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.762166873Z", "svc": "imdtravel", "cid": "carga1797128496-0096", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1386}
+{"ts": "2026-12-13T02:21:40.762808719Z", "svc": "imdtravel", "cid": "carga1797128496-0095", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3136}
+{"ts": "2026-12-13T02:21:40.763689954Z", "svc": "imdtravel", "cid": "carga1797128496-0095", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.764118290Z", "svc": "imdtravel", "cid": "carga1797128496-0097", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 23074}
+{"ts": "2026-12-13T02:21:40.764689635Z", "svc": "imdtravel", "cid": "carga1797128496-0096", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3138}
+{"ts": "2026-12-13T02:21:40.765367153Z", "svc": "imdtravel", "cid": "carga1797128496-0098", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 22171}
+{"ts": "2026-12-13T02:21:40.765789334Z", "svc": "imdtravel", "cid": "carga1797128496-0099", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.765901502Z", "svc": "imdtravel", "cid": "carga1797128496-0096", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.766540220Z", "svc": "imdtravel", "cid": "carga1797128496-0097", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3140}
+{"ts": "2026-12-13T02:21:40.767666246Z", "svc": "imdtravel", "cid": "carga1797128496-0098", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3141}
+{"ts": "2026-12-13T02:21:40.767623944Z", "svc": "imdtravel", "cid": "carga1797128496-0097", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.768109115Z", "svc": "imdtravel", "cid": "carga1797128496-0100", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.768733928Z", "svc": "imdtravel", "cid": "carga1797128496-0098", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.769876479Z", "svc": "imdtravel", "cid": "carga1797128496-0101", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.769994920Z", "svc": "imdtravel", "cid": "carga1797128496-0099", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21465}
+{"ts": "2026-12-13T02:21:40.770613955Z", "svc": "imdtravel", "cid": "carga1797128496-0102", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.771806981Z", "svc": "imdtravel", "cid": "carga1797128496-0099", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3145}
+{"ts": "2026-12-13T02:21:40.772592105Z", "svc": "imdtravel", "cid": "carga1797128496-0099", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.773519403Z", "svc": "imdtravel", "cid": "carga1797128496-0100", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20806}
+{"ts": "2026-12-13T02:21:40.774401638Z", "svc": "imdtravel", "cid": "carga1797128496-0103", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.776017053Z", "svc": "imdtravel", "cid": "carga1797128496-0101", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 20035}
+{"ts": "2026-12-13T02:21:40.776954526Z", "svc": "imdtravel", "cid": "carga1797128496-0100", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3150}
+{"ts": "2026-12-13T02:21:40.777645838Z", "svc": "imdtravel", "cid": "carga1797128496-0102", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19180}
+{"ts": "2026-12-13T02:21:40.777958924Z", "svc": "imdtravel", "cid": "carga1797128496-0100", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.779313982Z", "svc": "imdtravel", "cid": "carga1797128496-0101", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3153}
+{"ts": "2026-12-13T02:21:40.780022898Z", "svc": "imdtravel", "cid": "carga1797128496-0104", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.780157652Z", "svc": "imdtravel", "cid": "carga1797128496-0102", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3154}
+{"ts": "2026-12-13T02:21:40.780288126Z", "svc": "imdtravel", "cid": "carga1797128496-0101", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.780937443Z", "svc": "imdtravel", "cid": "carga1797128496-0102", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.781630059Z", "svc": "imdtravel", "cid": "carga1797128496-0103", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18761}
+{"ts": "2026-12-13T02:21:40.782376797Z", "svc": "imdtravel", "cid": "carga1797128496-0105", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.782744430Z", "svc": "imdtravel", "cid": "carga1797128496-0106", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.783444062Z", "svc": "imdtravel", "cid": "carga1797128496-0103", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3157}
+{"ts": "2026-12-13T02:21:40.784275371Z", "svc": "imdtravel", "cid": "carga1797128496-0103", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.784275908Z", "svc": "imdtravel", "cid": "carga1797128496-0104", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 17949}
+{"ts": "2026-12-13T02:21:40.786215214Z", "svc": "imdtravel", "cid": "carga1797128496-0107", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.787084781Z", "svc": "imdtravel", "cid": "carga1797128496-0104", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3161}
+{"ts": "2026-12-13T02:21:40.787646017Z", "svc": "imdtravel", "cid": "carga1797128496-0105", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 3980}
+{"ts": "2026-12-13T02:21:40.788087918Z", "svc": "imdtravel", "cid": "carga1797128496-0104", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.788210529Z", "svc": "imdtravel", "cid": "carga1797128496-0106", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 3980}
+{"ts": "2026-12-13T02:21:40.789804533Z", "svc": "imdtravel", "cid": "carga1797128496-0108", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.790048248Z", "svc": "imdtravel", "cid": "carga1797128496-0105", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3164}
+{"ts": "2026-12-13T02:21:40.791025099Z", "svc": "imdtravel", "cid": "carga1797128496-0105", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.791198618Z", "svc": "imdtravel", "cid": "carga1797128496-0106", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3165}
+{"ts": "2026-12-13T02:21:40.792197265Z", "svc": "imdtravel", "cid": "carga1797128496-0106", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.792202954Z", "svc": "imdtravel", "cid": "carga1797128496-0107", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 3984}
+{"ts": "2026-12-13T02:21:40.792906806Z", "svc": "imdtravel", "cid": "carga1797128496-0109", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.794067346Z", "svc": "imdtravel", "cid": "carga1797128496-0110", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.794250659Z", "svc": "imdtravel", "cid": "carga1797128496-0107", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3168}
+{"ts": "2026-12-13T02:21:40.794979341Z", "svc": "imdtravel", "cid": "carga1797128496-0108", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 3986}
+{"ts": "2026-12-13T02:21:40.795455963Z", "svc": "imdtravel", "cid": "carga1797128496-0107", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.797215765Z", "svc": "imdtravel", "cid": "carga1797128496-0108", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3171}
+{"ts": "2026-12-13T02:21:40.797715814Z", "svc": "imdtravel", "cid": "carga1797128496-0109", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 3990}
+{"ts": "2026-12-13T02:21:40.798088107Z", "svc": "imdtravel", "cid": "carga1797128496-0108", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.798408310Z", "svc": "imdtravel", "cid": "carga1797128496-0110", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 3990}
+{"ts": "2026-12-13T02:21:40.799028028Z", "svc": "imdtravel", "cid": "carga1797128496-0109", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3173}
+{"ts": "2026-12-13T02:21:40.799524054Z", "svc": "imdtravel", "cid": "carga1797128496-0110", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3173}
+{"ts": "2026-12-13T02:21:40.799848179Z", "svc": "imdtravel", "cid": "carga1797128496-0109", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.800153070Z", "svc": "imdtravel", "cid": "carga1797128496-0110", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.806482363Z", "svc": "imdtravel", "cid": "carga1797128496-0111", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.807758999Z", "svc": "imdtravel", "cid": "carga1797128496-0113", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.807809071Z", "svc": "imdtravel", "cid": "carga1797128496-0112", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.807758980Z", "svc": "imdtravel", "cid": "carga1797128496-0114", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.809464515Z", "svc": "imdtravel", "cid": "carga1797128496-0111", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 4002}
+{"ts": "2026-12-13T02:21:40.811225582Z", "svc": "imdtravel", "cid": "carga1797128496-0111", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3185}
+{"ts": "2026-12-13T02:21:40.811864397Z", "svc": "imdtravel", "cid": "carga1797128496-0113", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3461}
+{"ts": "2026-12-13T02:21:40.812045889Z", "svc": "imdtravel", "cid": "carga1797128496-0111", "event": "resposta.enviada", "ms": 5, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.812937069Z", "svc": "imdtravel", "cid": "carga1797128496-0112", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 4005}
+{"ts": "2026-12-13T02:21:40.813997115Z", "svc": "imdtravel", "cid": "carga1797128496-0114", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3166}
+{"ts": "2026-12-13T02:21:40.814147483Z", "svc": "imdtravel", "cid": "carga1797128496-0115", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.814692440Z", "svc": "imdtravel", "cid": "carga1797128496-0113", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3188}
+{"ts": "2026-12-13T02:21:40.815240237Z", "svc": "imdtravel", "cid": "carga1797128496-0112", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3189}
+{"ts": "2026-12-13T02:21:40.815746708Z", "svc": "imdtravel", "cid": "carga1797128496-0113", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.815876501Z", "svc": "imdtravel", "cid": "carga1797128496-0114", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3189}
+{"ts": "2026-12-13T02:21:40.816116929Z", "svc": "imdtravel", "cid": "carga1797128496-0112", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.816895848Z", "svc": "imdtravel", "cid": "carga1797128496-0114", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.817775572Z", "svc": "imdtravel", "cid": "carga1797128496-0115", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 3130}
+{"ts": "2026-12-13T02:21:40.818216340Z", "svc": "imdtravel", "cid": "carga1797128496-0116", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.818216Z", "svc": "imdtravel", "cid": "carga1797128496-0117", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.818799120Z", "svc": "imdtravel", "cid": "carga1797128496-0115", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3192}
+{"ts": "2026-12-13T02:21:40.818859865Z", "svc": "imdtravel", "cid": "carga1797128496-0118", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.819583869Z", "svc": "imdtravel", "cid": "carga1797128496-0115", "event": "resposta.enviada", "ms": 5, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.821118868Z", "svc": "imdtravel", "cid": "carga1797128496-0119", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.822248669Z", "svc": "imdtravel", "cid": "carga1797128496-0116", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1447}
+{"ts": "2026-12-13T02:21:40.823268377Z", "svc": "imdtravel", "cid": "carga1797128496-0117", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1447}
+{"ts": "2026-12-13T02:21:40.823746437Z", "svc": "imdtravel", "cid": "carga1797128496-0118", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 23133}
+{"ts": "2026-12-13T02:21:40.824181292Z", "svc": "imdtravel", "cid": "carga1797128496-0116", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3198}
+{"ts": "2026-12-13T02:21:40.824655622Z", "svc": "imdtravel", "cid": "carga1797128496-0119", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 22230}
+{"ts": "2026-12-13T02:21:40.825089496Z", "svc": "imdtravel", "cid": "carga1797128496-0116", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.825119930Z", "svc": "imdtravel", "cid": "carga1797128496-0117", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3199}
+{"ts": "2026-12-13T02:21:40.826143938Z", "svc": "imdtravel", "cid": "carga1797128496-0117", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.826139627Z", "svc": "imdtravel", "cid": "carga1797128496-0118", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3200}
+{"ts": "2026-12-13T02:21:40.826750666Z", "svc": "imdtravel", "cid": "carga1797128496-0120", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.826957302Z", "svc": "imdtravel", "cid": "carga1797128496-0119", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3200}
+{"ts": "2026-12-13T02:21:40.827157008Z", "svc": "imdtravel", "cid": "carga1797128496-0118", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.827698579Z", "svc": "imdtravel", "cid": "carga1797128496-0119", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.828013009Z", "svc": "imdtravel", "cid": "carga1797128496-0121", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.829630229Z", "svc": "imdtravel", "cid": "carga1797128496-0122", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.829682581Z", "svc": "imdtravel", "cid": "carga1797128496-0123", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.829635692Z", "svc": "imdtravel", "cid": "carga1797128496-0120", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21525}
+{"ts": "2026-12-13T02:21:40.831118855Z", "svc": "imdtravel", "cid": "carga1797128496-0120", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3205}
+{"ts": "2026-12-13T02:21:40.831691329Z", "svc": "imdtravel", "cid": "carga1797128496-0121", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20864}
+{"ts": "2026-12-13T02:21:40.831926056Z", "svc": "imdtravel", "cid": "carga1797128496-0120", "event": "resposta.enviada", "ms": 5, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.833463419Z", "svc": "imdtravel", "cid": "carga1797128496-0124", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.833861519Z", "svc": "imdtravel", "cid": "carga1797128496-0121", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3207}
+{"ts": "2026-12-13T02:21:40.834490229Z", "svc": "imdtravel", "cid": "carga1797128496-0122", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 20093}
+{"ts": "2026-12-13T02:21:40.834619761Z", "svc": "imdtravel", "cid": "carga1797128496-0121", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.835095561Z", "svc": "imdtravel", "cid": "carga1797128496-0123", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19238}
+{"ts": "2026-12-13T02:21:40.836492326Z", "svc": "imdtravel", "cid": "carga1797128496-0125", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.836479957Z", "svc": "imdtravel", "cid": "carga1797128496-0122", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3210}
+{"ts": "2026-12-13T02:21:40.837248042Z", "svc": "imdtravel", "cid": "carga1797128496-0123", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3211}
+{"ts": "2026-12-13T02:21:40.837451982Z", "svc": "imdtravel", "cid": "carga1797128496-0122", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.838002336Z", "svc": "imdtravel", "cid": "carga1797128496-0123", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.838462188Z", "svc": "imdtravel", "cid": "carga1797128496-0124", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18818}
+{"ts": "2026-12-13T02:21:40.840059087Z", "svc": "imdtravel", "cid": "carga1797128496-0124", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3214}
+{"ts": "2026-12-13T02:21:40.840659363Z", "svc": "imdtravel", "cid": "carga1797128496-0125", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 18005}
+{"ts": "2026-12-13T02:21:40.840719319Z", "svc": "imdtravel", "cid": "carga1797128496-0126", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.840870777Z", "svc": "imdtravel", "cid": "carga1797128496-0124", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.840994915Z", "svc": "imdtravel", "cid": "carga1797128496-0127", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.841773788Z", "svc": "imdtravel", "cid": "carga1797128496-0125", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3215}
+{"ts": "2026-12-13T02:21:40.842641817Z", "svc": "imdtravel", "cid": "carga1797128496-0125", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.843019165Z", "svc": "imdtravel", "cid": "carga1797128496-0128", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.844721731Z", "svc": "imdtravel", "cid": "carga1797128496-0127", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 4036}
+{"ts": "2026-12-13T02:21:40.844750023Z", "svc": "imdtravel", "cid": "carga1797128496-0129", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.845252334Z", "svc": "imdtravel", "cid": "carga1797128496-0126", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 4038}
+{"ts": "2026-12-13T02:21:40.846252538Z", "svc": "imdtravel", "cid": "carga1797128496-0127", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3220}
+{"ts": "2026-12-13T02:21:40.846734917Z", "svc": "imdtravel", "cid": "carga1797128496-0126", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3220}
+{"ts": "2026-12-13T02:21:40.847182256Z", "svc": "imdtravel", "cid": "carga1797128496-0127", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.847259680Z", "svc": "imdtravel", "cid": "carga1797128496-0128", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 4039}
+{"ts": "2026-12-13T02:21:40.847392110Z", "svc": "imdtravel", "cid": "carga1797128496-0126", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.848777343Z", "svc": "imdtravel", "cid": "carga1797128496-0128", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3222}
+{"ts": "2026-12-13T02:21:40.849568364Z", "svc": "imdtravel", "cid": "carga1797128496-0130", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.849627644Z", "svc": "imdtravel", "cid": "carga1797128496-0129", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 4041}
+{"ts": "2026-12-13T02:21:40.849813449Z", "svc": "imdtravel", "cid": "carga1797128496-0131", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.849820736Z", "svc": "imdtravel", "cid": "carga1797128496-0128", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.850816322Z", "svc": "imdtravel", "cid": "carga1797128496-0129", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3224}
+{"ts": "2026-12-13T02:21:40.851800672Z", "svc": "imdtravel", "cid": "carga1797128496-0129", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.852009765Z", "svc": "imdtravel", "cid": "carga1797128496-0132", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.853442693Z", "svc": "imdtravel", "cid": "carga1797128496-0130", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 4046}
+{"ts": "2026-12-13T02:21:40.853533637Z", "svc": "imdtravel", "cid": "carga1797128496-0133", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.854057588Z", "svc": "imdtravel", "cid": "carga1797128496-0131", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 4046}
+{"ts": "2026-12-13T02:21:40.855009151Z", "svc": "imdtravel", "cid": "carga1797128496-0130", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3229}
+{"ts": "2026-12-13T02:21:40.855451101Z", "svc": "imdtravel", "cid": "carga1797128496-0131", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3229}
+{"ts": "2026-12-13T02:21:40.856196167Z", "svc": "imdtravel", "cid": "carga1797128496-0131", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.856393155Z", "svc": "imdtravel", "cid": "carga1797128496-0130", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.856682019Z", "svc": "imdtravel", "cid": "carga1797128496-0132", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 4049}
+{"ts": "2026-12-13T02:21:40.857469834Z", "svc": "imdtravel", "cid": "carga1797128496-0133", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 4050}
+{"ts": "2026-12-13T02:21:40.858123720Z", "svc": "imdtravel", "cid": "carga1797128496-0132", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3232}
+{"ts": "2026-12-13T02:21:40.858289732Z", "svc": "imdtravel", "cid": "carga1797128496-0134", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.858599891Z", "svc": "imdtravel", "cid": "carga1797128496-0135", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.859065860Z", "svc": "imdtravel", "cid": "carga1797128496-0132", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.859258572Z", "svc": "imdtravel", "cid": "carga1797128496-0133", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3233}
+{"ts": "2026-12-13T02:21:40.860278167Z", "svc": "imdtravel", "cid": "carga1797128496-0133", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.860883003Z", "svc": "imdtravel", "cid": "carga1797128496-0136", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.862052687Z", "svc": "imdtravel", "cid": "carga1797128496-0134", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3512}
+{"ts": "2026-12-13T02:21:40.862550898Z", "svc": "imdtravel", "cid": "carga1797128496-0137", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.863014083Z", "svc": "imdtravel", "cid": "carga1797128496-0135", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3216}
+{"ts": "2026-12-13T02:21:40.863973840Z", "svc": "imdtravel", "cid": "carga1797128496-0134", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3237}
+{"ts": "2026-12-13T02:21:40.864521220Z", "svc": "imdtravel", "cid": "carga1797128496-0135", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3238}
+{"ts": "2026-12-13T02:21:40.864833518Z", "svc": "imdtravel", "cid": "carga1797128496-0134", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.865274989Z", "svc": "imdtravel", "cid": "carga1797128496-0135", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.866085972Z", "svc": "imdtravel", "cid": "carga1797128496-0136", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 3179}
+{"ts": "2026-12-13T02:21:40.866771658Z", "svc": "imdtravel", "cid": "carga1797128496-0138", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.866910565Z", "svc": "imdtravel", "cid": "carga1797128496-0137", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1491}
+{"ts": "2026-12-13T02:21:40.866828522Z", "svc": "imdtravel", "cid": "carga1797128496-0139", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.867582269Z", "svc": "imdtravel", "cid": "carga1797128496-0136", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3241}
+{"ts": "2026-12-13T02:21:40.868210467Z", "svc": "imdtravel", "cid": "carga1797128496-0137", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3242}
+{"ts": "2026-12-13T02:21:40.868667029Z", "svc": "imdtravel", "cid": "carga1797128496-0136", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.869302269Z", "svc": "imdtravel", "cid": "carga1797128496-0137", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.871228291Z", "svc": "imdtravel", "cid": "carga1797128496-0138", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1495}
+{"ts": "2026-12-13T02:21:40.871349738Z", "svc": "imdtravel", "cid": "carga1797128496-0140", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.871354481Z", "svc": "imdtravel", "cid": "carga1797128496-0141", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.872080324Z", "svc": "imdtravel", "cid": "carga1797128496-0139", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 23182}
+{"ts": "2026-12-13T02:21:40.872944286Z", "svc": "imdtravel", "cid": "carga1797128496-0138", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3246}
+{"ts": "2026-12-13T02:21:40.873597270Z", "svc": "imdtravel", "cid": "carga1797128496-0139", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3247}
+{"ts": "2026-12-13T02:21:40.873942873Z", "svc": "imdtravel", "cid": "carga1797128496-0138", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.874537475Z", "svc": "imdtravel", "cid": "carga1797128496-0139", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.875879222Z", "svc": "imdtravel", "cid": "carga1797128496-0143", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.875879185Z", "svc": "imdtravel", "cid": "carga1797128496-0142", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.876233057Z", "svc": "imdtravel", "cid": "carga1797128496-0141", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21572}
+{"ts": "2026-12-13T02:21:40.877079650Z", "svc": "imdtravel", "cid": "carga1797128496-0140", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 22283}
+{"ts": "2026-12-13T02:21:40.877163641Z", "svc": "imdtravel", "cid": "carga1797128496-0018", "event": "chamada.falhou", "ms": 1000, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:40.877802665Z", "svc": "imdtravel", "cid": "carga1797128496-0141", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3251}
+{"ts": "2026-12-13T02:21:40.878618408Z", "svc": "imdtravel", "cid": "carga1797128496-0141", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.880121916Z", "svc": "imdtravel", "cid": "carga1797128496-0144", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.880348949Z", "svc": "imdtravel", "cid": "carga1797128496-0140", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3254}
+{"ts": "2026-12-13T02:21:40.880954434Z", "svc": "imdtravel", "cid": "carga1797128496-0018", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19283}
+{"ts": "2026-12-13T02:21:40.881136140Z", "svc": "imdtravel", "cid": "carga1797128496-0140", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.881855498Z", "svc": "imdtravel", "cid": "carga1797128496-0143", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 20140}
+{"ts": "2026-12-13T02:21:40.882444468Z", "svc": "imdtravel", "cid": "carga1797128496-0142", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20915}
+{"ts": "2026-12-13T02:21:40.882529Z", "svc": "imdtravel", "cid": "carga1797128496-0145", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.883369081Z", "svc": "imdtravel", "cid": "carga1797128496-0018", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3257}
+{"ts": "2026-12-13T02:21:40.883791147Z", "svc": "imdtravel", "cid": "carga1797128496-0143", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3257}
+{"ts": "2026-12-13T02:21:40.884283934Z", "svc": "imdtravel", "cid": "carga1797128496-0142", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3258}
+{"ts": "2026-12-13T02:21:40.884413448Z", "svc": "imdtravel", "cid": "carga1797128496-0018", "event": "resposta.enviada", "ms": 1013, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.884450786Z", "svc": "imdtravel", "cid": "carga1797128496-0143", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.885102734Z", "svc": "imdtravel", "cid": "carga1797128496-0142", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.885557924Z", "svc": "imdtravel", "cid": "carga1797128496-0144", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19288}
+{"ts": "2026-12-13T02:21:40.887135781Z", "svc": "imdtravel", "cid": "carga1797128496-0144", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3261}
+{"ts": "2026-12-13T02:21:40.887187625Z", "svc": "imdtravel", "cid": "carga1797128496-0146", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.887816407Z", "svc": "imdtravel", "cid": "carga1797128496-0145", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18867}
+{"ts": "2026-12-13T02:21:40.887942032Z", "svc": "imdtravel", "cid": "carga1797128496-0147", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.888014564Z", "svc": "imdtravel", "cid": "carga1797128496-0144", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.888771409Z", "svc": "imdtravel", "cid": "carga1797128496-0145", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3262}
+{"ts": "2026-12-13T02:21:40.889744771Z", "svc": "imdtravel", "cid": "carga1797128496-0145", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.889824685Z", "svc": "imdtravel", "cid": "carga1797128496-0149", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.891318624Z", "svc": "imdtravel", "cid": "carga1797128496-0146", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 18056}
+{"ts": "2026-12-13T02:21:40.891522755Z", "svc": "imdtravel", "cid": "carga1797128496-0150", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.891896723Z", "svc": "imdtravel", "cid": "carga1797128496-0147", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 4084}
+{"ts": "2026-12-13T02:21:40.892944675Z", "svc": "imdtravel", "cid": "carga1797128496-0146", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3266}
+{"ts": "2026-12-13T02:21:40.893516416Z", "svc": "imdtravel", "cid": "carga1797128496-0147", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3267}
+{"ts": "2026-12-13T02:21:40.893741243Z", "svc": "imdtravel", "cid": "carga1797128496-0146", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.894175704Z", "svc": "imdtravel", "cid": "carga1797128496-0147", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.894221780Z", "svc": "imdtravel", "cid": "carga1797128496-0149", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 4086}
+{"ts": "2026-12-13T02:21:40.894246908Z", "svc": "imdtravel", "cid": "carga1797128496-0148", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.895727336Z", "svc": "imdtravel", "cid": "carga1797128496-0151", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.895867241Z", "svc": "imdtravel", "cid": "carga1797128496-0149", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3269}
+{"ts": "2026-12-13T02:21:40.896032150Z", "svc": "imdtravel", "cid": "carga1797128496-0152", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.896738624Z", "svc": "imdtravel", "cid": "carga1797128496-0149", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.897269264Z", "svc": "imdtravel", "cid": "carga1797128496-0150", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 4089}
+{"ts": "2026-12-13T02:21:40.898482442Z", "svc": "imdtravel", "cid": "carga1797128496-0153", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.900500743Z", "svc": "imdtravel", "cid": "carga1797128496-0150", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3274}
+{"ts": "2026-12-13T02:21:40.901037140Z", "svc": "imdtravel", "cid": "carga1797128496-0148", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 4093}
+{"ts": "2026-12-13T02:21:40.901387997Z", "svc": "imdtravel", "cid": "carga1797128496-0150", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.902086035Z", "svc": "imdtravel", "cid": "carga1797128496-0151", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 4095}
+{"ts": "2026-12-13T02:21:40.903259790Z", "svc": "imdtravel", "cid": "carga1797128496-0154", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.904101890Z", "svc": "imdtravel", "cid": "carga1797128496-0152", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 4096}
+{"ts": "2026-12-13T02:21:40.904880824Z", "svc": "imdtravel", "cid": "carga1797128496-0148", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3278}
+{"ts": "2026-12-13T02:21:40.905734323Z", "svc": "imdtravel", "cid": "carga1797128496-0148", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.905836081Z", "svc": "imdtravel", "cid": "carga1797128496-0151", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3279}
+{"ts": "2026-12-13T02:21:40.906768089Z", "svc": "imdtravel", "cid": "carga1797128496-0151", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.906948754Z", "svc": "imdtravel", "cid": "carga1797128496-0153", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 4099}
+{"ts": "2026-12-13T02:21:40.907834208Z", "svc": "imdtravel", "cid": "carga1797128496-0155", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.908917440Z", "svc": "imdtravel", "cid": "carga1797128496-0152", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3282}
+{"ts": "2026-12-13T02:21:40.909079636Z", "svc": "imdtravel", "cid": "carga1797128496-0156", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.909695246Z", "svc": "imdtravel", "cid": "carga1797128496-0153", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3283}
+{"ts": "2026-12-13T02:21:40.909834401Z", "svc": "imdtravel", "cid": "carga1797128496-0152", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.910403129Z", "svc": "imdtravel", "cid": "carga1797128496-0153", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.910930971Z", "svc": "imdtravel", "cid": "carga1797128496-0154", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 4103}
+{"ts": "2026-12-13T02:21:40.911602713Z", "svc": "imdtravel", "cid": "carga1797128496-0157", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.912395661Z", "svc": "imdtravel", "cid": "carga1797128496-0158", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.913291441Z", "svc": "imdtravel", "cid": "carga1797128496-0154", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3287}
+{"ts": "2026-12-13T02:21:40.914083781Z", "svc": "imdtravel", "cid": "carga1797128496-0154", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.914938204Z", "svc": "imdtravel", "cid": "carga1797128496-0156", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3267}
+{"ts": "2026-12-13T02:21:40.915426063Z", "svc": "imdtravel", "cid": "carga1797128496-0159", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.915929529Z", "svc": "imdtravel", "cid": "carga1797128496-0155", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3565}
+{"ts": "2026-12-13T02:21:40.917150369Z", "svc": "imdtravel", "cid": "carga1797128496-0158", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1542}
+{"ts": "2026-12-13T02:21:40.917983117Z", "svc": "imdtravel", "cid": "carga1797128496-0157", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 3230}
+{"ts": "2026-12-13T02:21:40.918612287Z", "svc": "imdtravel", "cid": "carga1797128496-0156", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3292}
+{"ts": "2026-12-13T02:21:40.919425385Z", "svc": "imdtravel", "cid": "carga1797128496-0156", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.919526152Z", "svc": "imdtravel", "cid": "carga1797128496-0155", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3293}
+{"ts": "2026-12-13T02:21:40.920328249Z", "svc": "imdtravel", "cid": "carga1797128496-0155", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.921233404Z", "svc": "imdtravel", "cid": "carga1797128496-0160", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.921817046Z", "svc": "imdtravel", "cid": "carga1797128496-0158", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3295}
+{"ts": "2026-12-13T02:21:40.921963563Z", "svc": "imdtravel", "cid": "carga1797128496-0161", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.922581670Z", "svc": "imdtravel", "cid": "carga1797128496-0158", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.922968091Z", "svc": "imdtravel", "cid": "carga1797128496-0157", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3296}
+{"ts": "2026-12-13T02:21:40.923881797Z", "svc": "imdtravel", "cid": "carga1797128496-0157", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.924084925Z", "svc": "imdtravel", "cid": "carga1797128496-0159", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1548}
+{"ts": "2026-12-13T02:21:40.924146970Z", "svc": "imdtravel", "cid": "carga1797128496-0162", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.925825974Z", "svc": "imdtravel", "cid": "carga1797128496-0163", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.926511070Z", "svc": "imdtravel", "cid": "carga1797128496-0159", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3300}
+{"ts": "2026-12-13T02:21:40.927268879Z", "svc": "imdtravel", "cid": "carga1797128496-0159", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.927293260Z", "svc": "imdtravel", "cid": "carga1797128496-0160", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 23237}
+{"ts": "2026-12-13T02:21:40.929019752Z", "svc": "imdtravel", "cid": "carga1797128496-0164", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.929390479Z", "svc": "imdtravel", "cid": "carga1797128496-0161", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 22335}
+{"ts": "2026-12-13T02:21:40.930863450Z", "svc": "imdtravel", "cid": "carga1797128496-0162", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21626}
+{"ts": "2026-12-13T02:21:40.931429855Z", "svc": "imdtravel", "cid": "carga1797128496-0161", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3305}
+{"ts": "2026-12-13T02:21:40.931981307Z", "svc": "imdtravel", "cid": "carga1797128496-0160", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3305}
+{"ts": "2026-12-13T02:21:40.932431454Z", "svc": "imdtravel", "cid": "carga1797128496-0161", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.932644612Z", "svc": "imdtravel", "cid": "carga1797128496-0160", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.932720896Z", "svc": "imdtravel", "cid": "carga1797128496-0163", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 20965}
+{"ts": "2026-12-13T02:21:40.933642132Z", "svc": "imdtravel", "cid": "carga1797128496-0164", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 20192}
+{"ts": "2026-12-13T02:21:40.934724933Z", "svc": "imdtravel", "cid": "carga1797128496-0162", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3308}
+{"ts": "2026-12-13T02:21:40.934909406Z", "svc": "imdtravel", "cid": "carga1797128496-0166", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.934915158Z", "svc": "imdtravel", "cid": "carga1797128496-0165", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.935583302Z", "svc": "imdtravel", "cid": "carga1797128496-0162", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.936498924Z", "svc": "imdtravel", "cid": "carga1797128496-0163", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3310}
+{"ts": "2026-12-13T02:21:40.937377162Z", "svc": "imdtravel", "cid": "carga1797128496-0163", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.937490298Z", "svc": "imdtravel", "cid": "carga1797128496-0164", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3311}
+{"ts": "2026-12-13T02:21:40.937667454Z", "svc": "imdtravel", "cid": "carga1797128496-0167", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.938354246Z", "svc": "imdtravel", "cid": "carga1797128496-0164", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.939237296Z", "svc": "imdtravel", "cid": "carga1797128496-0168", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.940314020Z", "svc": "imdtravel", "cid": "carga1797128496-0169", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.941321626Z", "svc": "imdtravel", "cid": "carga1797128496-0165", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19344}
+{"ts": "2026-12-13T02:21:40.942615674Z", "svc": "imdtravel", "cid": "carga1797128496-0166", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18922}
+{"ts": "2026-12-13T02:21:40.944446551Z", "svc": "imdtravel", "cid": "carga1797128496-0165", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3318}
+{"ts": "2026-12-13T02:21:40.944967081Z", "svc": "imdtravel", "cid": "carga1797128496-0169", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 4136}
+{"ts": "2026-12-13T02:21:40.945326893Z", "svc": "imdtravel", "cid": "carga1797128496-0165", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.945867394Z", "svc": "imdtravel", "cid": "carga1797128496-0166", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3319}
+{"ts": "2026-12-13T02:21:40.946693446Z", "svc": "imdtravel", "cid": "carga1797128496-0166", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.947151331Z", "svc": "imdtravel", "cid": "carga1797128496-0168", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 4140}
+{"ts": "2026-12-13T02:21:40.947348362Z", "svc": "imdtravel", "cid": "carga1797128496-0170", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.948276682Z", "svc": "imdtravel", "cid": "carga1797128496-0167", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 18113}
+{"ts": "2026-12-13T02:21:40.948823355Z", "svc": "imdtravel", "cid": "carga1797128496-0171", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.949624088Z", "svc": "imdtravel", "cid": "carga1797128496-0169", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3323}
+{"ts": "2026-12-13T02:21:40.950497215Z", "svc": "imdtravel", "cid": "carga1797128496-0169", "event": "resposta.enviada", "ms": 10, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.951039772Z", "svc": "imdtravel", "cid": "carga1797128496-0168", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3325}
+{"ts": "2026-12-13T02:21:40.952273553Z", "svc": "imdtravel", "cid": "carga1797128496-0168", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.952409456Z", "svc": "imdtravel", "cid": "carga1797128496-0167", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3326}
+{"ts": "2026-12-13T02:21:40.952853610Z", "svc": "imdtravel", "cid": "carga1797128496-0172", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.953832883Z", "svc": "imdtravel", "cid": "carga1797128496-0167", "event": "resposta.enviada", "ms": 16, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.954557115Z", "svc": "imdtravel", "cid": "carga1797128496-0173", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.955902692Z", "svc": "imdtravel", "cid": "carga1797128496-0174", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.956292356Z", "svc": "imdtravel", "cid": "carga1797128496-0170", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 4148}
+{"ts": "2026-12-13T02:21:40.958713794Z", "svc": "imdtravel", "cid": "carga1797128496-0171", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 4150}
+{"ts": "2026-12-13T02:21:40.959761981Z", "svc": "imdtravel", "cid": "carga1797128496-0170", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3333}
+{"ts": "2026-12-13T02:21:40.960633281Z", "svc": "imdtravel", "cid": "carga1797128496-0170", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.961088282Z", "svc": "imdtravel", "cid": "carga1797128496-0172", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 4154}
+{"ts": "2026-12-13T02:21:40.961974790Z", "svc": "imdtravel", "cid": "carga1797128496-0171", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3335}
+{"ts": "2026-12-13T02:21:40.962464448Z", "svc": "imdtravel", "cid": "carga1797128496-0175", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.963004565Z", "svc": "imdtravel", "cid": "carga1797128496-0173", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 4154}
+{"ts": "2026-12-13T02:21:40.963100099Z", "svc": "imdtravel", "cid": "carga1797128496-0171", "event": "resposta.enviada", "ms": 14, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.963941717Z", "svc": "imdtravel", "cid": "carga1797128496-0174", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 4156}
+{"ts": "2026-12-13T02:21:40.964854316Z", "svc": "imdtravel", "cid": "carga1797128496-0172", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3338}
+{"ts": "2026-12-13T02:21:40.965036823Z", "svc": "imdtravel", "cid": "carga1797128496-0176", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.965470190Z", "svc": "imdtravel", "cid": "carga1797128496-0173", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3339}
+{"ts": "2026-12-13T02:21:40.965797863Z", "svc": "imdtravel", "cid": "carga1797128496-0172", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.966248521Z", "svc": "imdtravel", "cid": "carga1797128496-0173", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.967856292Z", "svc": "imdtravel", "cid": "carga1797128496-0174", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3341}
+{"ts": "2026-12-13T02:21:40.967994352Z", "svc": "imdtravel", "cid": "carga1797128496-0177", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.967994232Z", "svc": "imdtravel", "cid": "carga1797128496-0178", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.968415755Z", "svc": "imdtravel", "cid": "carga1797128496-0175", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 4161}
+{"ts": "2026-12-13T02:21:40.969283529Z", "svc": "imdtravel", "cid": "carga1797128496-0174", "event": "resposta.enviada", "ms": 13, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.969786147Z", "svc": "imdtravel", "cid": "carga1797128496-0176", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3619}
+{"ts": "2026-12-13T02:21:40.970999527Z", "svc": "imdtravel", "cid": "carga1797128496-0179", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.971027258Z", "svc": "imdtravel", "cid": "carga1797128496-0175", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3345}
+{"ts": "2026-12-13T02:21:40.972101346Z", "svc": "imdtravel", "cid": "carga1797128496-0175", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.973885149Z", "svc": "imdtravel", "cid": "carga1797128496-0180", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.973948559Z", "svc": "imdtravel", "cid": "carga1797128496-0176", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3347}
+{"ts": "2026-12-13T02:21:40.975019180Z", "svc": "imdtravel", "cid": "carga1797128496-0176", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.976313283Z", "svc": "imdtravel", "cid": "carga1797128496-0178", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 3289}
+{"ts": "2026-12-13T02:21:40.976835063Z", "svc": "imdtravel", "cid": "carga1797128496-0181", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.977014762Z", "svc": "imdtravel", "cid": "carga1797128496-0177", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3330}
+{"ts": "2026-12-13T02:21:40.978875560Z", "svc": "imdtravel", "cid": "carga1797128496-0178", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3352}
+{"ts": "2026-12-13T02:21:40.979479592Z", "svc": "imdtravel", "cid": "carga1797128496-0177", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3353}
+{"ts": "2026-12-13T02:21:40.979853671Z", "svc": "imdtravel", "cid": "carga1797128496-0178", "event": "resposta.enviada", "ms": 11, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.980133412Z", "svc": "imdtravel", "cid": "carga1797128496-0179", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-05", "idadeMs": 1605}
+{"ts": "2026-12-13T02:21:40.980271138Z", "svc": "imdtravel", "cid": "carga1797128496-0177", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.980916127Z", "svc": "imdtravel", "cid": "carga1797128496-0180", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-06", "idadeMs": 1604}
+{"ts": "2026-12-13T02:21:40.981579692Z", "svc": "imdtravel", "cid": "carga1797128496-0181", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-07", "idadeMs": 23291}
+{"ts": "2026-12-13T02:21:40.982034233Z", "svc": "imdtravel", "cid": "carga1797128496-0182", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.982202447Z", "svc": "imdtravel", "cid": "carga1797128496-0183", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.982271421Z", "svc": "imdtravel", "cid": "carga1797128496-0179", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3356}
+{"ts": "2026-12-13T02:21:40.982876705Z", "svc": "imdtravel", "cid": "carga1797128496-0180", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3356}
+{"ts": "2026-12-13T02:21:40.983086753Z", "svc": "imdtravel", "cid": "carga1797128496-0179", "event": "resposta.enviada", "ms": 12, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.983567761Z", "svc": "imdtravel", "cid": "carga1797128496-0180", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.983709881Z", "svc": "imdtravel", "cid": "carga1797128496-0181", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3357}
+{"ts": "2026-12-13T02:21:40.984420784Z", "svc": "imdtravel", "cid": "carga1797128496-0181", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.985086977Z", "svc": "imdtravel", "cid": "carga1797128496-0184", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.985880591Z", "svc": "imdtravel", "cid": "carga1797128496-0182", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-01", "idadeMs": 22391}
+{"ts": "2026-12-13T02:21:40.986388926Z", "svc": "imdtravel", "cid": "carga1797128496-0186", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.986453931Z", "svc": "imdtravel", "cid": "carga1797128496-0183", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-02", "idadeMs": 21682}
+{"ts": "2026-12-13T02:21:40.987399553Z", "svc": "imdtravel", "cid": "carga1797128496-0183", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3361}
+{"ts": "2026-12-13T02:21:40.987841435Z", "svc": "imdtravel", "cid": "carga1797128496-0184", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-03", "idadeMs": 21020}
+{"ts": "2026-12-13T02:21:40.988155743Z", "svc": "imdtravel", "cid": "carga1797128496-0183", "event": "resposta.enviada", "ms": 5, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.988458749Z", "svc": "imdtravel", "cid": "carga1797128496-0182", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3362}
+{"ts": "2026-12-13T02:21:40.989585068Z", "svc": "imdtravel", "cid": "carga1797128496-0182", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.990280045Z", "svc": "imdtravel", "cid": "carga1797128496-0187", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.990549055Z", "svc": "imdtravel", "cid": "carga1797128496-0184", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3364}
+{"ts": "2026-12-13T02:21:40.991313317Z", "svc": "imdtravel", "cid": "carga1797128496-0184", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.991661429Z", "svc": "imdtravel", "cid": "carga1797128496-0188", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.991854441Z", "svc": "imdtravel", "cid": "carga1797128496-0186", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-05", "idadeMs": 19394}
+{"ts": "2026-12-13T02:21:40.993555677Z", "svc": "imdtravel", "cid": "carga1797128496-0189", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.994128097Z", "svc": "imdtravel", "cid": "carga1797128496-0186", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3368}
+{"ts": "2026-12-13T02:21:40.994559810Z", "svc": "imdtravel", "cid": "carga1797128496-0187", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 18974}
+{"ts": "2026-12-13T02:21:40.994841668Z", "svc": "imdtravel", "cid": "carga1797128496-0186", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.995007647Z", "svc": "imdtravel", "cid": "carga1797128496-0188", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 18160}
+{"ts": "2026-12-13T02:21:40.996149372Z", "svc": "imdtravel", "cid": "carga1797128496-0187", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3370}
+{"ts": "2026-12-13T02:21:40.996198833Z", "svc": "imdtravel", "cid": "carga1797128496-0190", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.996740942Z", "svc": "imdtravel", "cid": "carga1797128496-0188", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3370}
+{"ts": "2026-12-13T02:21:40.997338950Z", "svc": "imdtravel", "cid": "carga1797128496-0187", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.997346300Z", "svc": "imdtravel", "cid": "carga1797128496-0188", "event": "resposta.enviada", "ms": 5, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:40.997795986Z", "svc": "imdtravel", "cid": "carga1797128496-0189", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 4190}
+{"ts": "2026-12-13T02:21:40.999027379Z", "svc": "imdtravel", "cid": "carga1797128496-0189", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3373}
+{"ts": "2026-12-13T02:21:40.999505645Z", "svc": "imdtravel", "cid": "carga1797128496-0191", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:40.999608060Z", "svc": "imdtravel", "cid": "carga1797128496-0190", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-02", "idadeMs": 4191}
+{"ts": "2026-12-13T02:21:40.999942683Z", "svc": "imdtravel", "cid": "carga1797128496-0189", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.000345744Z", "svc": "imdtravel", "cid": "carga1797128496-0190", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3374}
+{"ts": "2026-12-13T02:21:41.001262054Z", "svc": "imdtravel", "cid": "carga1797128496-0190", "event": "resposta.enviada", "ms": 5, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.001576516Z", "svc": "imdtravel", "cid": "carga1797128496-0191", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-03", "idadeMs": 4193}
+{"ts": "2026-12-13T02:21:41.002528435Z", "svc": "imdtravel", "cid": "carga1797128496-0191", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3376}
+{"ts": "2026-12-13T02:21:41.002596562Z", "svc": "imdtravel", "cid": "carga1797128496-0185", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.003180771Z", "svc": "imdtravel", "cid": "carga1797128496-0192", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.003396472Z", "svc": "imdtravel", "cid": "carga1797128496-0191", "event": "resposta.enviada", "ms": 3, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.003460752Z", "svc": "imdtravel", "cid": "carga1797128496-0193", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.003917553Z", "svc": "imdtravel", "cid": "carga1797128496-0194", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.005446207Z", "svc": "imdtravel", "cid": "carga1797128496-0195", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.006872774Z", "svc": "imdtravel", "cid": "carga1797128496-0185", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-04", "idadeMs": 20265}
+{"ts": "2026-12-13T02:21:41.007766101Z", "svc": "imdtravel", "cid": "carga1797128496-0193", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-05", "idadeMs": 4200}
+{"ts": "2026-12-13T02:21:41.008682103Z", "svc": "imdtravel", "cid": "carga1797128496-0192", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-04", "idadeMs": 4200}
+{"ts": "2026-12-13T02:21:41.009043167Z", "svc": "imdtravel", "cid": "carga1797128496-0185", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3383}
+{"ts": "2026-12-13T02:21:41.009399587Z", "svc": "imdtravel", "cid": "carga1797128496-0194", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-06", "idadeMs": 4201}
+{"ts": "2026-12-13T02:21:41.009874352Z", "svc": "imdtravel", "cid": "carga1797128496-0193", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3383}
+{"ts": "2026-12-13T02:21:41.010018896Z", "svc": "imdtravel", "cid": "carga1797128496-0185", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.010530396Z", "svc": "imdtravel", "cid": "carga1797128496-0195", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-07", "idadeMs": 4203}
+{"ts": "2026-12-13T02:21:41.010744104Z", "svc": "imdtravel", "cid": "carga1797128496-0193", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.011248501Z", "svc": "imdtravel", "cid": "carga1797128496-0192", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3385}
+{"ts": "2026-12-13T02:21:41.011819695Z", "svc": "imdtravel", "cid": "carga1797128496-0196", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.011925223Z", "svc": "imdtravel", "cid": "carga1797128496-0194", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3385}
+{"ts": "2026-12-13T02:21:41.012171969Z", "svc": "imdtravel", "cid": "carga1797128496-0197", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.012253823Z", "svc": "imdtravel", "cid": "carga1797128496-0192", "event": "resposta.enviada", "ms": 9, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.012586161Z", "svc": "imdtravel", "cid": "carga1797128496-0194", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.012920759Z", "svc": "imdtravel", "cid": "carga1797128496-0195", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3386}
+{"ts": "2026-12-13T02:21:41.013870484Z", "svc": "imdtravel", "cid": "carga1797128496-0195", "event": "resposta.enviada", "ms": 8, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.014631888Z", "svc": "imdtravel", "cid": "carga1797128496-0198", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.015060227Z", "svc": "imdtravel", "cid": "carga1797128496-0199", "event": "requisicao.recebida", "ms": 0, "method": "POST", "path": "/buyTicket"}
+{"ts": "2026-12-13T02:21:41.015700341Z", "svc": "imdtravel", "cid": "carga1797128496-0196", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-01", "idadeMs": 4208}
+{"ts": "2026-12-13T02:21:41.016404431Z", "svc": "imdtravel", "cid": "carga1797128496-0197", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-02", "idadeMs": 3666}
+{"ts": "2026-12-13T02:21:41.017778614Z", "svc": "imdtravel", "cid": "carga1797128496-0196", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3391}
+{"ts": "2026-12-13T02:21:41.018241513Z", "svc": "imdtravel", "cid": "carga1797128496-0197", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3392}
+{"ts": "2026-12-13T02:21:41.018631125Z", "svc": "imdtravel", "cid": "carga1797128496-0196", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.018837258Z", "svc": "imdtravel", "cid": "carga1797128496-0197", "event": "resposta.enviada", "ms": 6, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.019216860Z", "svc": "imdtravel", "cid": "carga1797128496-0198", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-03", "idadeMs": 3372}
+{"ts": "2026-12-13T02:21:41.020135757Z", "svc": "imdtravel", "cid": "carga1797128496-0199", "event": "cache.usado", "ms": 0, "dado": "preco|IMD200|2026-12-04", "idadeMs": 3333}
+{"ts": "2026-12-13T02:21:41.020943649Z", "svc": "imdtravel", "cid": "carga1797128496-0198", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3394}
+{"ts": "2026-12-13T02:21:41.021574957Z", "svc": "imdtravel", "cid": "carga1797128496-0199", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3395}
+{"ts": "2026-12-13T02:21:41.022051897Z", "svc": "imdtravel", "cid": "carga1797128496-0198", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.022305221Z", "svc": "imdtravel", "cid": "carga1797128496-0199", "event": "resposta.enviada", "ms": 7, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.188089429Z", "svc": "imdtravel", "cid": "carga1797128496-0019", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:41.189767238Z", "svc": "imdtravel", "cid": "carga1797128496-0019", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-06", "idadeMs": 19169}
+{"ts": "2026-12-13T02:21:41.191201596Z", "svc": "imdtravel", "cid": "carga1797128496-0019", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3565}
+{"ts": "2026-12-13T02:21:41.193259246Z", "svc": "imdtravel", "cid": "carga1797128496-0019", "event": "resposta.enviada", "ms": 1010, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.205338153Z", "svc": "imdtravel", "cid": "carga1797128496-0020", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:41.206809367Z", "svc": "imdtravel", "cid": "carga1797128496-0020", "event": "cache.usado", "ms": 0, "dado": "preco|IMD300|2026-12-07", "idadeMs": 18371}
+{"ts": "2026-12-13T02:21:41.207962646Z", "svc": "imdtravel", "cid": "carga1797128496-0020", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3581}
+{"ts": "2026-12-13T02:21:41.208842709Z", "svc": "imdtravel", "cid": "carga1797128496-0020", "event": "resposta.enviada", "ms": 1007, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:41.397638750Z", "svc": "imdtravel", "cid": "carga1797128496-0021", "event": "chamada.falhou", "ms": 1001, "dest": "airlineshub", "method": "GET", "path": "/flight", "erro": "java.net.http.HttpTimeoutException: Request cancelled"}
+{"ts": "2026-12-13T02:21:41.399233001Z", "svc": "imdtravel", "cid": "carga1797128496-0021", "event": "cache.usado", "ms": 0, "dado": "preco|IMD100|2026-12-01", "idadeMs": 4592}
+{"ts": "2026-12-13T02:21:41.400205491Z", "svc": "imdtravel", "cid": "carga1797128496-0021", "event": "cache.usado", "ms": 0, "dado": "taxa", "idadeMs": 3774}
+{"ts": "2026-12-13T02:21:41.400938356Z", "svc": "imdtravel", "cid": "carga1797128496-0021", "event": "resposta.enviada", "ms": 1011, "method": "POST", "path": "/buyTicket", "status": 503}
+{"ts": "2026-12-13T02:21:45.558771538Z", "svc": "imdtravel", "cid": null, "event": "cache.renovacao.falhou", "ms": 0, "erro": "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker 'convert' is OPEN and does not permit further calls"}
+{"ts": "2026-12-13T02:21:50.753269530Z", "svc": "imdtravel", "cid": "6eafd3c7-8f39-477a-a6b0-cd2ebbc1d047", "event": "requisicao.recebida", "ms": 0, "method": "GET", "path": "/sales"}
+{"ts": "2026-12-13T02:21:50.764099058Z", "svc": "imdtravel", "cid": "6eafd3c7-8f39-477a-a6b0-cd2ebbc1d047", "event": "resposta.enviada", "ms": 10, "method": "GET", "path": "/sales", "status": 200}
+{"ts": "2026-12-13T02:21:55.560070109Z", "svc": "imdtravel", "cid": null, "event": "circuito.mudou", "ms": 0, "nome": "convert", "para": "HALF_OPEN", "de": "OPEN"}
+{"ts": "2026-12-13T02:21:55.564106556Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 3, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:22:05.576887507Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 8, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:22:15.586826697Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 6, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}
+{"ts": "2026-12-13T02:22:15.588971799Z", "svc": "imdtravel", "cid": null, "event": "circuito.mudou", "ms": 0, "nome": "convert", "para": "CLOSED", "de": "HALF_OPEN"}
+{"ts": "2026-12-13T02:22:25.598528690Z", "svc": "imdtravel", "cid": null, "event": "chamada.concluida", "ms": 5, "dest": "exchange", "method": "GET", "path": "/convert", "status": 200}

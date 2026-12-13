@@ -1,0 +1,9 @@
+{
+ "exec": "carga1797128636",
+ "base": "http://localhost:8080",
+ "compras": 200,
+ "concorrencia": 8,
+ "usuarios": 20,
+ "timeout_cliente_s": 60,
+ "duracao_s": 149.1
+}

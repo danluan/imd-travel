@@ -1,0 +1,212 @@
+[
+ {
+  "flight": "IMD100",
+  "day": "2026-12-01",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-01",
+   "priceUSD": 350.5,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD100",
+  "day": "2026-12-02",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-02",
+   "priceUSD": 362.75,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD100",
+  "day": "2026-12-03",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-03",
+   "priceUSD": 375.0,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD100",
+  "day": "2026-12-04",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-04",
+   "priceUSD": 387.25,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD100",
+  "day": "2026-12-05",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-05",
+   "priceUSD": 399.5,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD100",
+  "day": "2026-12-06",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-06",
+   "priceUSD": 411.75,
+   "seatsAvailable": 10
+  }
+ },
+ {
+  "flight": "IMD100",
+  "day": "2026-12-07",
+  "leitura": {
+   "flight": "IMD100",
+   "day": "2026-12-07",
+   "priceUSD": 424.0,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-01",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-01",
+   "priceUSD": 420.5,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-02",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-02",
+   "priceUSD": 432.75,
+   "seatsAvailable": 8
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-03",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-03",
+   "priceUSD": 445.0,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-04",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-04",
+   "priceUSD": 457.25,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-05",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-05",
+   "priceUSD": 469.5,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-06",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-06",
+   "priceUSD": 481.75,
+   "seatsAvailable": 10
+  }
+ },
+ {
+  "flight": "IMD200",
+  "day": "2026-12-07",
+  "leitura": {
+   "flight": "IMD200",
+   "day": "2026-12-07",
+   "priceUSD": 494.0,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-01",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-01",
+   "priceUSD": 510.5,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-02",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-02",
+   "priceUSD": 522.75,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-03",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-03",
+   "priceUSD": 535.0,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-04",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-04",
+   "priceUSD": 547.25,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-05",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-05",
+   "priceUSD": 559.5,
+   "seatsAvailable": 9
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-06",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-06",
+   "priceUSD": 571.75,
+   "seatsAvailable": 10
+  }
+ },
+ {
+  "flight": "IMD300",
+  "day": "2026-12-07",
+  "leitura": {
+   "flight": "IMD300",
+   "day": "2026-12-07",
+   "priceUSD": 584.0,
+   "seatsAvailable": 9
+  }
+ }
+]

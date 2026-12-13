@@ -1,0 +1,41 @@
+== Carga: 240 compras, ritmo de 4/s
+   20/240 compras respondidas (5 s)
+   40/240 compras respondidas (11 s)
+   60/240 compras respondidas (20 s)
+   80/240 compras respondidas (20 s)
+   100/240 compras respondidas (28 s)
+   120/240 compras respondidas (30 s)
+   140/240 compras respondidas (35 s)
+   160/240 compras respondidas (44 s)
+   180/240 compras respondidas (48 s)
+   200/240 compras respondidas (51 s)
+   220/240 compras respondidas (55 s)
+   240/240 compras respondidas (61 s)
+== Coleta (as falhas continuam ligadas; leituras com tentativas)
+   estoque lido
+   /sales lido
+   bônus: 108 creditados de 171 devidos após 122 s (limite de espera atingido)
+   logs salvos
+Execução carga1797191304: 240 compras, ritmo fixo de 4.0/s, 61.0 s no total
+
+Compras tentadas ................................ 240
+Concluídas (201) ................................ 108
+Respondidas com 200 (venda incerta) ............. 0
+Respostas por código ............................ 108 × 201, 132 × 500
+Compras degradadas (declararam degradação) ...... 0  
+Tempo de resposta (ms): médio / p95 / máximo .... 1707 / 5702 / 6859
+Máximo de compras simultâneas ................... 26
+Compras que passaram do prazo de 5 s ............ 19  (inclui 0 sem resposta)
+Respostas ao cliente com valor inválido ......... 7
+Vendas em /sales ................................ 108 (108 confirmadas, 0 incertas)
+Vendas com valor inválido em /sales ............. 7
+Assentos consumidos (AirlinesHub) ............... 235  (estoque lido em 21 de 21 pares)
+Assentos consumidos sem venda registrada ........ 127
+Bônus devidos × creditados (vendas) ............. 171 × 108
+Bônus devidos × creditados (pontos) ............. 78534 × 49019
+Bônus creditados mais de uma vez ................ 0
+Espera pelos créditos ........................... 122 s (limite atingido)
+
+Falhas que de fato atingiram as compras: {'airlineshub tempo disparada': 2, 'airlineshub tempo aplicada': 49, 'airlineshub omissao disparada': 4, 'airlineshub omissao aplicada': 64, 'exchange resposta disparada': 30, 'exchange resposta aplicada': 30, 'fidelity crash disparada': 3, 'fidelity crash aplicada': 4}
+Mudanças de circuito: nenhuma
+

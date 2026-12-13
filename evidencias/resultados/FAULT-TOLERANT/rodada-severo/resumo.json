@@ -1,0 +1,62 @@
+{
+ "execucao": {
+  "exec": "carga1797128496",
+  "base": "http://localhost:8080",
+  "compras": 200,
+  "concorrencia": 8,
+  "usuarios": 20,
+  "timeout_cliente_s": 60,
+  "duracao_s": 4.8
+ },
+ "compras_tentadas": 200,
+ "por_codigo": {
+  "200": 8,
+  "201": 3,
+  "503": 189
+ },
+ "concluidas_201": 3,
+ "respondidas_200": 8,
+ "degradadas": 8,
+ "degradacoes": {
+  "SALE_UNCERTAIN": 8
+ },
+ "tempo_ms": {
+  "medio": 179,
+  "p95": 1032,
+  "max": 2739,
+  "sem_resposta": 0
+ },
+ "passaram_do_prazo": 0,
+ "respostas_com_valor_invalido": 0,
+ "vendas": {
+  "registradas": 11,
+  "confirmadas": 3,
+  "incertas": 8
+ },
+ "vendas_com_valor_invalido": 0,
+ "estoque_lido": "21 de 21 pares",
+ "assentos_consumidos": 11,
+ "assentos_sem_venda_registrada": 0,
+ "bonus": {
+  "vendas_confirmadas": 3,
+  "pontos_devidos": 1148,
+  "vendas_creditadas": 3,
+  "pontos_creditados": 1148,
+  "creditos_repetidos": 0,
+  "espera_s": 4,
+  "esgotou_a_espera": false
+ },
+ "falhas_nos_servicos": {
+  "airlineshub  disparada": 2,
+  "airlineshub  aplicada": 17,
+  "exchange  disparada": 16,
+  "exchange  aplicada": 16
+ },
+ "mudancas_de_circuito": {
+  "sell → OPEN": 1,
+  "flight → OPEN": 1,
+  "convert → OPEN": 1,
+  "convert → HALF_OPEN": 1,
+  "convert → CLOSED": 1
+ }
+}

@@ -1,0 +1,16 @@
+== Carga: 240 compras, ritmo de 4/s
+   20/240 compras respondidas (11 s)
+   40/240 compras respondidas (14 s)
+   60/240 compras respondidas (15 s)
+   80/240 compras respondidas (23 s)
+   100/240 compras respondidas (30 s)
+   120/240 compras respondidas (30 s)
+   140/240 compras respondidas (35 s)
+   160/240 compras respondidas (40 s)
+   180/240 compras respondidas (45 s)
+   200/240 compras respondidas (54 s)
+   220/240 compras respondidas (61 s)
+   240/240 compras respondidas (61 s)
+== Coleta (as falhas continuam ligadas; leituras com tentativas)
+   estoque lido
+   /sales lido

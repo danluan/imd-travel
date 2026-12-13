@@ -1,0 +1,75 @@
+{
+ "execucao": {
+  "exec": "carga1797191541",
+  "base": "http://localhost:8080",
+  "compras": 240,
+  "concorrencia": 100,
+  "ritmo_por_s": 4.0,
+  "usuarios": 20,
+  "timeout_cliente_s": 60,
+  "duracao_s": 60.4
+ },
+ "compras_tentadas": 240,
+ "por_codigo": {
+  "200": 30,
+  "201": 129,
+  "503": 81
+ },
+ "concluidas_201": 129,
+ "respondidas_200": 30,
+ "degradadas": 136,
+ "degradacoes": {
+  "RATE_CACHED": 12,
+  "BONUS_PENDING": 71,
+  "FLIGHT_CACHED": 91,
+  "SALE_UNCERTAIN": 30
+ },
+ "tempo_ms": {
+  "medio": 700,
+  "p95": 2513,
+  "max": 3514,
+  "sem_resposta": 0
+ },
+ "simultaneas_max": 11,
+ "passaram_do_prazo": 0,
+ "respostas_com_valor_invalido": 0,
+ "vendas": {
+  "registradas": 159,
+  "confirmadas": 129,
+  "incertas": 30
+ },
+ "vendas_com_valor_invalido": 0,
+ "estoque_lido": "21 de 21 pares",
+ "assentos_consumidos": 159,
+ "assentos_sem_venda_registrada": 0,
+ "bonus": {
+  "vendas_confirmadas": 129,
+  "pontos_devidos": 58576,
+  "vendas_creditadas": 129,
+  "pontos_creditados": 58576,
+  "creditos_repetidos": 0,
+  "espera_s": 9,
+  "esgotou_a_espera": false
+ },
+ "falhas_nos_servicos": {
+  "airlineshub tempo disparada": 3,
+  "airlineshub tempo aplicada": 27,
+  "airlineshub omissao disparada": 2,
+  "airlineshub omissao aplicada": 30,
+  "exchange resposta disparada": 18,
+  "exchange resposta aplicada": 18,
+  "fidelity crash disparada": 4,
+  "fidelity crash aplicada": 4
+ },
+ "mudancas_de_circuito": {
+  "bonus → OPEN": 2,
+  "bonus → HALF_OPEN": 2,
+  "bonus → CLOSED": 2,
+  "flight → OPEN": 3,
+  "sell → OPEN": 2,
+  "flight → HALF_OPEN": 2,
+  "flight → CLOSED": 2,
+  "sell → HALF_OPEN": 2,
+  "sell → CLOSED": 2
+ }
+}

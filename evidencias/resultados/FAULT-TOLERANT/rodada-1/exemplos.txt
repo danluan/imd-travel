@@ -1,0 +1,117 @@
+# evidencias/resultados/FAULT-TOLERANT/rodada-1: 240 compras, 336 com log
+
+== P1: a compra mais lenta da rodada
+   cid carga1797130104-0198  http 200  3531 ms  degradações ['FLIGHT_CACHED', 'SALE_UNCERTAIN']
+   02:49:13.559  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:49:13.565  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD200&day=2026-12-03 recebida  method=GET  path=/flight?flight=IMD200&day=2026-12-03  cidGerado=False
+   02:49:13.565  airlineshub falha.aplicada         ms=2997  msg=falha tempo aplicada em /flight  endpoint=/flight  tipo=tempo  disparou=False  fimJanela=2026-12-13T02:49:16.562Z
+   02:49:14.564  imdtravel   chamada.falhou         ms=1001  dest=airlineshub  method=GET  path=/flight  erro=java.net.http.HttpTimeoutException: Request cancelled
+   02:49:14.567  imdtravel   cache.usado            ms=0  idadeMs=16744  dado=preco|IMD200|2026-12-03
+   02:49:14.573  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:49:14.576  exchange    resposta.enviada       ms=3  msg=GET /convert respondida com 200 em 3 ms  method=GET  path=/convert  status=200
+   02:49:14.580  imdtravel   chamada.concluida      ms=12  dest=exchange  method=GET  path=/convert  status=200
+   02:49:14.591  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:49:15.202  airlineshub falha.aplicada         ms=2375  msg=falha omissao em /sell: resposta 201 retida por 2375 ms e descartada  endpoint=/sell  tipo=omissao  disparou=False  fimJanela=2026-12-13T02:49:17.577Z  statusOmitido=201
+   02:49:16.570  airlineshub resposta.enviada       ms=3005  msg=GET /flight?flight=IMD200&day=2026-12-03 respondida com 200 em 3005 ms  method=GET  path=/flight?flight=IMD200&day=2026-12-03  status=200
+   02:49:17.085  imdtravel   chamada.falhou         ms=2500  dest=airlineshub  method=POST  path=/sell  erro=java.net.http.HttpTimeoutException: Request cancelled
+   02:49:17.087  imdtravel   resposta.enviada       ms=3527  method=POST  path=/buyTicket  status=200
+   02:49:17.579  airlineshub resposta.omitida       ms=2988  msg=POST /sell sem resposta: conexão fechada depois de 2988 ms  method=POST  path=/sell  statusOmitido=201
+
+== P3 e P4: venda incerta (Omissão no /sell): 200 com SALE_UNCERTAIN, /sell chamado uma vez
+   cid carga1797130104-0087  http 200  2517 ms  degradações ['FLIGHT_CACHED', 'SALE_UNCERTAIN']
+   02:48:45.810  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:48:45.813  imdtravel   cache.usado            ms=0  idadeMs=20986  dado=preco|IMD100|2026-12-04
+   02:48:45.815  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:48:45.816  exchange    resposta.enviada       ms=1  msg=GET /convert respondida com 200 em 1 ms  method=GET  path=/convert  status=200
+   02:48:45.817  imdtravel   chamada.concluida      ms=3  dest=exchange  method=GET  path=/convert  status=200
+   02:48:45.822  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:48:45.822  airlineshub falha.disparada        msg=falha omissao disparou em /sell  endpoint=/sell  tipo=omissao  p=0.02  ttlSec=4  fimJanela=2026-12-13T02:48:49.822Z
+   02:48:46.523  airlineshub falha.aplicada         ms=3299  msg=falha omissao em /sell: resposta 201 retida por 3299 ms e descartada  endpoint=/sell  tipo=omissao  disparou=True  fimJanela=2026-12-13T02:48:49.822Z  statusOmitido=201
+   02:48:48.320  imdtravel   chamada.falhou         ms=2500  dest=airlineshub  method=POST  path=/sell  erro=java.net.http.HttpTimeoutException: Request cancelled
+   02:48:48.324  imdtravel   resposta.enviada       ms=2514  method=POST  path=/buyTicket  status=200
+   02:48:49.823  airlineshub resposta.omitida       ms=4001  msg=POST /sell sem resposta: conexão fechada depois de 4001 ms  method=POST  path=/sell  statusOmitido=201
+
+== P2 e P6: taxa errada rejeitada, taxa guardada usada (Resposta no /convert)
+   cid carga1797130104-0000  http 201  602 ms  degradações ['RATE_CACHED']
+   02:48:24.075  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:48:24.129  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD100&day=2026-12-01 recebida  method=GET  path=/flight?flight=IMD100&day=2026-12-01  cidGerado=False
+   02:48:24.151  airlineshub resposta.enviada       ms=22  msg=GET /flight?flight=IMD100&day=2026-12-01 respondida com 200 em 22 ms  method=GET  path=/flight?flight=IMD100&day=2026-12-01  status=200
+   02:48:24.152  imdtravel   chamada.concluida      ms=26  dest=airlineshub  method=GET  path=/flight  status=200
+   02:48:24.159  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:48:24.159  exchange    falha.disparada        msg=falha resposta disparou em /convert  endpoint=/convert  tipo=resposta  p=0.1  ttlSec=0  fimJanela=2026-12-13T02:48:24.159Z
+   02:48:24.172  exchange    falha.corrupcao        msg=rate 5.5 trocado por "abc" (nao_numerico)  variante=nao_numerico  rateReal=5.5  rateEnviado="abc"
+   02:48:24.175  exchange    falha.aplicada         ms=0  msg=falha resposta aplicada em /convert  endpoint=/convert  tipo=resposta  disparou=True  fimJanela=2026-12-13T02:48:24.159Z
+   02:48:24.175  exchange    resposta.enviada       ms=16  msg=GET /convert respondida com 200 em 16 ms  method=GET  path=/convert  status=200
+   02:48:24.178  imdtravel   chamada.concluida      ms=20  dest=exchange  method=GET  path=/convert  status=200
+   02:48:24.181  imdtravel   cache.usado            ms=0  idadeMs=8663  dado=taxa
+   02:48:24.192  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:48:24.571  airlineshub resposta.enviada       ms=379  msg=POST /sell respondida com 201 em 379 ms  method=POST  path=/sell  status=201
+   02:48:24.572  imdtravel   chamada.concluida      ms=384  dest=airlineshub  method=POST  path=/sell  status=201
+   02:48:24.596  fidelity    requisicao.recebida    msg=POST /bonus recebida  method=POST  path=/bonus  cidGerado=False
+   02:48:24.640  fidelity    resposta.enviada       ms=43  msg=POST /bonus respondida com 201 em 43 ms  method=POST  path=/bonus  status=201
+   02:48:24.641  imdtravel   chamada.concluida      ms=47  dest=fidelity  method=POST  path=/bonus  status=201
+   02:48:24.645  imdtravel   bonus.creditado        ms=0  bonus=350  tentativasFalhas=0  via=envio
+   02:48:24.658  imdtravel   resposta.enviada       ms=582  method=POST  path=/buyTicket  status=201
+
+== P6 e P7: preço guardado usado (Tempo no /flight)
+   cid carga1797130104-0004  http 201  1773 ms  degradações ['FLIGHT_CACHED']
+   02:48:25.062  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:48:25.071  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD100&day=2026-12-05 recebida  method=GET  path=/flight?flight=IMD100&day=2026-12-05  cidGerado=False
+   02:48:25.071  airlineshub falha.disparada        msg=falha tempo disparou em /flight  endpoint=/flight  tipo=tempo  p=0.02  ttlSec=6  fimJanela=2026-12-13T02:48:31.071Z
+   02:48:25.072  airlineshub falha.aplicada         ms=6000  msg=falha tempo aplicada em /flight  endpoint=/flight  tipo=tempo  disparou=True  fimJanela=2026-12-13T02:48:31.071Z
+   02:48:26.069  imdtravel   chamada.falhou         ms=1001  dest=airlineshub  method=GET  path=/flight  erro=java.net.http.HttpTimeoutException: Request cancelled
+   02:48:26.070  imdtravel   cache.usado            ms=0  idadeMs=25456  dado=preco|IMD100|2026-12-05
+   02:48:26.072  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:48:26.074  exchange    resposta.enviada       ms=1  msg=GET /convert respondida com 200 em 1 ms  method=GET  path=/convert  status=200
+   02:48:26.075  imdtravel   chamada.concluida      ms=4  dest=exchange  method=GET  path=/convert  status=200
+   02:48:26.081  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:48:26.815  imdtravel   chamada.concluida      ms=736  dest=airlineshub  method=POST  path=/sell  status=201
+   02:48:26.815  airlineshub resposta.enviada       ms=733  msg=POST /sell respondida com 201 em 733 ms  method=POST  path=/sell  status=201
+   02:48:26.823  fidelity    requisicao.recebida    msg=POST /bonus recebida  method=POST  path=/bonus  cidGerado=False
+   02:48:26.826  imdtravel   chamada.concluida      ms=5  dest=fidelity  method=POST  path=/bonus  status=201
+   02:48:26.826  fidelity    resposta.enviada       ms=2  msg=POST /bonus respondida com 201 em 2 ms  method=POST  path=/bonus  status=201
+   02:48:26.829  imdtravel   bonus.creditado        ms=0  bonus=399  tentativasFalhas=0  via=envio
+   02:48:26.830  imdtravel   resposta.enviada       ms=1768  method=POST  path=/buyTicket  status=201
+   02:48:31.074  airlineshub resposta.enviada       ms=6003  msg=GET /flight?flight=IMD100&day=2026-12-05 respondida com 200 em 6003 ms  method=GET  path=/flight?flight=IMD100&day=2026-12-05  status=200
+
+== P5: bônus pendente, creditado depois (Crash no /bonus)
+   cid carga1797130104-0022  http 201  395 ms  degradações ['FLIGHT_CACHED', 'BONUS_PENDING']
+   02:48:29.559  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:48:29.565  imdtravel   cache.usado            ms=0  idadeMs=5227  dado=preco|IMD100|2026-12-02
+   02:48:29.568  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:48:29.570  imdtravel   chamada.concluida      ms=5  dest=exchange  method=GET  path=/convert  status=200
+   02:48:29.570  exchange    resposta.enviada       ms=1  msg=GET /convert respondida com 200 em 1 ms  method=GET  path=/convert  status=200
+   02:48:29.575  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:48:29.924  airlineshub resposta.enviada       ms=348  msg=POST /sell respondida com 201 em 348 ms  method=POST  path=/sell  status=201
+   02:48:29.925  imdtravel   chamada.concluida      ms=351  dest=airlineshub  method=POST  path=/sell  status=201
+   02:48:29.936  fidelity    requisicao.recebida    msg=POST /bonus recebida  method=POST  path=/bonus  cidGerado=False
+   02:48:29.937  fidelity    falha.disparada        msg=falha crash disparou em /bonus  endpoint=/bonus  tipo=crash  p=0.02  ttlSec=6  fimJanela=2026-12-13T02:48:35.937Z
+   02:48:29.938  fidelity    falha.aplicada         ms=0  msg=falha crash aplicada em /bonus  endpoint=/bonus  tipo=crash  disparou=True  fimJanela=2026-12-13T02:48:35.937Z
+   02:48:29.940  fidelity    resposta.omitida       ms=4  msg=POST /bonus sem resposta: conexão fechada depois de 4 ms  method=POST  path=/bonus  statusOmitido=200
+   02:48:29.942  imdtravel   chamada.falhou         ms=9  dest=fidelity  method=POST  path=/bonus  erro=java.io.IOException: HTTP/1.1 header parser received no bytes
+   02:48:29.949  imdtravel   bonus.pendente         ms=0  erro=org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://fidelity:8080/bonus": H...
+   02:48:29.951  imdtravel   resposta.enviada       ms=391  method=POST  path=/buyTicket  status=201
+   02:48:31.416  imdtravel   chamada.falhou         ms=1  dest=fidelity  method=GET  path=/points  erro=java.net.ConnectException: null
+   02:48:33.429  imdtravel   chamada.falhou         ms=1  dest=fidelity  method=GET  path=/points  erro=java.net.ConnectException: null
+   02:48:37.447  fidelity    requisicao.recebida    msg=GET /points?user=carga1797130104-u02 recebida  method=GET  path=/points?user=carga1797130104-u02  cidGerado=False
+   02:48:37.476  fidelity    resposta.enviada       ms=28  msg=GET /points?user=carga1797130104-u02 respondida com 200 em 28 ms  method=GET  path=/points?user=carga1797130104-u02  status=200
+   02:48:37.477  imdtravel   chamada.concluida      ms=31  dest=fidelity  method=GET  path=/points  status=200
+   02:48:39.505  fidelity    requisicao.recebida    msg=GET /points?user=carga1797130104-u02 recebida  method=GET  path=/points?user=carga1797130104-u02  cidGerado=False
+   02:48:39.507  imdtravel   chamada.concluida      ms=3  dest=fidelity  method=GET  path=/points  status=200
+   02:48:39.507  fidelity    resposta.enviada       ms=1  msg=GET /points?user=carga1797130104-u02 respondida com 200 em 1 ms  method=GET  path=/points?user=carga1797130104-u02  status=200
+   02:48:41.523  imdtravel   circuito.mudou         ms=0  nome=bonus  de=OPEN  para=HALF_OPEN
+   02:48:41.525  fidelity    requisicao.recebida    msg=POST /bonus recebida  method=POST  path=/bonus  cidGerado=False
+   02:48:41.526  fidelity    falha.janela.fechada   msg=janela de crash fechada em /bonus  endpoint=/bonus  tipo=crash  fimJanela=2026-12-13T02:48:35.937Z
+   02:48:41.528  imdtravel   chamada.concluida      ms=4  dest=fidelity  method=POST  path=/bonus  status=201
+   02:48:41.528  fidelity    resposta.enviada       ms=2  msg=POST /bonus respondida com 201 em 2 ms  method=POST  path=/bonus  status=201
+   02:48:41.530  imdtravel   bonus.creditado        ms=0  bonus=362  tentativasFalhas=3  via=envio
+
+== P7: recusa rápida com circuito aberto
+   cid carga1797130104-0102  http 503  24 ms  degradações -
+   02:48:49.562  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:48:49.566  imdtravel   cache.usado            ms=0  idadeMs=10493  dado=preco|IMD300|2026-12-05
+   02:48:49.569  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:48:49.571  exchange    resposta.enviada       ms=2  msg=GET /convert respondida com 200 em 2 ms  method=GET  path=/convert  status=200
+   02:48:49.573  imdtravel   chamada.concluida      ms=6  dest=exchange  method=GET  path=/convert  status=200
+   02:48:49.581  imdtravel   resposta.enviada       ms=19  method=POST  path=/buyTicket  status=503
+

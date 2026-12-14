@@ -26,7 +26,7 @@
    "flight": "IMD100",
    "day": "2026-12-03",
    "priceUSD": 375.0,
-   "seatsAvailable": 8
+   "seatsAvailable": 9
   }
  },
  {
@@ -46,7 +46,7 @@
    "flight": "IMD100",
    "day": "2026-12-05",
    "priceUSD": 399.5,
-   "seatsAvailable": 8
+   "seatsAvailable": 9
   }
  },
  {
@@ -56,7 +56,7 @@
    "flight": "IMD100",
    "day": "2026-12-06",
    "priceUSD": 411.75,
-   "seatsAvailable": 10
+   "seatsAvailable": 8
   }
  },
  {
@@ -126,7 +126,7 @@
    "flight": "IMD200",
    "day": "2026-12-06",
    "priceUSD": 481.75,
-   "seatsAvailable": 10
+   "seatsAvailable": 9
   }
  },
  {
@@ -196,7 +196,7 @@
    "flight": "IMD300",
    "day": "2026-12-06",
    "priceUSD": 571.75,
-   "seatsAvailable": 10
+   "seatsAvailable": 9
   }
  },
  {

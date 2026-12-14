@@ -1,0 +1,73 @@
+# evidencias/resultados/BASELINE/rodada-1: 240 compras, 703 com log
+
+== P1: a compra mais lenta da rodada
+   cid carga1797130307-0031  http 500  10104 ms  degradações -
+   02:51:55.704  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:51:55.707  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD200&day=2026-12-04 recebida  method=GET  path=/flight?flight=IMD200&day=2026-12-04  cidGerado=False
+   02:51:55.707  airlineshub falha.disparada        msg=falha tempo disparou em /flight  endpoint=/flight  tipo=tempo  p=0.02  ttlSec=6  fimJanela=2026-12-13T02:52:01.707Z
+   02:51:55.707  airlineshub falha.aplicada         ms=6000  msg=falha tempo aplicada em /flight  endpoint=/flight  tipo=tempo  disparou=True  fimJanela=2026-12-13T02:52:01.707Z
+   02:52:01.717  airlineshub resposta.enviada       ms=6009  msg=GET /flight?flight=IMD200&day=2026-12-04 respondida com 200 em 6009 ms  method=GET  path=/flight?flight=IMD200&day=2026-12-04  status=200
+   02:52:01.722  imdtravel   chamada.concluida      ms=6016  dest=airlineshub  method=GET  path=/flight  status=200
+   02:52:01.751  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:52:01.773  exchange    resposta.enviada       ms=22  msg=GET /convert respondida com 200 em 22 ms  method=GET  path=/convert  status=200
+   02:52:01.774  imdtravel   chamada.concluida      ms=34  dest=exchange  method=GET  path=/convert  status=200
+   02:52:01.799  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:52:02.519  airlineshub falha.aplicada         ms=3267  msg=falha omissao em /sell: resposta 201 retida por 3267 ms e descartada  endpoint=/sell  tipo=omissao  disparou=False  fimJanela=2026-12-13T02:52:05.786Z  statusOmitido=201
+   02:52:05.786  airlineshub resposta.omitida       ms=3987  msg=POST /sell sem resposta: conexão fechada depois de 3987 ms  method=POST  path=/sell  statusOmitido=201
+   02:52:05.794  imdtravel   chamada.falhou         ms=4010  dest=airlineshub  method=POST  path=/sell  erro=java.io.IOException: HTTP/1.1 header parser received no bytes
+   02:52:05.795  imdtravel   erro.interno           ms=0  erro=org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://airlineshub:8080/sell":...
+   02:52:05.804  imdtravel   resposta.enviada       ms=10099  method=POST  path=/buyTicket  status=500
+
+== Sem validação: venda aceita com valor inválido (taxa errada)
+   cid carga1797130307-0006  http 201  610 ms  degradações -
+   02:51:49.454  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:51:49.457  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD100&day=2026-12-07 recebida  method=GET  path=/flight?flight=IMD100&day=2026-12-07  cidGerado=False
+   02:51:49.459  airlineshub resposta.enviada       ms=1  msg=GET /flight?flight=IMD100&day=2026-12-07 respondida com 200 em 1 ms  method=GET  path=/flight?flight=IMD100&day=2026-12-07  status=200
+   02:51:49.460  imdtravel   chamada.concluida      ms=4  dest=airlineshub  method=GET  path=/flight  status=200
+   02:51:49.463  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:51:49.463  exchange    falha.disparada        msg=falha resposta disparou em /convert  endpoint=/convert  tipo=resposta  p=0.1  ttlSec=0  fimJanela=2026-12-13T02:51:49.463Z
+   02:51:49.479  exchange    falha.corrupcao        msg=rate 5.4944 trocado por 0 (zero)  variante=zero  rateReal=5.4944  rateEnviado=0
+   02:51:49.482  exchange    falha.aplicada         ms=0  msg=falha resposta aplicada em /convert  endpoint=/convert  tipo=resposta  disparou=True  fimJanela=2026-12-13T02:51:49.463Z
+   02:51:49.482  exchange    resposta.enviada       ms=19  msg=GET /convert respondida com 200 em 19 ms  method=GET  path=/convert  status=200
+   02:51:49.488  imdtravel   chamada.concluida      ms=26  dest=exchange  method=GET  path=/convert  status=200
+   02:51:49.490  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:51:50.021  imdtravel   chamada.concluida      ms=532  dest=airlineshub  method=POST  path=/sell  status=201
+   02:51:50.021  airlineshub resposta.enviada       ms=530  msg=POST /sell respondida com 201 em 530 ms  method=POST  path=/sell  status=201
+   02:51:50.026  fidelity    requisicao.recebida    msg=POST /bonus recebida  method=POST  path=/bonus  cidGerado=False
+   02:51:50.030  fidelity    resposta.enviada       ms=4  msg=POST /bonus respondida com 201 em 4 ms  method=POST  path=/bonus  status=201
+   02:51:50.032  imdtravel   chamada.concluida      ms=8  dest=fidelity  method=POST  path=/bonus  status=201
+   02:51:50.062  imdtravel   resposta.enviada       ms=608  method=POST  path=/buyTicket  status=201
+
+== Sem tolerância: respondeu 500, mas o assento foi vendido
+   cid carga1797130307-0024  http 500  4036 ms  degradações -
+   02:51:53.956  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:51:53.959  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD100&day=2026-12-04 recebida  method=GET  path=/flight?flight=IMD100&day=2026-12-04  cidGerado=False
+   02:51:53.961  airlineshub resposta.enviada       ms=1  msg=GET /flight?flight=IMD100&day=2026-12-04 respondida com 200 em 1 ms  method=GET  path=/flight?flight=IMD100&day=2026-12-04  status=200
+   02:51:53.962  imdtravel   chamada.concluida      ms=4  dest=airlineshub  method=GET  path=/flight  status=200
+   02:51:53.966  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:51:53.968  exchange    resposta.enviada       ms=2  msg=GET /convert respondida com 200 em 2 ms  method=GET  path=/convert  status=200
+   02:51:53.969  imdtravel   chamada.concluida      ms=5  dest=exchange  method=GET  path=/convert  status=200
+   02:51:53.972  airlineshub requisicao.recebida    msg=POST /sell recebida  method=POST  path=/sell  cidGerado=False
+   02:51:53.972  airlineshub falha.disparada        msg=falha omissao disparou em /sell  endpoint=/sell  tipo=omissao  p=0.02  ttlSec=4  fimJanela=2026-12-13T02:51:57.972Z
+   02:51:54.765  airlineshub falha.aplicada         ms=3207  msg=falha omissao em /sell: resposta 201 retida por 3207 ms e descartada  endpoint=/sell  tipo=omissao  disparou=True  fimJanela=2026-12-13T02:51:57.972Z  statusOmitido=201
+   02:51:57.972  airlineshub resposta.omitida       ms=4000  msg=POST /sell sem resposta: conexão fechada depois de 4000 ms  method=POST  path=/sell  statusOmitido=201
+   02:51:57.977  imdtravel   chamada.falhou         ms=4006  dest=airlineshub  method=POST  path=/sell  erro=java.io.IOException: HTTP/1.1 header parser received no bytes
+   02:51:57.981  imdtravel   erro.interno           ms=0  erro=org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://airlineshub:8080/sell":...
+   02:51:57.986  imdtravel   resposta.enviada       ms=4030  method=POST  path=/buyTicket  status=500
+
+== Sem tolerância: respondeu 500 antes de vender (taxa não numérica)
+   cid carga1797130307-0039  http 500  4087 ms  degradações -
+   02:51:57.705  imdtravel   requisicao.recebida    ms=0  method=POST  path=/buyTicket
+   02:51:57.708  airlineshub requisicao.recebida    msg=GET /flight?flight=IMD300&day=2026-12-05 recebida  method=GET  path=/flight?flight=IMD300&day=2026-12-05  cidGerado=False
+   02:51:57.709  airlineshub falha.aplicada         ms=3998  msg=falha tempo aplicada em /flight  endpoint=/flight  tipo=tempo  disparou=False  fimJanela=2026-12-13T02:52:01.707Z
+   02:52:01.715  airlineshub resposta.enviada       ms=4006  msg=GET /flight?flight=IMD300&day=2026-12-05 respondida com 200 em 4006 ms  method=GET  path=/flight?flight=IMD300&day=2026-12-05  status=200
+   02:52:01.720  imdtravel   chamada.concluida      ms=4013  dest=airlineshub  method=GET  path=/flight  status=200
+   02:52:01.755  exchange    requisicao.recebida    msg=GET /convert recebida  method=GET  path=/convert  cidGerado=False
+   02:52:01.758  exchange    falha.disparada        msg=falha resposta disparou em /convert  endpoint=/convert  tipo=resposta  p=0.1  ttlSec=0  fimJanela=2026-12-13T02:52:01.758Z
+   02:52:01.760  exchange    falha.corrupcao        msg=rate 5.4805 trocado por "abc" (nao_numerico)  variante=nao_numerico  rateReal=5.4805  rateEnviado="abc"
+   02:52:01.776  exchange    falha.aplicada         ms=0  msg=falha resposta aplicada em /convert  endpoint=/convert  tipo=resposta  disparou=True  fimJanela=2026-12-13T02:52:01.758Z
+   02:52:01.777  exchange    resposta.enviada       ms=21  msg=GET /convert respondida com 200 em 21 ms  method=GET  path=/convert  status=200
+   02:52:01.783  imdtravel   chamada.concluida      ms=39  dest=exchange  method=GET  path=/convert  status=200
+   02:52:01.785  imdtravel   erro.interno           ms=0  erro=org.springframework.web.client.RestClientException: Error while extracting response for type [br.ufrn.imd.imdtravel.c...
+   02:52:01.788  imdtravel   resposta.enviada       ms=4083  method=POST  path=/buyTicket  status=500
+

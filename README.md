@@ -16,6 +16,11 @@ As falhas injetadas estão em [FALHAS.md](FALHAS.md).
 * DANIEL LUAN LOURENCO DE LIMA
 * VINICIUS DANTAS RODRIGUES
 
+## Entregas
+
+Link do relatório: https://docs.google.com/document/d/184DhiQnHOJIgqBcFBzmhRHE7cKfx6oOI-LOGT0wGuGk/edit?usp=sharing
+Link do vídeo de apresentação: 
+
 ## Linguagem e framework
 
 - **Java 21, Spring Boot 3.4 e Maven.** O código fica em `imdtravel/`, organizado em camadas MVC.

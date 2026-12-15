@@ -18,8 +18,8 @@ As falhas injetadas estão em [FALHAS.md](FALHAS.md).
 
 ## Entregas
 
-* Link do relatório: https://docs.google.com/document/d/184DhiQnHOJIgqBcFBzmhRHE7cKfx6oOI-LOGT0wGuGk/edit?usp=sharing
-* Link do vídeo de apresentação: 
+* Link do relatório: [https://docs.google.com/document/d/184DhiQnHOJIgqBcFBzmhRHE7cKfx6oOI-LOGT0wGuGk/edit?usp=sharing](https://drive.google.com/file/d/17ixz4ehSj0RvcUxipuqeNZdqTVElOdmW/view?usp=sharing)
+* Link do vídeo de apresentação: https://youtu.be/YqJMDQKIJ2Y
 
 ## Linguagem e framework
 
